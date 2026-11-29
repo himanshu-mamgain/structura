@@ -45,31 +45,37 @@
    "summary": "Turns a long URL into a short code and redirects anyone who opens the code. It is a classic read-heavy system: one link is created once and opened many times, so the design is mostly about fast lookups.",
    "sections": [
     {
-     "heading": "Overview"
+     "heading": "Start with the idea"
     },
     {
-     "heading": "URL, URI and URN"
+     "heading": "A quick note on URL and URI"
     },
     {
-     "heading": "Requirements"
+     "heading": "Requirements: what must the system do?"
     },
     {
-     "heading": "Capacity estimates"
+     "heading": "Capacity estimates: do the maths"
     },
     {
-     "heading": "Step by step"
+     "heading": "Flow 1: create a short link"
     },
     {
-     "heading": "Components"
+     "heading": "Base62: how a number becomes a short code"
     },
     {
-     "heading": "Data model"
+     "heading": "Flow 2: open a short link"
     },
     {
-     "heading": "Key decisions"
+     "heading": "Components: what each one is responsible for"
     },
     {
-     "heading": "Scaling and failure"
+     "heading": "Data model: what do we store?"
+    },
+    {
+     "heading": "Key decisions: explain the trade-offs"
+    },
+    {
+     "heading": "Scaling and failure: what can go wrong?"
     },
     {
      "heading": "Interview follow-ups"

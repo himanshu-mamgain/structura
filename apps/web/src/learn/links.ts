@@ -40,7 +40,10 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'redis-persistence', terms: ['AOF', 'RDB snapshot', 'RDB snapshots', 'RDB', 'appendfsync'], exact: true },
   { topic: 'redis-persistence', terms: ['append-only file'], near: REDIS, nearTopics: REDIS_TOPICS },
   { topic: 'redis-persistence', terms: ['persistence', 'fsync'], near: REDIS, nearTopics: ['redis-basics', 'redis-replication', 'distributed-cache'] },
-  { topic: 'locking', terms: ['distributed lock', 'distributed locks', 'Redis lock', 'Redis locks', 'fencing token', 'fencing tokens', 'Redlock'] },
+  { topic: 'locking', section: 'Mutex: a lock inside one program', terms: ['mutex', 'mutexes', 'mutual exclusion'], inTopic: true },
+  { topic: 'locking', section: 'What a race condition is', terms: ['race condition', 'race conditions', 'lost update', 'lost updates'], inTopic: true },
+  { topic: 'locking', section: 'The paused holder, and fencing tokens', terms: ['fencing token', 'fencing tokens'], inTopic: true },
+  { topic: 'locking', terms: ['distributed lock', 'distributed locks', 'Redis lock', 'Redis locks', 'Redlock'] },
   { topic: 'redis-basics', terms: ['sorted set', 'sorted sets'] },
   { topic: 'redis-basics', terms: ['Redis'], exact: true },
 
