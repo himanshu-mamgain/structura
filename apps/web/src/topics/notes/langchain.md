@@ -194,7 +194,7 @@ A **checkpointer** saves the agent's state (the conversation so far) after each 
 
 ## Watching it: traces
 
-When an agent gives a wrong answer, you need to see which tool it called, with what arguments, and what came back. **LangSmith** is LangChain's hosted service that records each run as a **trace**: every model call and tool call with inputs, outputs, tokens and time. It's optional and paid beyond a free tier; you can also send the same data to other tracing tools.
+When an agent gives a wrong answer, you need to see which tool it called, with what arguments, and what came back. **LangSmith** is LangChain's hosted service that records each run as a **trace**: every model call and tool call with inputs, outputs, tokens and time. It's optional and paid beyond a free tier; you can also send the same data to other tracing tools, such as the open-source Langfuse ([LangSmith vs Langfuse](/?topic=llm-guardrails&read)).
 
 ## What it costs and where it stops
 

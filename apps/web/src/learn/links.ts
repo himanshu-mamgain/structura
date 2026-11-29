@@ -128,6 +128,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'langgraph', section: 'Pause for a person: interrupt and resume', terms: ['interrupt()', 'human-in-the-loop'], inTopic: true },
   { topic: 'langgraph', terms: ['LangGraph', 'StateGraph'], exact: true },
   { topic: 'langchain', section: 'Middleware: rules around every step', terms: ['humanInTheLoopMiddleware', 'agent middleware'], inTopic: true },
+  { topic: 'llm-guardrails', section: 'Evaluating an agent, and the tools for it: LangSmith vs Langfuse', terms: ['LangSmith', 'Langfuse'], exact: true, inTopic: true },
   { topic: 'langchain', terms: ['LangChain', 'createAgent', 'create_agent'], exact: true },
   { topic: 'llm-inference', section: 'The KV cache', terms: ['KV cache', 'KV caches', 'paged attention', 'PagedAttention'], inTopic: true },
   { topic: 'llm-inference', section: 'Quantization: fewer bits for each weight', terms: ['quantization', 'quantized', 'quantize'], far: /product quantization|IVF|\bPQ\b|vector/i, inTopic: true },
