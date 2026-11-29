@@ -147,6 +147,7 @@ export const LINK_RULES: LinkRule[] = [
 
   // Infra
   { topic: 'docker-vs-vm', section: 'Writing a Dockerfile', terms: ['Dockerfile', 'Dockerfiles'], exact: true },
+  { topic: 'docker-vs-vm', section: 'Dockerfile vs docker-compose.yaml', terms: ['Docker Compose', 'docker-compose.yaml', 'compose.yaml', 'Compose file', 'Compose files'], inTopic: true },
   { topic: 'docker-vs-vm', section: 'Container vs virtual machine', terms: ['virtual machine', 'virtual machines', 'hypervisor'] },
   { topic: 'docker-vs-vm', terms: ['Docker'], exact: true },
   { topic: 'aws-vpc', section: 'Security groups and network ACLs', terms: ['security group', 'security groups', 'network ACL', 'network ACLs'] },
