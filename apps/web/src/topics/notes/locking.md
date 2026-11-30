@@ -179,6 +179,131 @@ Three things to remember:
 - **In your own code you'll write `FOR UPDATE`** (read, then change) **and sometimes `FOR SHARE`** (make sure a row doesn't change while you use it). `FOR NO KEY UPDATE` is worth writing when you read-then-update a parent row that busy child inserts point at; `FOR KEY SHARE` you'll rarely write yourself.
 - **MySQL's InnoDB has only two row levels**, shared and exclusive, so there a foreign-key check (shared) and an update (exclusive) on the same parent row do wait for each other.
 
+## Table locks in Postgres: locking the whole table
+
+A **table lock** guards a whole table, not one row. You rarely ask for one yourself, but **every statement takes one**: even a plain `SELECT` locks the table it reads, in a mild mode. These locks are why a schema change can freeze an app that never wrote `LOCK` anywhere.
+
+### What a table lock is for
+
+Row locks protect the *data*. Table locks protect the table's *shape* and its life: nobody may drop `orders` while you read it, and nobody may add a column while 50 updates are halfway through. Each statement asks for the mildest mode that keeps it safe. Like row locks, a table lock is held **until the transaction ends** (commit or rollback). There is no "unlock" statement.
+
+### The eight modes
+
+From mildest to strongest. The names are old and confusing (`ROW EXCLUSIVE` is a *table* lock), so learn them by the command that takes them, not by the name.
+
+| Mode | Taken automatically by | Means |
+|---|---|---|
+| `ACCESS SHARE` | `SELECT` | "I'm reading; don't drop or rebuild the table" |
+| `ROW SHARE` | `SELECT … FOR UPDATE / FOR NO KEY UPDATE / FOR SHARE / FOR KEY SHARE` | "I'm locking some rows inside" |
+| `ROW EXCLUSIVE` | `INSERT`, `UPDATE`, `DELETE`, `MERGE` | "I'm changing some rows inside" |
+| `SHARE UPDATE EXCLUSIVE` | `VACUUM` (not `FULL`), `ANALYZE`, `CREATE INDEX CONCURRENTLY`, `REINDEX CONCURRENTLY`, `CREATE STATISTICS`, `COMMENT ON`, some `ALTER TABLE` forms (such as `VALIDATE CONSTRAINT`) | "I'm doing maintenance; writes may go on, but no second maintenance job" |
+| `SHARE` | `CREATE INDEX` (without `CONCURRENTLY`) | "The data must not change while I read all of it" |
+| `SHARE ROW EXCLUSIVE` | `CREATE TRIGGER`, some `ALTER TABLE` forms (such as adding a foreign key) | Like `SHARE`, but only one holder at a time |
+| `EXCLUSIVE` | `REFRESH MATERIALIZED VIEW CONCURRENTLY` | "Only plain reads may continue" |
+| `ACCESS EXCLUSIVE` | `DROP TABLE`, `TRUNCATE`, `REINDEX`, `CLUSTER`, `VACUUM FULL`, `REFRESH MATERIALIZED VIEW`, most `ALTER TABLE` forms, and `LOCK TABLE` with no mode | "Nobody else touches this table at all, not even `SELECT`" |
+
+`ROW SHARE` and `ROW EXCLUSIVE` are the **intent** marks from "Lock modes, briefly": they say "I hold or change rows inside", so a statement that needs the whole table can see that with one check.
+
+### Which modes wait for which
+
+Read a row as "one transaction holds this", and a column as "another asks for this". ✗ means the second one waits.
+
+| Held ↓ / Asked for → | `ACCESS SHARE` | `ROW SHARE` | `ROW EXCL.` | `SHARE UPD. EXCL.` | `SHARE` | `SHARE ROW EXCL.` | `EXCL.` | `ACCESS EXCL.` |
+|---|---|---|---|---|---|---|---|---|
+| `ACCESS SHARE` (`SELECT`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| `ROW SHARE` (`FOR UPDATE`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ |
+| `ROW EXCL.` (`UPDATE`) | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
+| `SHARE UPD. EXCL.` (`VACUUM`) | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| `SHARE` (`CREATE INDEX`) | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✗ | ✗ |
+| `SHARE ROW EXCL.` (`CREATE TRIGGER`) | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| `EXCL.` (`REFRESH … CONCURRENTLY`) | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| `ACCESS EXCL.` (`ALTER TABLE`) | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+
+(`EXCL.` is short for `EXCLUSIVE`, `UPD.` for `UPDATE`.) Three lines are worth remembering:
+
+- **Reads and writes never block each other at the table level.** `SELECT`, `INSERT`, `UPDATE` and `DELETE` all run together; only their *rows* can clash.
+- **A plain `CREATE INDEX` blocks every write** for as long as it builds (`SHARE` against `ROW EXCLUSIVE`). On a big table that can be minutes. `CREATE INDEX CONCURRENTLY` lets writes go on.
+- **`ACCESS EXCLUSIVE` blocks everything, even a plain `SELECT`.** Most `ALTER TABLE` statements take it.
+
+### The migration trap: one waiting `ALTER` freezes the table
+
+Follow one deploy on a booking app. `orders` gets 500 queries a second, and the app's **connection pool** (the fixed set of database connections the app shares) holds 100.
+
+| Time | What happens | Table lock |
+|---|---|---|
+| 0 s | A slow report starts: `SELECT … FROM orders`, which takes 120 s | Report holds `ACCESS SHARE` |
+| 5 s | The deploy runs `ALTER TABLE orders ADD COLUMN coupon text` | Asks for `ACCESS EXCLUSIVE`: **waits** for the report |
+| 5 s + | Every new query on `orders`, even a `SELECT`, asks for its mild lock | **Waits behind the `ALTER`**: Postgres serves lock requests in order, so new ones can't jump ahead of it |
+| 5.2 s | 100 connections ÷ 500 queries a second = 0.2 s: the pool is full | The app stops answering |
+| 120 s | The report ends; the `ALTER` runs (milliseconds), then the queue drains | The app wakes up after about 115 s down |
+
+The `ALTER` itself takes milliseconds. Adding a column with no default, or with a constant default, doesn't rewrite the table (since Postgres 11). The outage came from *waiting* for the lock, not from holding it.
+
+The fix is to give up quickly and try again, so the queue never builds:
+
+```sql
+SET lock_timeout = '3s';       -- wait at most 3 s for any lock, then fail
+ALTER TABLE orders ADD COLUMN coupon text;
+-- fails with "canceling statement due to lock timeout"? Wait a little, run it again.
+```
+
+`lock_timeout` limits how long a statement *waits* for a lock. With 3 s, the worst case is a 3 s slow patch instead of a 115 s outage. Migration tools retry for you. `statement_timeout` is a different setting: it limits how long a statement *runs*.
+
+### Safe ways to change a busy table
+
+| Change | Risky way, and its lock | Safer way |
+|---|---|---|
+| Add an index | `CREATE INDEX` (`SHARE`: blocks writes until built) | `CREATE INDEX CONCURRENTLY` (`SHARE UPDATE EXCLUSIVE`: writes go on). Slower; can't run inside a transaction; if it fails it leaves an invalid index to drop |
+| Add a column | With a volatile default such as `random()`, the table is rewritten under `ACCESS EXCLUSIVE` | No default or a constant default: a quick change; still use `lock_timeout` |
+| Add a `NOT NULL` or `CHECK` rule | `ADD CONSTRAINT` checks every row while holding `ACCESS EXCLUSIVE` | `ADD CONSTRAINT … NOT VALID` (quick, applies to new rows), then `VALIDATE CONSTRAINT` later (checks old rows under `SHARE UPDATE EXCLUSIVE`, so writes go on) |
+| Add a foreign key | Checks every row while holding `SHARE ROW EXCLUSIVE` on both tables (blocks their writes) | `ADD FOREIGN KEY … NOT VALID`, then `VALIDATE CONSTRAINT` |
+| Change a column's type | `ALTER COLUMN TYPE` usually rewrites the table under `ACCESS EXCLUSIVE` | Add a new column, fill it in small batches, switch the code, drop the old one |
+| Rebuild a bloated table | `VACUUM FULL` (`ACCESS EXCLUSIVE` the whole time) | Plain `VACUUM`, or an online tool such as pg_repack |
+
+### Taking a table lock yourself: `LOCK TABLE`
+
+You can ask for any mode by hand, inside a transaction:
+
+```sql
+BEGIN;
+LOCK TABLE seat_prices IN SHARE ROW EXCLUSIVE MODE;  -- only one repricing job; no writes meanwhile
+UPDATE seat_prices SET price = price * 1.1 WHERE show_id = 311;
+COMMIT;                                               -- the lock is released here
+```
+
+`LOCK TABLE seat_prices` with no mode takes `ACCESS EXCLUSIVE`, which blocks even reads, so always name the mode. `NOWAIT` fails at once instead of waiting. You'll rarely need this: row locks, an atomic update or an advisory lock are almost always better.
+
+### Advisory locks: a lock on any number you choose
+
+An **advisory lock** is a lock on a number your app picks, not on a row or a table. Postgres only keeps track of who holds which number. Your code decides what it means. It is "advisory" because nothing forces anyone to take it. It's the database's answer to the Redis lock below, with no extra system to run.
+
+```sql
+-- Only one server runs tonight's payout job. 42 is the number the app chose for it.
+SELECT pg_try_advisory_xact_lock(42);   -- true: you have it; false: someone else does, skip
+```
+
+- `pg_advisory_xact_lock(n)` waits for the lock and frees it when the transaction ends. `pg_try_advisory_xact_lock(n)` doesn't wait: it returns true or false.
+- `pg_advisory_lock(n)` is a **session** lock: it lasts until you call `pg_advisory_unlock(n)` or the connection closes, even across transactions. Through a connection pooler such as PgBouncer in transaction mode, the next request may get a different connection, so use the `_xact` versions there.
+- If the server holding it crashes, its connection closes and the lock is freed: no TTL (time to live: an expiry time) to guess, and no paused-holder window like Redis has. The work must still use the same database for that to protect it.
+
+### Seeing who blocks whom
+
+When something hangs, ask Postgres:
+
+```sql
+SELECT pid, pg_blocking_pids(pid) AS blocked_by, wait_event_type, state, left(query, 60) AS query
+FROM pg_stat_activity
+WHERE cardinality(pg_blocking_pids(pid)) > 0;
+```
+
+`pid` is the process id: one per connection. `pg_blocking_pids(pid)` lists the processes it waits for. `pg_stat_activity` shows every connection's current query, and `pg_locks` lists every lock held or wanted. Find the first process in the chain (often an idle transaction someone left open) and end it with `SELECT pg_terminate_backend(<pid>)`.
+
+### Other databases
+
+- **Postgres never turns row locks into a table lock.** Row locks live in the rows themselves, so locking 1 million rows doesn't grow into a table lock.
+- **SQL Server does escalate.** When one statement holds about 5k locks on one table, it may swap them for one table lock, which suddenly blocks everyone else.
+- **MySQL** has `LOCK TABLES t READ / WRITE`, and a **metadata lock** on every table a transaction touches. An `ALTER TABLE` waiting for a metadata lock causes the same queue as the Postgres migration trap. MySQL's `lock_wait_timeout` is the fix there.
+
 ## Redis locks: for work the database can't see
 
 Sometimes the thing to protect isn't one row: sending a batch of emails, calling a payment provider, running a nightly job on only one of 10 servers. Then you need a lock all servers share that isn't tied to a database row. A common choice is Redis:
@@ -244,6 +369,8 @@ From the topic's example, a big ticket release:
 - **Several steps between check and write, conflicts common?** `SELECT … FOR UPDATE`, held briefly.
 - **Conflicts rare** (editing a profile)? A **version check**.
 - **Work outside the database** (one job runner, calling an outside API)? A **Redis lock with a fencing token**, and make the work safe to repeat.
+- **One job at a time across servers, and the work is in the same database?** A Postgres **advisory lock** (`pg_try_advisory_xact_lock`): freed automatically if the server dies.
+- **Changing a busy table's shape?** Set `lock_timeout`, use `CREATE INDEX CONCURRENTLY` and `NOT VALID` then `VALIDATE CONSTRAINT`, and retry. Avoid `LOCK TABLE` unless no row-level tool fits.
 - **Unsure?** Let the database have the final word. Every other lock is a way to make conflicts rarer, not a guarantee.
 
 ## ⚠️ Critical Mistakes
@@ -255,6 +382,10 @@ From the topic's example, a big ticket release:
 - **A Redis lock with no TTL.** A crashed holder blocks everyone for ever.
 - **A Redis lock without a fencing token or database check.** A paused holder writes after its lock expired.
 - **Deleting a Redis lock without checking its value.** You may delete the next holder's lock.
+- **Running a migration with no `lock_timeout`.** One `ALTER TABLE` waiting behind a slow query makes every other query on that table wait too.
+- **A plain `CREATE INDEX` on a busy table.** It blocks every write until the index is built; use `CONCURRENTLY`.
+- **Leaving a transaction open** ("idle in transaction"). It keeps all its locks, so the next `ALTER` or `VACUUM FULL` waits for ever.
+- **`LOCK TABLE t` with no mode.** It takes `ACCESS EXCLUSIVE` and blocks even plain reads.
 
 ## Interview Q&As
 
@@ -274,6 +405,18 @@ A: Yes. Your code never runs at the same instant, but every `await` lets another
 
 A: Not for an ordinary update. The foreign-key check takes `FOR KEY SHARE` on the customer row, and an `UPDATE` that doesn't change the key takes `FOR NO KEY UPDATE`; those two don't conflict. Only a `DELETE` or a change to the customer's `id` (`FOR UPDATE`) waits. Postgres added these two weaker levels in 9.3 so busy parent rows don't become queues.
 
+**Q: An `ALTER TABLE ADD COLUMN` takes milliseconds, yet the deploy took the site down for 2 minutes. Why?**
+
+A: `ALTER TABLE` needs `ACCESS EXCLUSIVE`, so it waited behind a long-running `SELECT`. Postgres queues lock requests in order, so every new query on the table waited behind the `ALTER`, and the connection pool filled up. Set `lock_timeout` (say 3 s) and retry, and end long or idle transactions before migrating.
+
+**Q: Do `SELECT` and `UPDATE` block each other at the table level?**
+
+A: No. `SELECT` takes `ACCESS SHARE` and `UPDATE` takes `ROW EXCLUSIVE`, which don't conflict. Only `ACCESS EXCLUSIVE` (most `ALTER TABLE`, `DROP`, `TRUNCATE`, `VACUUM FULL`) blocks a plain `SELECT`; `SHARE` (`CREATE INDEX`) blocks writes.
+
+**Q: How do you make sure only one of 10 servers runs a nightly job, without Redis?**
+
+A: Take a Postgres advisory lock: `SELECT pg_try_advisory_xact_lock(42)`. The server that gets true runs the job; the others skip. If that server dies, its connection closes and the lock is freed, so there is no expiry to tune.
+
 **Q: What is a fencing token, and why does a Redis lock need one?**
 
 A: A number that increases each time the lock is granted, checked by the database on every write. A lock holder can pause past its lock's expiry; when it wakes, its old token is lower than the new holder's, so its write is rejected.
@@ -287,7 +430,7 @@ A: A number that increases each time the lock is granted, checked by the databas
 
 ## Sources
 
-- PostgreSQL: [Explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html) (row locks, deadlocks) and [deadlock_timeout](https://www.postgresql.org/docs/current/runtime-config-locks.html)
+- PostgreSQL: [Explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html) (table and row lock modes, advisory locks, deadlocks), [LOCK](https://www.postgresql.org/docs/current/sql-lock.html), [Advisory lock functions](https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADVISORY-LOCKS), [ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html), [CREATE INDEX CONCURRENTLY](https://www.postgresql.org/docs/current/sql-createindex.html#SQL-CREATEINDEX-CONCURRENTLY) and [deadlock_timeout](https://www.postgresql.org/docs/current/runtime-config-locks.html)
 - Redis: [SET command](https://redis.io/docs/latest/commands/set/) and [Distributed locks with Redis](https://redis.io/docs/latest/develop/use/patterns/distributed-locks/)
 - Martin Kleppmann: [How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) (2016, fencing tokens)
 - Node.js: [The Node.js event loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)
