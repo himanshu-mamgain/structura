@@ -565,6 +565,53 @@
   "simulator": true
  },
  {
+  "id": "payment-system",
+  "title": "Payment System (Checkout, PSP and Ledger)",
+  "blurb": "Take a card payment safely: a hosted page, signed webhooks, a double-entry ledger and nightly reconciliation",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "payment-system",
+   "the-payments-ecosystem",
+   "how-to-avoid-double-payment",
+   "reconciliation-in-payment",
+   "10-principles-for-building-resilient-payment-systems-by-shopify",
+   "scale-avoiding-double-payments-in-a-distributed-payments-system-at-airbnb",
+   "scale-scaling-payments-3-parts-at-etsy",
+   "polling-vs-webhooks"
+  ],
+  "explanation": {
+   "summary": "A payment system lets a shop take a card payment without losing money or charging twice. A payment provider handles the card and the bank, and the shop tracks each payment as a small state machine, keeps its own books in a double-entry ledger and checks them against the provider every day.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "mint",
   "title": "Mint: Personal Finance Aggregator",
   "blurb": "Pulling bank transactions through a queue, then categorizing and budgeting them",

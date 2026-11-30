@@ -45,6 +45,7 @@ import { mint } from './mint'
 import { notificationSystem } from './notification-system'
 import { pastebin } from './pastebin'
 import { paymentIdempotency } from './payment-idempotency'
+import { paymentSystem } from './payment-system'
 import { proximityService } from './proximity-service'
 import { queryCache } from './query-cache'
 import { ragPipeline } from './rag-pipeline'
@@ -81,6 +82,7 @@ const BASE_TOPICS: StaticTopic[] = [
   webCrawler,
   kafka,
   paymentIdempotency,
+  paymentSystem,
   mint,
   pastebin,
   keyValueStore,

@@ -77,6 +77,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'job-scheduler', terms: ['job scheduler', 'distributed scheduler', 'cron job', 'cron jobs', 'lease reaper'] },
   { topic: 'ticket-booking', terms: ['ticket booking', 'seat hold', 'seat holds', 'waiting room', 'virtual waiting room', 'double booking'] },
   { topic: 'payment-idempotency', terms: ['idempotency key', 'idempotency keys', 'Idempotency-Key'] },
+  { topic: 'payment-system', terms: ['payment system', 'payment service provider', 'double-entry ledger', 'reconciliation job', 'settlement file'] },
   { topic: 'queue-types', section: 'Standard and FIFO queues', terms: ['FIFO queue', 'FIFO queues', 'standard queue', 'standard queues', 'message group id'], inTopic: true },
   { topic: 'queue-types', section: 'Priority queues', terms: ['priority queue', 'priority queues'], inTopic: true },
   { topic: 'queue-types', section: 'Delay queues', terms: ['delay queue', 'delay queues'], inTopic: true },
