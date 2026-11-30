@@ -135,7 +135,49 @@ The database runs this one statement as a unit. Use it whenever the rule fits in
 
 ### Lock modes, briefly
 
-A **shared** lock (`FOR SHARE`) lets many readers in but no writer. An **exclusive** lock (`FOR UPDATE`, every `UPDATE` and `DELETE`) allows one holder only. Databases also put **intent** marks on the table ("I hold row locks inside"), so a request to lock the whole table can check one mark instead of every row.
+A **shared** lock (`FOR SHARE`) lets many lockers in but no writer. An **exclusive** lock (`FOR UPDATE`) allows one holder only. Databases also put **intent** marks on the table ("I hold row locks inside"), so a request to lock the whole table can check one mark instead of every row.
+
+### The four row-lock levels in Postgres
+
+Postgres splits "shared" and "exclusive" more finely, into four levels. The split is about the row's **key**: the columns in a unique index that a **foreign key** (a column in another table that must point at an existing row here, like `bookings.user_id` pointing at `users.id`) can refer to. Usually that is just `id`.
+
+| Lock level | What it promises | Who takes it, usually |
+|---|---|---|
+| `FOR KEY SHARE` (weakest) | "Don't delete this row or change its key while I use it" | Postgres itself, when a foreign key is checked |
+| `FOR SHARE` | "Nobody may change this row at all" | You, when you write `FOR SHARE` |
+| `FOR NO KEY UPDATE` | "I'm changing this row, but not its key" | Every plain `UPDATE` that leaves key columns alone |
+| `FOR UPDATE` (strongest) | "I'm changing or deleting this row, key included" | `DELETE`, an `UPDATE` of a key column, or you writing `FOR UPDATE` |
+
+Which levels make each other wait. Read it as: one transaction holds the row (the row label), and a second one asks for a lock (the column label). ✓ means both run at once; ✗ means the second one waits.
+
+| Held ↓ / Asked for → | `KEY SHARE` | `SHARE` | `NO KEY UPDATE` | `UPDATE` |
+|---|---|---|---|---|
+| `KEY SHARE` | ✓ | ✓ | ✓ | ✗ |
+| `SHARE` | ✓ | ✓ | ✗ | ✗ |
+| `NO KEY UPDATE` | ✓ | ✗ | ✗ | ✗ |
+| `UPDATE` | ✗ | ✗ | ✗ | ✗ |
+
+**Why two kinds of update lock?** Follow user 1201 (Asha). Her booking is inserted while, at the same moment, she changes her phone number in another tab:
+
+```sql
+-- Transaction A: book a seat. The foreign key on bookings.user_id makes
+-- Postgres check that user 1201 exists, taking FOR KEY SHARE on that users row.
+INSERT INTO bookings (show_id, seat_no, user_id) VALUES (311, '14A', 1201);
+
+-- Transaction B, same moment: a plain UPDATE that doesn't touch users.id
+-- takes FOR NO KEY UPDATE on the same users row.
+UPDATE users SET phone = '+91 98450 12345' WHERE id = 1201;
+```
+
+`KEY SHARE` and `NO KEY UPDATE` don't conflict (row 1, column 3 of the table), so neither waits. The insert only needs user 1201 to keep existing, and a phone change doesn't threaten that. If instead someone ran `DELETE FROM users WHERE id = 1201`, the delete takes `FOR UPDATE`, which conflicts with `KEY SHARE`, so it waits until the booking commits (and then fails, or cascades, because a booking now points at the user).
+
+Before Postgres 9.3 (2013), the foreign-key check took `FOR SHARE` and every update took `FOR UPDATE`. Then every new booking waited for any edit to its user's row. On a busy parent row (one popular show, one big customer), that turned into a queue, and was a common source of deadlocks.
+
+Three things to remember:
+
+- **A plain `SELECT` takes no row lock** in Postgres. It reads a snapshot (Postgres keeps old row versions for readers), so even `FOR UPDATE` never blocks ordinary reads. It blocks only other locks and writes.
+- **In your own code you'll write `FOR UPDATE`** (read, then change) **and sometimes `FOR SHARE`** (make sure a row doesn't change while you use it). `FOR NO KEY UPDATE` is worth writing when you read-then-update a parent row that busy child inserts point at; `FOR KEY SHARE` you'll rarely write yourself.
+- **MySQL's InnoDB has only two row levels**, shared and exclusive, so there a foreign-key check (shared) and an update (exclusive) on the same parent row do wait for each other.
 
 ## Redis locks: for work the database can't see
 
@@ -227,6 +269,10 @@ A: Production runs several servers, and each has its own mutex in its own memory
 **Q: Node.js is single-threaded. Can it still have race conditions?**
 
 A: Yes. Your code never runs at the same instant, but every `await` lets another request run. Two requests can both read "free" before either writes. One server needs a mutex or, better, an atomic database update.
+
+**Q: In Postgres, does inserting an order block an update to its customer's row?**
+
+A: Not for an ordinary update. The foreign-key check takes `FOR KEY SHARE` on the customer row, and an `UPDATE` that doesn't change the key takes `FOR NO KEY UPDATE`; those two don't conflict. Only a `DELETE` or a change to the customer's `id` (`FOR UPDATE`) waits. Postgres added these two weaker levels in 9.3 so busy parent rows don't become queues.
 
 **Q: What is a fencing token, and why does a Redis lock need one?**
 
