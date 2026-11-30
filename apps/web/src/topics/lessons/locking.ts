@@ -27,6 +27,13 @@ const lesson: Lesson = {
       remember: 'A plain SELECT takes no row lock at all.',
     },
     {
+      title: 'Every statement locks the table too',
+      text: 'Postgres has eight table-lock modes. SELECT, INSERT and UPDATE take mild ones that never block each other. Most ALTER TABLE takes ACCESS EXCLUSIVE, which blocks even SELECT, and new queries queue behind it while it waits.',
+      focus: ['Seats Table'],
+      example: 'SET lock_timeout = \'3s\';\nALTER TABLE orders ADD COLUMN coupon text;\n-- times out? wait, then run it again',
+      remember: 'Migrations: set lock_timeout and build indexes CONCURRENTLY.',
+    },
+    {
       title: 'Or one update that checks itself',
       text: 'Even simpler: one UPDATE that only succeeds if the seat is still free. If it changes 0 rows, someone else got there first. Nobody waits at all.',
       focus: ['Seats Table'],
