@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-11-24",
+  "checked": "2026-12-01",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -9,6 +9,14 @@
     "igotanoffer": {
       "name": "IGotAnOffer",
       "about": "questions candidates reported on Glassdoor, gathered per company"
+    },
+    "leetcode": {
+      "name": "LeetCode Discuss",
+      "about": "interview experiences candidates post, round by round"
+    },
+    "hellointerview": {
+      "name": "Hello Interview",
+      "about": "questions candidates report, with the company and level"
     }
   },
   "companies": {
@@ -53,7 +61,11 @@
     "harvey": "Harvey",
     "snowflake": "Snowflake",
     "rogo": "Rogo",
-    "rippling": "Rippling"
+    "rippling": "Rippling",
+    "wells-fargo": "Wells Fargo",
+    "docusign": "DocuSign",
+    "zomato": "Zomato",
+    "hex": "Hex"
   },
   "topics": {
     "ai-agent": [
@@ -1475,6 +1487,35 @@
         "url": "https://prachub.com/interview-questions/design-a-real-time-delivery-dashboard",
         "source": "prachub",
         "date": "2025-09-06",
+        "similar": true
+      }
+    ],
+    "pagination": [
+      {
+        "company": "wells-fargo",
+        "question": "Design Cursor Pagination for a Large Dataset",
+        "url": "https://prachub.com/interview-questions/design-cursor-pagination-for-a-large-dataset",
+        "source": "prachub",
+        "date": "2026-08-19"
+      },
+      {
+        "company": "zomato",
+        "question": "Design an API to fetch a user's District Money transaction history in a paginated manner",
+        "url": "https://leetcode.com/discuss/post/8559623/district-by-zomato-sde-1-r-2-by-gauravme-njtj/",
+        "source": "leetcode"
+      },
+      {
+        "company": "hex",
+        "question": "Cursor-Based Pagination",
+        "url": "https://www.hellointerview.com/community/questions/cursor-based-pagination/cmrdpf4074dk208adbfhsytg3",
+        "source": "hellointerview"
+      },
+      {
+        "company": "docusign",
+        "question": "Design paginated list UI and pagination API",
+        "url": "https://prachub.com/interview-questions/design-paginated-list-ui-and-pagination-api",
+        "source": "prachub",
+        "date": "2025-10-14",
         "similar": true
       }
     ]

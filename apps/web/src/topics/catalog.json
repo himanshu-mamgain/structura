@@ -2422,6 +2422,46 @@
   "simulator": true
  },
  {
+  "id": "pagination",
+  "title": "Pagination at Scale: Offset vs Cursor",
+  "blurb": "Why page 6,000 is slow with OFFSET, and how keyset cursors make every page cost the same",
+  "difficulty": "Intermediate",
+  "area": "databases",
+  "guides": [
+   "how-do-we-perform-pagination-in-api-design"
+  ],
+  "explanation": {
+   "summary": "Pagination splits a long list into pages. The easy way, LIMIT 20 OFFSET 119980, makes the database read every row it skips, so page 6,000 reads 120k rows to return 20 and gets slower the deeper you go. Keyset (cursor) pagination remembers the last row's sort key instead and asks for rows after it, so an index finds the spot directly and every page costs the same. It also stops pages from repeating rows when new data arrives. The trade-off is that you can't jump straight to page 4,000.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "langchain",
   "title": "LangChain: Building LLM Apps",
   "blurb": "Standard pieces for LLM apps: one interface for every model, tools, retrievers, and an agent loop with middleware",

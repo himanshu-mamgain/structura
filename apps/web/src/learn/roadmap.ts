@@ -271,6 +271,17 @@ export const ROADMAP: RoadmapPart[] = [
     ],
   },
   {
+    id: 'db-fast-queries',
+    area: 'databases',
+    stage: 'Intermediate',
+    title: 'Queries that stay fast',
+    why: 'Lists that stay quick on page 6,000, and why OFFSET doesn\'t.',
+    steps: [
+      { id: 'db-pagination', title: 'Pagination at scale', detail: 'Why OFFSET slows down on deep pages, keyset cursors on (created_at, id), previous pages, and totals without COUNT(*).', topic: 'pagination', guides: ['how-do-we-perform-pagination-in-api-design'] },
+      { id: 'db-pagination-practice', title: 'Switch one list to cursors', detail: 'Time an endpoint at page 1 and page 5k with EXPLAIN ANALYZE, add the (created_at, id) index, move it to a cursor, and time it again.', practice: true },
+    ],
+  },
+  {
     id: 'redis-coordination',
     area: 'databases',
     stage: 'Intermediate',
