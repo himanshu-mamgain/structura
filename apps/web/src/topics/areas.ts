@@ -98,6 +98,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'websocket-scaling': 'development',
   'ai-agent': 'ai',
   'tool-calling': 'ai',
+  pagination: 'databases',
   langchain: 'ai',
   langgraph: 'ai',
 }

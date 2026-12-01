@@ -6,6 +6,7 @@ import { aiAgent } from './ai-agent'
 import { langchain } from './langchain'
 import { langgraph } from './langgraph'
 import { toolCalling } from './tool-calling'
+import { pagination } from './pagination'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
 import { awsEcsFullstack } from './aws-ecs-fullstack'
@@ -120,6 +121,7 @@ const BASE_TOPICS: StaticTopic[] = [
   llmGuardrails,
   agentContext,
   toolCalling,
+  pagination,
   langchain,
   langgraph,
   awsVpc,
