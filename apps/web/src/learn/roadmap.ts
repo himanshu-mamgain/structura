@@ -119,9 +119,10 @@ export const ROADMAP: RoadmapPart[] = [
     area: 'development',
     stage: 'Expert',
     title: 'Hard problems',
-    why: 'A social graph across shards, and pricing a marketplace in real time.',
+    why: 'A social graph across shards, a stock exchange, and pricing a marketplace in real time.',
     steps: [
       { id: 'cl-graph', title: 'Social graph', detail: 'Friends of friends across shards.', topic: 'social-graph' },
+      { id: 'cl-exchange', title: 'A stock exchange', detail: 'Price-time priority, a single-threaded matching engine and a replayable journal.', topic: 'stock-exchange', guides: ['design-stock-exchange'] },
       { id: 'cl-surge', title: 'Surge pricing', detail: 'Supply, demand and real-time pricing by area.', topic: 'uber-surge' },
     ],
   },
