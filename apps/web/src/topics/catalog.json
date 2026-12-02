@@ -2462,6 +2462,49 @@
   "simulator": true
  },
  {
+  "id": "distributed-transactions",
+  "title": "Distributed Transactions: 2PC vs Saga",
+  "blurb": "How three services with three databases agree on one checkout: two-phase commit, sagas and undo steps",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "orchestration-vs-choreography-microservices",
+   "scale-life-beyond-distributed-transactions",
+   "scale-payment-transaction-management-in-microservices-at-mercari",
+   "db-transaction"
+  ],
+  "explanation": {
+   "summary": "A transaction is a group of changes that all happen or none does. That is easy inside one database, but a checkout changes stock, money and shipping in three services with three databases. Two-phase commit (2PC) asks every service to prepare and lock, then tells them all to commit; it is all-or-nothing, but locks are held across the network and a crashed coordinator can freeze them. A saga runs one small local transaction per service, and if a later one fails it runs undo steps (compensations) for the earlier ones. A saga never blocks, but other users can see half-done states, and every step must be safe to repeat.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "langchain",
   "title": "LangChain: Building LLM Apps",
   "blurb": "Standard pieces for LLM apps: one interface for every model, tools, retrievers, and an agent loop with middleware",
