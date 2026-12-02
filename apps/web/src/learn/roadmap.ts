@@ -119,10 +119,11 @@ export const ROADMAP: RoadmapPart[] = [
     area: 'development',
     stage: 'Expert',
     title: 'Hard problems',
-    why: 'A social graph across shards, and pricing a marketplace in real time.',
+    why: 'A social graph across shards, pricing a marketplace in real time, and one checkout across many services.',
     steps: [
       { id: 'cl-graph', title: 'Social graph', detail: 'Friends of friends across shards.', topic: 'social-graph' },
       { id: 'cl-surge', title: 'Surge pricing', detail: 'Supply, demand and real-time pricing by area.', topic: 'uber-surge' },
+      { id: 'cl-transactions', title: 'Distributed transactions', detail: 'One checkout across three services: two-phase commit, sagas, undo steps and idempotent retries.', topic: 'distributed-transactions', guides: ['orchestration-vs-choreography-microservices', 'scale-life-beyond-distributed-transactions'] },
     ],
   },
   // Infra
