@@ -1110,6 +1110,14 @@
         "similar": true
       }
     ],
+    "leaderboard": [
+      {
+        "company": "meta",
+        "question": "Design a real-time game leaderboard",
+        "url": "https://prachub.com/interview-questions/design-a-real-time-game-leaderboard",
+        "source": "prachub"
+      }
+    ],
     "unique-id-generator": [
       {
         "company": "google",

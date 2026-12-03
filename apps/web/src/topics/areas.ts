@@ -36,6 +36,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'api-gateway': 'development',
   'payment-idempotency': 'development',
   'unique-id-generator': 'development',
+  leaderboard: 'development',
   'notification-system': 'development',
   'message-queue': 'development',
   'queue-types': 'development',
