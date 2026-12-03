@@ -74,6 +74,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'sd-websockets', title: 'Scaling WebSockets vs HTTP', detail: 'Connections not requests, pub/sub between servers, pings, reconnect storms and Socket.IO.', topic: 'websocket-scaling', guides: ['shortlong-polling-sse-websocket'] },
       { id: 'sd-scheduler', title: 'A distributed job scheduler', detail: 'Cron at scale: due-time polling, leased runs, retries and dead letters.', topic: 'job-scheduler', guides: ['scale-distributed-task-scheduling-3-parts-at-pagerduty'] },
       { id: 'sd-tickets', title: 'A ticket booking system', detail: 'Waiting rooms, timed seat holds and never selling a seat twice.', topic: 'ticket-booking' },
+      { id: 'sd-leaderboard', title: 'A real-time leaderboard', detail: 'Redis sorted sets: top N and "my rank" without scanning every player.', topic: 'leaderboard', guides: ['how-can-redis-be-used'] },
       { id: 'sd-timeline', title: 'A timeline with fan-out', detail: 'Push vs pull, and the celebrity problem.', topic: 'twitter-timeline' },
     ],
   },
