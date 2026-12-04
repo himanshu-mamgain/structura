@@ -99,6 +99,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'ai-agent': 'ai',
   'tool-calling': 'ai',
   pagination: 'databases',
+  'google-maps': 'development',
   langchain: 'ai',
   langgraph: 'ai',
 }
