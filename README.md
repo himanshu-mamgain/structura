@@ -56,6 +56,7 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | Distributed Job Scheduler (Cron at Scale) | Intermediate | | | |
 | Search Autocomplete (Typeahead) | Intermediate | | | |
 | Proximity Service (Nearby Places) | Intermediate | | | |
+| Google Maps: Routing, Tiles and ETA | Advanced | | | |
 | Video Streaming (YouTube-style) | Intermediate | | | |
 | Metrics & Monitoring System | Intermediate | | | |
 | Circuit Breaker and Resilience Patterns | Intermediate | | | |
