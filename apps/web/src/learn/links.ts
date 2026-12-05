@@ -79,6 +79,8 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'leader-election', terms: ['leader election', 'election timeout'] },
   { topic: 'leader-election', terms: ['consensus'], far: /\bSentinel/ },
   { topic: 'unique-id-generator', terms: ['Snowflake ID', 'Snowflake IDs', 'Snowflake-style', 'Snowflake'], exact: true },
+  { topic: 'authentication', terms: ['JWT', 'JWTs', 'JSON Web Token', 'refresh token', 'refresh tokens', 'session cookie', 'session cookies', 'OAuth', 'OAuth 2.0', 'PKCE'], exact: true },
+  { topic: 'authentication', terms: ['password hashing', 'sign-in', 'authentication'], near: /\b(?:JWT|session|OAuth|cookie|token)/i },
   { topic: 'unique-id-generator', terms: ['unique ID generator', 'ID generator'] },
   { topic: 'job-scheduler', terms: ['job scheduler', 'distributed scheduler', 'cron job', 'cron jobs', 'lease reaper'] },
   { topic: 'ticket-booking', terms: ['ticket booking', 'seat hold', 'seat holds', 'waiting room', 'virtual waiting room', 'double booking'] },

@@ -1391,6 +1391,50 @@
   "simulator": true
  },
  {
+  "id": "authentication",
+  "title": "Authentication: Sessions, JWT and OAuth",
+  "blurb": "How an app knows who you are after you sign in: session cookies, signed tokens and \"Sign in with Google\"",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "cookies-vs-sessions-vs-jwt-vs-paseto",
+   "jwt-101-key-to-stateless-authentication",
+   "oauth-20-flows",
+   "session-cookie-jwt-token-sso-and-oauth-2",
+   "top-4-forms-of-authentication-mechanisms"
+  ],
+  "explanation": {
+   "summary": "HTTP forgets you after every request, so after sign-in the app must recognise you again on the next one. A session cookie does it with a random id and a server-side lookup. A JWT does it with a signed token any server can check alone. \"Sign in with Google\" hands the password step to someone else. Each choice trades control for speed.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "ticket-booking",
   "title": "Ticket Booking System (BookMyShow-style)",
   "blurb": "Sell 18k seats to 600k fans in minutes: waiting room, timed seat holds and no double booking",
