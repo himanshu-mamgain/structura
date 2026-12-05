@@ -157,7 +157,7 @@ Use `apps/web/src/topics/twitter-timeline.ts` as the model; it has every part.
    - `takeaways`: 5 or 6 one-sentence points.
    - `guides`: related slugs from `library.json` (search it by title).
    - `adaptedFrom`: required when the topic is adapted from a CC BY source.
-   - **Deep notes** (`src/topics/notes/<id>.md`, recommended): the article read mode shows
+   - **Deep notes** (`src/topics/notes/<id>.md`, **required**, the owner's rule): the article read mode shows
      instead of the explanation, written like the owner's Notion study notes. `# Title`, then a
      `> 💡 **TL;DR**` callout, then `##` sections: an at-a-glance table, how it works underneath,
      real code, a "How to choose" guide, `## ⚠️ Critical Mistakes`, `## Interview Q&As`
@@ -190,6 +190,12 @@ Numbers in examples must be correct: compute them (base62 codes, capacity
 estimates, hashes) rather than guessing. Use realistic example data.
 
 ## Notes that explain everything
+
+**Always write a deep note, and make it deep.** Every new topic ships with one, in the same PR. When
+you add to or change a topic that has none, write its note too. When you add a section to a topic
+(a new pattern, a reel's idea), add it to the note in full: what it is, how it works underneath, a
+worked example with real numbers, code, mistakes and interview Q&As, not a one-line mention. A short
+summary is not a deep note.
 
 A learner reads a deep note on their own, often on a phone, with no one to ask. So a note must
 answer every "what is that?" before the reader has to ask it. These rules apply to new notes and to
