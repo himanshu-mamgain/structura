@@ -59,6 +59,7 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | Video Streaming (YouTube-style) | Intermediate | | | |
 | Metrics & Monitoring System | Intermediate | | | |
 | Circuit Breaker and Resilience Patterns | Intermediate | | | |
+| Authentication: Sessions, JWT and OAuth | Intermediate | | | |
 | Ad Click Aggregator | Advanced | | | |
 | Object Storage (S3-style) | Advanced | | | |
 | File Sync (Dropbox-style) | Intermediate | | | |

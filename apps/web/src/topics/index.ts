@@ -1,3 +1,4 @@
+import { authentication } from './authentication'
 import { adClickAggregator } from './ad-click-aggregator'
 import { objectStorage } from './object-storage'
 import { apiGateway } from './api-gateway'
@@ -98,6 +99,7 @@ const BASE_TOPICS: StaticTopic[] = [
   cdn,
   notificationSystem,
   uniqueIdGenerator,
+  authentication,
   ticketBooking,
   jobScheduler,
   searchAutocomplete,
