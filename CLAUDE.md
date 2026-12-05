@@ -197,6 +197,12 @@ you add to or change a topic that has none, write its note too. When you add a s
 worked example with real numbers, code, mistakes and interview Q&As, not a one-line mention. A short
 summary is not a deep note.
 
+**Always cover the interview questions about it.** `## Interview Q&As` answers the questions
+interviewers really ask about the topic: the questions in its `askedAt.json` reports, the usual
+follow-ups ("why not X?", "what breaks at 10× the load?", "how would you test it?") and the trade-off
+questions. Aim for 5 or more, each answered in the note's own words with the numbers and the
+"say this in the interview" line. When you add a section, add its Q&As too.
+
 A learner reads a deep note on their own, often on a phone, with no one to ask. So a note must
 answer every "what is that?" before the reader has to ask it. These rules apply to new notes and to
 every edit of an old one. They come from real gaps the owner hit: the ECS note used "Fargate" all
