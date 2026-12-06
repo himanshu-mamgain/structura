@@ -11,7 +11,7 @@ export type EcoAppId = 'structura' | 'dsa-atlas' | 'schemata'
  * The family's name. The apps will move to subdomains of studia.dev (structura.studia.dev,
  * schemata.studia.dev, atlas.studia.dev), which lets one Studia account sign in to all of
  * them: the session cookie is set on .studia.dev. Until the domain is live, the URLs below
- * stay on netlify.app (see CLAUDE.md, "Studia accounts").
+ * are on GitHub Pages, one sub-folder per app (see CLAUDE.md, "Deploying").
  */
 export const ECOSYSTEM_NAME = 'Studia'
 export const ECOSYSTEM_DOMAIN = 'studia.dev'
@@ -26,9 +26,9 @@ export interface EcoApp {
 }
 
 export const ECOSYSTEM: EcoApp[] = [
-  { id: 'structura', name: 'Structura', url: 'https://structura-web.netlify.app', tagline: 'System design you can see working', color: '#a78bfa' },
-  { id: 'dsa-atlas', name: 'DSA Atlas', url: 'https://dsa-atz.netlify.app', tagline: 'DSA notes: brute force → optimal, complexity, revision', color: '#34d399' },
-  { id: 'schemata', name: 'Schemata', url: 'https://schemata-web.netlify.app', tagline: 'Databases: real SQL in your browser, interview questions, a roadmap', color: '#38bdf8' },
+  { id: 'structura', name: 'Structura', url: 'https://himanshu-mamgain.github.io/structura', tagline: 'System design you can see working', color: '#a78bfa' },
+  { id: 'dsa-atlas', name: 'DSA Atlas', url: 'https://himanshu-mamgain.github.io/dsa-atlas', tagline: 'DSA notes: brute force → optimal, complexity, revision', color: '#34d399' },
+  { id: 'schemata', name: 'Schemata', url: 'https://himanshu-mamgain.github.io/schemata', tagline: 'Databases: real SQL in your browser, interview questions, a roadmap', color: '#38bdf8' },
 ]
 
 const urlOf = (id: EcoAppId) => ECOSYSTEM.find((a) => a.id === id)!.url

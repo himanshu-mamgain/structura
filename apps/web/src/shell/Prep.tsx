@@ -1,4 +1,5 @@
 import { CopyLink } from './Share'
+import { withBase } from '../base'
 import { Bot, Braces, Briefcase, CodeXml, ExternalLink, type LucideIcon, Network, Route } from 'lucide-react'
 import { AGENTIC_QUESTIONS } from '../learn/agenticQuestions'
 import { Body } from '../learn/content'
@@ -135,7 +136,7 @@ function AgenticQuestions() {
                 {q.topics.map((id, j) => (
                   <span key={id}>
                     {j > 0 && ' · '}
-                    <a href={`/topic/${id}/?read`} className="topic-link" data-topic-link>
+                    <a href={withBase(`/topic/${id}/?read`)} className="topic-link" data-topic-link>
                       {titleOf(id)}
                     </a>
                   </span>
