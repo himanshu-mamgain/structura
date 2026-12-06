@@ -296,6 +296,7 @@ export const ROADMAP: RoadmapPart[] = [
     why: 'Lists that stay quick on page 6,000, and why OFFSET doesn\'t.',
     steps: [
       { id: 'db-pagination', title: 'Pagination at scale', detail: 'Why OFFSET slows down on deep pages, keyset cursors on (created_at, id), previous pages, and totals without COUNT(*).', topic: 'pagination', guides: ['how-do-we-perform-pagination-in-api-design'] },
+      { id: 'db-bloom', title: 'Bloom filters', detail: 'A tiny bit array that says "definitely not" or "maybe": sizing it, its false positives, and where it guards a database.', topic: 'bloom-filter', guides: ['db-bloom-filter'] },
       { id: 'db-pagination-practice', title: 'Switch one list to cursors', detail: 'Time an endpoint at page 1 and page 5k with EXPLAIN ANALYZE, add the (created_at, id) index, move it to a cursor, and time it again.', practice: true },
     ],
   },

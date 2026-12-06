@@ -107,6 +107,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'web-push': 'development',
   'distributed-transactions': 'development',
   'google-maps': 'development',
+  'bloom-filter': 'databases',
   langchain: 'ai',
   langgraph: 'ai',
 }

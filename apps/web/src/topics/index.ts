@@ -13,6 +13,7 @@ import { pagination } from './pagination'
 import { sagaOutbox } from './saga-outbox'
 import { webPush } from './web-push'
 import { distributedTransactions } from './distributed-transactions'
+import { bloomFilter } from './bloom-filter'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
 import { awsEcsFullstack } from './aws-ecs-fullstack'
@@ -139,6 +140,7 @@ const BASE_TOPICS: StaticTopic[] = [
   webPush,
   distributedTransactions,
   googleMaps,
+  bloomFilter,
   langchain,
   langgraph,
   awsVpc,
