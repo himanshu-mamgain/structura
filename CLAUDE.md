@@ -30,6 +30,10 @@ static site from `main`: https://himanshu-mamgain.github.io/structura/ (see "Dep
   passes and the PR is mergeable, with a merge commit. If a check fails, fix it on the
   branch; if it can't be made green or a conflict can't be resolved safely, leave the
   PR open and say what is blocking.
+  **Always merge your own PRs, new topics included** (the owner's rule): don't open a topic PR and
+  leave it waiting. If it conflicts with `main` (topic PRs often touch the same lists: `index.ts`,
+  `areas.ts`, `roadmap.ts`, `links.ts`, `topicIcons.ts`, `askedAt.json`), merge `main` into the
+  branch, keep both sides, run `npm run catalog` to remake `catalog.json`, wait for Check, then merge.
 - **Respect source licences** (see "Sources" below). When in doubt, link, don't copy.
 - Keep the mobile-first layout working: check anything visual at 390px wide too.
 
