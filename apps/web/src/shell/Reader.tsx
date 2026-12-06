@@ -1,4 +1,5 @@
 import { type CSSProperties, type MouseEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { stripBase } from '../base'
 import { ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, Circle, ExternalLink, Footprints, GraduationCap, Headphones, Lightbulb, Move, Network, Pause, Play, Square, Volume2 } from 'lucide-react'
 import { Diagram2D } from '../diagram/Diagram2D'
 import { responsibility, subtitleOf } from '../diagram/inspect'
@@ -165,8 +166,9 @@ export function Reader({
   // Links in the notes to other topics open them here, without reloading the app.
   function followLink(e: MouseEvent) {
     const href = (e.target as HTMLElement).closest('a')?.getAttribute('href')
-    if (!href?.startsWith('/?')) return
+    if (!href) return
     const url = new URL(href, window.location.origin)
+    if (url.origin !== window.location.origin || stripBase(url.pathname) !== '/' || !url.search) return
     const meta = TOPICS.find((t) => t.id === url.searchParams.get('topic'))
     if (!meta) return
     e.preventDefault()

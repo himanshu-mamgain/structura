@@ -1,4 +1,4 @@
-import { Activity, Bell, Blocks, BookOpenCheck, Bot, Boxes, BrainCircuit, Bug, CalendarClock, Car, ChartScatter, Clapperboard, ClipboardPaste, Cloud, Container, Copy, CopyCheck, Cpu, Crown, DatabaseBackup, DatabaseZap, DoorOpen, Earth, FileCode2, FileLock, FilePenLine, FingerprintPattern, FolderSync, Gauge, Globe, Inbox, IndianRupee, KeyRound, Layers, LifeBuoy, Link, Link2, ListEnd, ListOrdered, LockKeyhole, type LucideIcon, MapPin, MemoryStick, MessageSquareText, MessagesSquare, MousePointerClick, Network, Orbit, PiggyBank, Podium, Puzzle, Radio, RefreshCw, Router, Rows3, Scale, ServerCog, Shapes, Share2, ShieldAlert, ShieldCheck, Ship, Split, TextSearch, Ticket, Trophy, Unplug, Warehouse, Waypoints, Workflow, Wrench } from 'lucide-react'
+import { Activity, Bell, BellRing, Blocks, BookOpenCheck, Bot, Boxes, BrainCircuit, Bug, CalendarClock, Car, ChartCandlestick, ChartScatter, Clapperboard, ClipboardPaste, Cloud, Container, Copy, CopyCheck, Cpu, CreditCard, Crown, DatabaseBackup, DatabaseZap, DoorOpen, Earth, FileCode2, FileLock, FilePenLine, FingerprintPattern, FolderSync, Gauge, Globe, Handshake, Inbox, IndianRupee, KeyRound, Layers, LifeBuoy, Link, Link2, ListEnd, ListOrdered, LockKeyhole, type LucideIcon, MapPin, MemoryStick, MessageSquareText, MessagesSquare, MousePointerClick, Network, Orbit, PiggyBank, Podium, Puzzle, Radio, RefreshCw, Router, Rows3, Scale, ServerCog, Shapes, Share2, ShieldAlert, ShieldCheck, Ship, Split, TextSearch, Ticket, Trophy, Undo2, Unplug, Warehouse, Waypoints, Workflow, Wrench } from 'lucide-react'
 
 const ICONS: Record<string, LucideIcon> = {
   'url-shortener': Link2,
@@ -9,6 +9,7 @@ const ICONS: Record<string, LucideIcon> = {
   'web-crawler': Bug,
   kafka: Waypoints,
   'payment-idempotency': IndianRupee,
+  'payment-system': CreditCard,
   mint: PiggyBank,
   pastebin: ClipboardPaste,
   'key-value-store': DatabaseZap,
@@ -27,6 +28,7 @@ const ICONS: Record<string, LucideIcon> = {
   'consistent-hashing': Orbit,
   'chat-system': MessagesSquare,
   'ticket-booking': Ticket,
+  'stock-exchange': ChartCandlestick,
   'job-scheduler': CalendarClock,
   cdn: Earth,
   'notification-system': Bell,
@@ -51,6 +53,9 @@ const ICONS: Record<string, LucideIcon> = {
   'agent-context': BrainCircuit,
   'tool-calling': Wrench,
   pagination: ListEnd,
+  'saga-outbox': Undo2,
+  'web-push': BellRing,
+  'distributed-transactions': Handshake,
   langchain: Link,
   langgraph: Workflow,
   'global-load-balancing': Globe,

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { BASE, withBase } from '../base'
 import { TOPICS } from '../topics/catalog'
 import lessons from './lessons.json'
 import { updateTopic } from './progress'
@@ -17,7 +18,12 @@ export interface LessonChapterAudio {
   cues: { t: number; text: string }[]
 }
 
-export const LESSONS = lessons as { voice: string; speed?: number; topics: Record<string, { chapters: LessonChapterAudio[]; duration: number }> }
+type Lessons = { voice: string; speed?: number; topics: Record<string, { chapters: LessonChapterAudio[]; duration: number }> }
+const raw = lessons as Lessons
+// Served from a sub-folder (GitHub Pages), the audio files live under the base path.
+export const LESSONS: Lessons = !BASE
+  ? raw
+  : { ...raw, topics: Object.fromEntries(Object.entries(raw.topics).map(([id, l]) => [id, { ...l, chapters: l.chapters.map((c) => ({ ...c, file: withBase(c.file) })) }])) }
 
 /** Topics that have an audio lesson, in course order. */
 export const lessonTopics = () => TOPICS.filter((t) => LESSONS.topics[t.id])

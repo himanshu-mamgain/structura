@@ -1,8 +1,9 @@
 // npm run test:notion
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { deriveKey, PBKDF2_ITERATIONS, saltFor, seal, toBase64, unseal, fromBase64 } from '../../apps/web/src/learn/notesFormat'
-import { MAX_AGE, noteBlocks, pageIdOf, parseNote } from './notion-save'
+import { readFileSync } from 'node:fs'
+import { deriveKey, PBKDF2_ITERATIONS, saltFor, seal, toBase64, unseal, fromBase64 } from '../../../apps/web/src/learn/notesFormat.ts'
+import { MAX_AGE, noteBlocks, pageIdOf, parseNote } from './notion-save.ts'
 
 const now = Date.parse('2026-11-08T14:22:00Z') // 19:52 in India
 const note = { topicId: 'kafka', topicTitle: 'Kafka: Event Streaming', text: 'Offsets are per partition.', at: now, timeZone: 'Asia/Kolkata' }
@@ -59,4 +60,10 @@ test('the app and the function derive the same key', async () => {
   assert.equal(new TextDecoder().decode(await unseal(fn, fromBase64(sealed))), 'hello')
   const other = await deriveKey('wrong', await saltFor(root), PBKDF2_ITERATIONS)
   await assert.rejects(unseal(other, fromBase64(sealed)))
+})
+
+test("the functions' copy of notesFormat.ts matches the app's", () => {
+  const app = readFileSync(new URL('../../../apps/web/src/learn/notesFormat.ts', import.meta.url), 'utf8')
+  const copy = readFileSync(new URL('./notesFormat.ts', import.meta.url), 'utf8')
+  assert.equal(copy.split('\n').slice(3).join('\n'), app, 'copy apps/web/src/learn/notesFormat.ts into supabase/functions/_shared/ again')
 })
