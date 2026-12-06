@@ -200,6 +200,26 @@ Search engines have the same problem. Elasticsearch, a popular search engine, re
 
 ## Interview Q&As
 
+### Asked in real interviews
+
+**Q: Design cursor pagination for a large dataset.** ([Wells Fargo, PracHub](https://prachub.com/interview-questions/design-cursor-pagination-for-a-large-dataset))
+
+A: Sort by a unique key, `(created_at, id)`, and index it in the same order. The client sends the last row's key back as an opaque base64 cursor, and the query asks for `WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 21`. The 21st row only says "there is a next page". Return `next_cursor` from the 20th row, or `null` at the end. Every page reads about 20 rows, so page 6,000 costs what page 2 costs (0.44 ms against 19.6 ms with `OFFSET` in our test), and new rows don't shift the pages. Say: "a position by value, not by count."
+
+**Q: Design an API to fetch a user's transaction history in a paginated manner.** ([District by Zomato, SDE-1 round 2, LeetCode Discuss](https://leetcode.com/discuss/post/8559623/district-by-zomato-sde-1-r-2-by-gauravme-njtj/))
+
+A: `GET /users/{id}/transactions?limit=20&cursor=…`, newest first. The index is `(user_id, created_at DESC, id DESC)`, so one user's history is one short range of the index. The response is `{ items, next_cursor }`. Cap `limit` (say 100) so nobody asks for a million rows at once. Take the user id from the session, never from the request, so nobody pages through someone else's money. Transactions only get added, so cursors never repeat or skip a row; `OFFSET` would repeat rows whenever a payment lands mid-scroll.
+
+**Q: Cursor-based pagination.** ([Hex, Hello Interview](https://www.hellointerview.com/community/questions/cursor-based-pagination/cmrdpf4074dk208adbfhsytg3))
+
+A: Explain why `OFFSET` is slow first (it walks and drops every skipped row), then the cursor: what goes in it (the sort key, plus which sort it belongs to), why it is opaque (you can change it later; sign it if it holds anything sensitive), how "previous" works (flip the comparison and the order, then reverse), and the trade-off (no jumping to page N).
+
+**Q: Design a paginated list UI and its pagination API.** ([DocuSign, PracHub](https://prachub.com/interview-questions/design-paginated-list-ui-and-pagination-api), a close variant)
+
+A: The front end keeps the cursor and loads more when a sentinel at the bottom scrolls into view (`IntersectionObserver`), stops when `next_cursor` is `null`, and shows a spinner and a retry button on errors. Asking for the same cursor twice is safe, so retries are harmless. If the design needs page numbers, offer "about 1 million results" from an estimate and cap the depth, rather than a `COUNT(*)` and an unbounded `OFFSET`.
+
+### Follow-ups interviewers push with
+
 **Q: Why is page 6,000 slow with `OFFSET`, even with an index?**
 
 A: An index knows the order of keys but not their position, so to skip 119,980 rows Postgres walks and fetches each one, then throws it away. The work grows with the page number: page 6,000 reads 120k rows to return 20. In our test that was 19.6 ms against 0.56 ms for page 1.

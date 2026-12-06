@@ -1,5 +1,5 @@
-// What /api/notion-note (netlify/functions/notion-note.mts) accepts and writes,
-// kept free of network code so it can be tested (netlify/lib/notion-save.test.ts).
+// What the structura-notion-note function accepts and writes,
+// kept free of network code so it can be tested (notion-save.test.ts).
 //
 // Only the owner can save: the app seals each note with the key from the notes
 // passphrase (apps/web/src/learn/notesFormat.ts), and the function derives the

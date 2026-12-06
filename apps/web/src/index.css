@@ -1,12 +1,12 @@
 :root {
-  /* Warm Paper everywhere. */
-  --assistant-bg: rgba(255, 253, 248, 0.94);
+  /* Warm Sepia everywhere. */
+  --assistant-bg: rgba(251, 245, 230, 0.94);
   --assistant-fg: var(--text);
   --assistant-muted: var(--muted);
-  --assistant-border: rgba(41, 45, 50, 0.1);
+  --assistant-border: rgba(67, 52, 34, 0.1);
   --assistant-accent: #2e63b8;
   --assistant-danger: #b4443a;
-  --assistant-input: rgba(41, 45, 50, 0.06);
+  --assistant-input: rgba(67, 52, 34, 0.06);
   --brand: #557c72;
   --dock-h: calc(66px + env(safe-area-inset-bottom));
   --top-h: calc(58px + env(safe-area-inset-top));
