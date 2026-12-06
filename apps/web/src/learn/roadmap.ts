@@ -90,6 +90,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-crawler', title: 'Web crawler', detail: 'A frontier queue, politeness and deduplication.', topic: 'web-crawler' },
       { id: 'cl-autocomplete', title: 'Search autocomplete', detail: 'Tries, top-k suggestions and precomputation.', topic: 'search-autocomplete' },
       { id: 'cl-proximity', title: 'Proximity service', detail: 'Geohashes and finding what is nearby.', topic: 'proximity-service' },
+      { id: 'cl-maps', title: 'Google Maps', detail: 'Tiles on a CDN, shortest paths with Dijkstra and A*, and live traffic for the ETA.', topic: 'google-maps', guides: ['design-google-maps'] },
     ],
   },
   {

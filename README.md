@@ -58,6 +58,7 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | Payment System (Checkout, PSP and Ledger) | Advanced | | | |
 | Search Autocomplete (Typeahead) | Intermediate | | | |
 | Proximity Service (Nearby Places) | Intermediate | | | |
+| Google Maps: Routing, Tiles and ETA | Advanced | | | |
 | Video Streaming (YouTube-style) | Intermediate | | | |
 | Metrics & Monitoring System | Intermediate | | | |
 | Stock Exchange (Order Matching) | Advanced | | | |

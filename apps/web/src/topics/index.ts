@@ -7,6 +7,7 @@ import { aiAgent } from './ai-agent'
 import { langchain } from './langchain'
 import { langgraph } from './langgraph'
 import { toolCalling } from './tool-calling'
+import { googleMaps } from './google-maps'
 import { pagination } from './pagination'
 import { sagaOutbox } from './saga-outbox'
 import { webPush } from './web-push'
@@ -135,6 +136,7 @@ const BASE_TOPICS: StaticTopic[] = [
   sagaOutbox,
   webPush,
   distributedTransactions,
+  googleMaps,
   langchain,
   langgraph,
   awsVpc,

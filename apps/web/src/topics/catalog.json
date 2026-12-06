@@ -2718,6 +2718,48 @@
   "simulator": true
  },
  {
+  "id": "google-maps",
+  "title": "Google Maps: Routing, Tiles and ETA",
+  "blurb": "How a maps app draws the map from tiles, finds the fastest route on a road graph, and predicts arrival from live traffic",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "design-google-maps",
+   "quadtree",
+   "consistent-hashing"
+  ],
+  "explanation": {
+   "summary": "A maps app does three jobs. It draws the map from small square pictures called tiles, which a CDN serves because they rarely change. It finds the fastest route by searching a graph where intersections are nodes and road segments are edges with a travel-time cost, using Dijkstra, A* or a precomputed road hierarchy. And it predicts arrival time from live speeds that drivers' phones report every few seconds. The simulator runs real searches on a 41 × 41 street grid: change the traffic, the algorithm and the zoom, and watch the route, the work done and the tile count change.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "langchain",
   "title": "LangChain: Building LLM Apps",
   "blurb": "Standard pieces for LLM apps: one interface for every model, tools, retrievers, and an agent loop with middleware",

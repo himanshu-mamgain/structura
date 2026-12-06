@@ -1576,6 +1576,21 @@
         "source": "prachub",
         "similar": true
       }
+    ],
+    "google-maps": [
+      {
+        "company": "google",
+        "question": "Design Google Maps",
+        "url": "https://leetcode.com/discuss/post/1570979/google-onsite-interview-questions-by-pay-vjh0/",
+        "source": "leetcode"
+      },
+      {
+        "company": "google",
+        "question": "Engineering a 100 ms Google Maps Load: Latency Budget, On-Device Caching and Edge Serving",
+        "url": "https://prachub.com/interview-questions/engineering-a-100-ms-google-maps-load-latency-budget-on-device-caching-and-edge-serving",
+        "source": "prachub",
+        "similar": true
+      }
     ]
   }
 }
