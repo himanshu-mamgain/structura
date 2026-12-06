@@ -2469,6 +2469,125 @@
   "simulator": true
  },
  {
+  "id": "pagination",
+  "title": "Pagination at Scale: Offset vs Cursor",
+  "blurb": "Why page 6,000 is slow with OFFSET, and how keyset cursors make every page cost the same",
+  "difficulty": "Intermediate",
+  "area": "databases",
+  "guides": [
+   "how-do-we-perform-pagination-in-api-design"
+  ],
+  "explanation": {
+   "summary": "Pagination splits a long list into pages. The easy way, LIMIT 20 OFFSET 119980, makes the database read every row it skips, so page 6,000 reads 120k rows to return 20 and gets slower the deeper you go. Keyset (cursor) pagination remembers the last row's sort key instead and asks for rows after it, so an index finds the spot directly and every page costs the same. It also stops pages from repeating rows when new data arrives. The trade-off is that you can't jump straight to page 4,000.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "saga-outbox",
+  "title": "Saga Pattern and Transactional Outbox",
+  "blurb": "Keep an order consistent across services with local transactions, compensations and an outbox",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "orchestration-vs-choreography-microservices",
+   "scale-life-beyond-distributed-transactions",
+   "scale-payment-transaction-management-in-microservices-at-mercari"
+  ],
+  "explanation": {
+   "summary": "When each service owns its own database, one order can't be a single transaction: the stock, the payment and the shipment live in different databases. A saga splits the order into local transactions, one per service, each with a compensation that undoes it (a refund, a stock release). If a later step fails, the compensations run in reverse. A transactional outbox makes each step's event safe to publish: the event is saved in the same transaction as the data, and a relay sends it on, so a crash never loses it. Because brokers deliver at least once, consumers keep an inbox of processed message ids so a repeat does nothing.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "web-push",
+  "title": "Web Push Notifications",
+  "blurb": "How a website sends notifications to a closed browser: service workers, VAPID, encryption and web-push",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "explanation": {
+   "summary": "Web Push lets a website show a notification even when none of its tabs is open. The browser subscribes through its maker's push service (Google, Mozilla or Apple) and gets an endpoint URL and two keys. Your server stores them, and when a message is due it encrypts it for that browser, signs it with the site's VAPID private key and POSTs it to the endpoint. The push service holds it until the device is online (up to the TTL) and wakes the browser's service worker, which shows it. The web-push library does the encryption, signing and sending.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "langchain",
   "title": "LangChain: Building LLM Apps",
   "blurb": "Standard pieces for LLM apps: one interface for every model, tools, retrievers, and an agent loop with middleware",
