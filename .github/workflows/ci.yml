@@ -1,0 +1,41 @@
+# Checks every pull request: types, the content tests and a full GitHub Pages build.
+# This is the check a pull request must pass before it is merged (it replaced Netlify's deploy previews).
+name: Check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # onnxruntime-node (the voice engine's Node build) tries to download GPU files that don't exist; skip them.
+      npm_config_onnxruntime_node_install_cuda: skip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Content tests
+        run: |
+          npm run test:notes
+          npm run test:links
+          npm run test:dbml
+          npm run test:asked
+          npm run test:prep
+          npm run test:sync
+          npm run test:push
+          npm run test:notion
+      # Only the build gets the base path: the content tests check plain paths.
+      - name: Build (as GitHub Pages will)
+        run: npm run build -w @structura/web
+        env:
+          BASE_PATH: /structura/
+          URL: https://himanshu-mamgain.github.io/structura
