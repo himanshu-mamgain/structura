@@ -66,6 +66,7 @@ export const ROADMAP: RoadmapPart[] = [
     steps: [
       { id: 'sd-ids', title: 'Unique IDs at scale', detail: 'Snowflake IDs: sortable, unique and generated without coordination.', topic: 'unique-id-generator' },
       { id: 'sd-notifications', title: 'A notification system', detail: 'Queues, retries and fan-out to push, email and SMS.', topic: 'notification-system' },
+      { id: 'sd-web-push', title: 'Web Push in the browser', detail: 'Service workers, push services, VAPID keys, encrypted payloads, TTL and the web-push library.', topic: 'web-push' },
       { id: 'sd-retries', title: 'Retries without a retry storm', detail: 'Exponential backoff, jitter, retry budgets and dead letters.', topic: 'retry-backoff', guides: ['how-do-we-retry-on-failures'] },
       { id: 'sd-resilience', title: 'Surviving a slow dependency', detail: 'Timeouts, retries with backoff, circuit breakers and bulkheads.', topic: 'circuit-breaker', guides: ['resiliency-patterns'] },
       { id: 'sd-queue', title: 'A distributed message queue', detail: 'Acks, visibility timeouts, dead-letter queues and at-least-once delivery.', topic: 'message-queue', guides: ['types-of-message-queue'] },
