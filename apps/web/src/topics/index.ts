@@ -8,6 +8,7 @@ import { langchain } from './langchain'
 import { langgraph } from './langgraph'
 import { toolCalling } from './tool-calling'
 import { pagination } from './pagination'
+import { sagaOutbox } from './saga-outbox'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
 import { awsEcsFullstack } from './aws-ecs-fullstack'
@@ -123,6 +124,7 @@ const BASE_TOPICS: StaticTopic[] = [
   agentContext,
   toolCalling,
   pagination,
+  sagaOutbox,
   langchain,
   langgraph,
   awsVpc,

@@ -102,6 +102,17 @@ export const ROADMAP: RoadmapPart[] = [
     ],
   },
   {
+    id: 'dev-microservices',
+    area: 'development',
+    stage: 'Advanced',
+    title: 'Microservices patterns',
+    why: 'Once each service owns its data, one order spans several databases. These patterns keep it consistent.',
+    steps: [
+      { id: 'ms-saga', title: 'Saga and transactional outbox', detail: 'Local transactions with compensations, orchestration vs choreography, publishing events safely, and idempotent consumers.', topic: 'saga-outbox', guides: ['orchestration-vs-choreography-microservices', 'scale-life-beyond-distributed-transactions'] },
+      { id: 'ms-saga-practice', title: 'Draw a checkout saga', detail: 'For order, stock, payment and shipping: write each step, its compensation, and what the customer sees while it runs. Then make each step fail in turn.', practice: true },
+    ],
+  },
+  {
     id: 'dev-data',
     area: 'development',
     stage: 'Advanced',

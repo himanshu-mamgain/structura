@@ -2462,6 +2462,48 @@
   "simulator": true
  },
  {
+  "id": "saga-outbox",
+  "title": "Saga Pattern and Transactional Outbox",
+  "blurb": "Keep an order consistent across services with local transactions, compensations and an outbox",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "orchestration-vs-choreography-microservices",
+   "scale-life-beyond-distributed-transactions",
+   "scale-payment-transaction-management-in-microservices-at-mercari"
+  ],
+  "explanation": {
+   "summary": "When each service owns its own database, one order can't be a single transaction: the stock, the payment and the shipment live in different databases. A saga splits the order into local transactions, one per service, each with a compensation that undoes it (a refund, a stock release). If a later step fails, the compensations run in reverse. A transactional outbox makes each step's event safe to publish: the event is saved in the same transaction as the data, and a relay sends it on, so a crash never loses it. Because brokers deliver at least once, consumers keep an inbox of processed message ids so a repeat does nothing.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "langchain",
   "title": "LangChain: Building LLM Apps",
   "blurb": "Standard pieces for LLM apps: one interface for every model, tools, retrievers, and an agent loop with middleware",
