@@ -29,6 +29,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'url-shortener': 'development',
   pastebin: 'development',
   rbac: 'development',
+  authentication: 'development',
   'rate-limiter': 'development',
   'retry-backoff': 'development',
   'circuit-breaker': 'development',

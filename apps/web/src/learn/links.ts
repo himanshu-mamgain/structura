@@ -84,6 +84,8 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'leader-election', terms: ['leader election', 'election timeout'] },
   { topic: 'leader-election', terms: ['consensus'], far: /\bSentinel/ },
   { topic: 'unique-id-generator', terms: ['Snowflake ID', 'Snowflake IDs', 'Snowflake-style', 'Snowflake'], exact: true },
+  { topic: 'authentication', terms: ['JWT', 'JWTs', 'JSON Web Token', 'refresh token', 'refresh tokens', 'session cookie', 'session cookies', 'OAuth', 'OAuth 2.0', 'PKCE'], exact: true },
+  { topic: 'authentication', terms: ['password hashing', 'sign-in', 'authentication'], near: /\b(?:JWT|session|OAuth|cookie|token)/i },
   { topic: 'unique-id-generator', terms: ['unique ID generator', 'ID generator'] },
   { topic: 'leaderboard', section: 'What a Redis sorted set is', terms: ['sorted set', 'sorted sets', 'skip list', 'skip lists', 'ZREVRANK', 'ZREVRANGE'], near: REDIS, nearTopics: [...REDIS_TOPICS, 'leaderboard'], inTopic: true },
   { topic: 'leaderboard', terms: ['leaderboard', 'leaderboards', 'game leaderboard'] },

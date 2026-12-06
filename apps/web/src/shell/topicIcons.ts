@@ -1,8 +1,9 @@
-import { Activity, Bell, BellRing, Blocks, BookOpenCheck, Bot, Boxes, BrainCircuit, Bug, CalendarClock, Car, ChartCandlestick, ChartScatter, Clapperboard, ClipboardPaste, Cloud, Container, Copy, CopyCheck, Cpu, CreditCard, Crown, DatabaseBackup, DatabaseZap, DoorOpen, Earth, FileCode2, FileLock, FilePenLine, FingerprintPattern, FolderSync, Gauge, Globe, Handshake, Inbox, IndianRupee, KeyRound, Layers, LifeBuoy, Link, Link2, ListEnd, ListOrdered, LockKeyhole, type LucideIcon, MapPin, MemoryStick, MessageSquareText, MessagesSquare, MousePointerClick, Network, Orbit, PiggyBank, Podium, Puzzle, Radio, RefreshCw, Route, Router, Rows3, Scale, ServerCog, Shapes, Share2, ShieldAlert, ShieldCheck, Ship, Split, TextSearch, Ticket, Trophy, Undo2, Unplug, Warehouse, Waypoints, Workflow, Wrench } from 'lucide-react'
+import { Activity, Bell, BellRing, Blocks, BookOpenCheck, Bot, Boxes, BrainCircuit, Bug, CalendarClock, Car, ChartCandlestick, ChartScatter, Clapperboard, ClipboardPaste, Cloud, Container, Copy, CopyCheck, Cpu, CreditCard, Crown, DatabaseBackup, DatabaseZap, DoorOpen, Earth, FileCode2, FileLock, FilePenLine, FingerprintPattern, FolderSync, Gauge, Globe, Handshake, IdCard, Inbox, IndianRupee, KeyRound, Layers, LifeBuoy, Link, Link2, ListEnd, ListOrdered, LockKeyhole, type LucideIcon, MapPin, MemoryStick, MessageSquareText, MessagesSquare, MousePointerClick, Network, Orbit, PiggyBank, Podium, Puzzle, Radio, RefreshCw, Route, Router, Rows3, Scale, ServerCog, Shapes, Share2, ShieldAlert, ShieldCheck, Ship, Split, TextSearch, Ticket, Trophy, Undo2, Unplug, Warehouse, Waypoints, Workflow, Wrench } from 'lucide-react'
 
 const ICONS: Record<string, LucideIcon> = {
   'url-shortener': Link2,
   rbac: ShieldCheck,
+  authentication: IdCard,
   'uber-surge': Car,
   'docker-vs-vm': Container,
   'twitter-timeline': MessageSquareText,

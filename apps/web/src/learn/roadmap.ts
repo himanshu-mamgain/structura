@@ -55,6 +55,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-url', title: 'URL shortener', detail: 'Base62 codes, read-heavy caching and redirects.', topic: 'url-shortener' },
       { id: 'cl-paste', title: 'Pastebin', detail: 'Object storage for content, metadata in a database.', topic: 'pastebin' },
       { id: 'cl-rbac', title: 'Role-based access control', detail: 'Users, roles and permissions, checked on every request.', topic: 'rbac' },
+      { id: 'cl-auth', title: 'Sessions, JWT and OAuth', detail: 'How an app remembers who signed in: cookies, signed tokens and "Sign in with Google".', topic: 'authentication' },
     ],
   },
   {

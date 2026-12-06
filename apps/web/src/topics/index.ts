@@ -1,3 +1,4 @@
+import { authentication } from './authentication'
 import { adClickAggregator } from './ad-click-aggregator'
 import { BASE, withBase } from '../base'
 import { objectStorage } from './object-storage'
@@ -108,6 +109,7 @@ const BASE_TOPICS: StaticTopic[] = [
   notificationSystem,
   uniqueIdGenerator,
   leaderboard,
+  authentication,
   ticketBooking,
   stockExchange,
   jobScheduler,
