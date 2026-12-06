@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { stripBase, withBase } from './base'
 import { BookA, Boxes, Briefcase, Clapperboard, GraduationCap, Headphones, House, Loader2, Search, type LucideIcon } from 'lucide-react'
 import { InstallButton } from './pwa/InstallButton'
 import { reloadForNewVersion, updateReady } from './pwa/updates'
@@ -45,7 +46,7 @@ function urlFor(search: string): URL {
   const query = new URLSearchParams(search)
   const topic = query.get('topic')
   query.delete('topic')
-  url.pathname = topic ? `/topic/${topic}/` : '/'
+  url.pathname = withBase(topic ? `/topic/${topic}/` : '/')
   // ?read, not ?read=
   url.search = query.toString().replace(/=(?=&|$)/g, '')
   url.hash = ''
@@ -63,7 +64,7 @@ function readRoute() {
     partId: query.get('part'),
     // Explore and the roadmap can show one area: Development, Infra, Databases or AI.
     area: isArea(area) ? area : null,
-    topicId: query.get('topic') ?? window.location.pathname.match(TOPIC_PATH)?.[1] ?? null,
+    topicId: query.get('topic') ?? stripBase(window.location.pathname).match(TOPIC_PATH)?.[1] ?? null,
     category,
     // The library lives in Explore, so its links open there.
     page: page && PAGES.includes(page) ? page : category ? 'explore' : null,
@@ -191,7 +192,7 @@ export default function App() {
       const link = (e.target as Element | null)?.closest?.('a[data-topic-link]')
       const href = link?.getAttribute('href')
       const url = href ? new URL(href, window.location.origin) : null
-      const id = url?.pathname.match(TOPIC_PATH)?.[1]
+      const id = url ? stripBase(url.pathname).match(TOPIC_PATH)?.[1] : undefined
       if (!url || !id || !topicMeta(id)) return
       e.preventDefault()
       const search = `?topic=${id}${url.searchParams.has('read') ? '&read' : ''}`

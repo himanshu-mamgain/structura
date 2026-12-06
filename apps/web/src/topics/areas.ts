@@ -35,6 +35,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'ad-click-aggregator': 'development',
   'api-gateway': 'development',
   'payment-idempotency': 'development',
+  'payment-system': 'development',
   'unique-id-generator': 'development',
   'notification-system': 'development',
   'message-queue': 'development',
@@ -99,6 +100,9 @@ export const AREA_OF: Record<string, AreaId> = {
   'websocket-scaling': 'development',
   'ai-agent': 'ai',
   'tool-calling': 'ai',
+  pagination: 'databases',
+  'saga-outbox': 'development',
+  'web-push': 'development',
   langchain: 'ai',
   langgraph: 'ai',
 }

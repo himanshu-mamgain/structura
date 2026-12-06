@@ -1,7 +1,7 @@
 // npm run test:push
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { afterSend, dueNotices, freshTopics, keyFor, newTopicsNotice, parseQueue, parseSubscription, payload, upsert } from './push'
+import { afterSend, dueNotices, freshTopics, keyFor, newTopicsNotice, parseQueue, parseSubscription, payload, upsert } from './push.ts'
 
 const now = Date.parse('2026-11-08T13:30:00Z') // 19:00 in India
 const HOUR = 3_600_000

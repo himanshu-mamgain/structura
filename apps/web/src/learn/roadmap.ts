@@ -66,6 +66,7 @@ export const ROADMAP: RoadmapPart[] = [
     steps: [
       { id: 'sd-ids', title: 'Unique IDs at scale', detail: 'Snowflake IDs: sortable, unique and generated without coordination.', topic: 'unique-id-generator' },
       { id: 'sd-notifications', title: 'A notification system', detail: 'Queues, retries and fan-out to push, email and SMS.', topic: 'notification-system' },
+      { id: 'sd-web-push', title: 'Web Push in the browser', detail: 'Service workers, push services, VAPID keys, encrypted payloads, TTL and the web-push library.', topic: 'web-push' },
       { id: 'sd-retries', title: 'Retries without a retry storm', detail: 'Exponential backoff, jitter, retry budgets and dead letters.', topic: 'retry-backoff', guides: ['how-do-we-retry-on-failures'] },
       { id: 'sd-resilience', title: 'Surviving a slow dependency', detail: 'Timeouts, retries with backoff, circuit breakers and bulkheads.', topic: 'circuit-breaker', guides: ['resiliency-patterns'] },
       { id: 'sd-queue', title: 'A distributed message queue', detail: 'Acks, visibility timeouts, dead-letter queues and at-least-once delivery.', topic: 'message-queue', guides: ['types-of-message-queue'] },
@@ -73,6 +74,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'sd-chat', title: 'A chat system', detail: 'WebSockets, presence and message ordering.', topic: 'chat-system' },
       { id: 'sd-websockets', title: 'Scaling WebSockets vs HTTP', detail: 'Connections not requests, pub/sub between servers, pings, reconnect storms and Socket.IO.', topic: 'websocket-scaling', guides: ['shortlong-polling-sse-websocket'] },
       { id: 'sd-scheduler', title: 'A distributed job scheduler', detail: 'Cron at scale: due-time polling, leased runs, retries and dead letters.', topic: 'job-scheduler', guides: ['scale-distributed-task-scheduling-3-parts-at-pagerduty'] },
+      { id: 'sd-payments', title: 'A payment system', detail: 'Hosted card page, signed webhooks, a double-entry ledger and daily reconciliation.', topic: 'payment-system', guides: ['payment-system'] },
       { id: 'sd-tickets', title: 'A ticket booking system', detail: 'Waiting rooms, timed seat holds and never selling a seat twice.', topic: 'ticket-booking' },
       { id: 'sd-timeline', title: 'A timeline with fan-out', detail: 'Push vs pull, and the celebrity problem.', topic: 'twitter-timeline' },
     ],
@@ -99,6 +101,17 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-video', title: 'Video streaming', detail: 'Transcoding, adaptive bitrate and CDNs.', topic: 'video-streaming' },
       { id: 'cl-sync', title: 'File sync', detail: 'Chunking, deduplication and conflict handling.', topic: 'file-sync' },
       { id: 'cl-collab', title: 'Collaborative editing', detail: 'Operational transformation: many people typing in one document.', topic: 'collaborative-editing' },
+    ],
+  },
+  {
+    id: 'dev-microservices',
+    area: 'development',
+    stage: 'Advanced',
+    title: 'Microservices patterns',
+    why: 'Once each service owns its data, one order spans several databases. These patterns keep it consistent.',
+    steps: [
+      { id: 'ms-saga', title: 'Saga and transactional outbox', detail: 'Local transactions with compensations, orchestration vs choreography, publishing events safely, and idempotent consumers.', topic: 'saga-outbox', guides: ['orchestration-vs-choreography-microservices', 'scale-life-beyond-distributed-transactions'] },
+      { id: 'ms-saga-practice', title: 'Draw a checkout saga', detail: 'For order, stock, payment and shipping: write each step, its compensation, and what the customer sees while it runs. Then make each step fail in turn.', practice: true },
     ],
   },
   {
@@ -269,6 +282,17 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'redis-cache', title: 'Caching patterns', detail: 'Cache-aside, TTLs and invalidation, and what happens on a miss storm.', topic: 'query-cache', guides: ['top-5-caching-strategies'] },
       { id: 'redis-distributed', title: 'A cache across many nodes', detail: 'Sharding keys, replication and eviction when one Redis is not enough.', topic: 'distributed-cache', guides: ['memcached-vs-redis'] },
       { id: 'redis-practice', title: 'Add caching and a rate limiter to your Dockerised app', detail: 'Redis in the compose file, cache-aside on one slow endpoint, a limit on the login route.', practice: true },
+    ],
+  },
+  {
+    id: 'db-fast-queries',
+    area: 'databases',
+    stage: 'Intermediate',
+    title: 'Queries that stay fast',
+    why: 'Lists that stay quick on page 6,000, and why OFFSET doesn\'t.',
+    steps: [
+      { id: 'db-pagination', title: 'Pagination at scale', detail: 'Why OFFSET slows down on deep pages, keyset cursors on (created_at, id), previous pages, and totals without COUNT(*).', topic: 'pagination', guides: ['how-do-we-perform-pagination-in-api-design'] },
+      { id: 'db-pagination-practice', title: 'Switch one list to cursors', detail: 'Time an endpoint at page 1 and page 5k with EXPLAIN ANALYZE, add the (created_at, id) index, move it to a cursor, and time it again.', practice: true },
     ],
   },
   {
