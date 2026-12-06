@@ -11,7 +11,7 @@ html {
   height: 6px;
   overflow: hidden;
   border-radius: 3px;
-  background: rgba(41, 45, 50, 0.1);
+  background: rgba(67, 52, 34, 0.1);
 }
 
 .progress-bar > span {
@@ -70,7 +70,7 @@ html {
   height: 6px;
   overflow: hidden;
   border-radius: 3px;
-  background: rgba(41, 45, 50, 0.1);
+  background: rgba(67, 52, 34, 0.1);
 }
 
 .readiness-bar > span {
@@ -165,8 +165,8 @@ html {
   padding: 14px 16px;
   border: 1px solid rgba(250, 204, 21, 0.4);
   border-radius: 14px;
-  background: rgba(255, 253, 248, 0.97);
-  box-shadow: 0 16px 40px rgba(41, 45, 50, 0.15);
+  background: rgba(251, 245, 230, 0.97);
+  box-shadow: 0 16px 40px rgba(67, 52, 34, 0.15);
   font-size: 14px;
 }
 
@@ -293,7 +293,7 @@ html {
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(41, 45, 50, 0.03);
+  background: rgba(67, 52, 34, 0.03);
 }
 
 .stats dt {
@@ -379,7 +379,7 @@ html {
 .continue-play {
   position: absolute;
   color: #fff;
-  filter: drop-shadow(0 2px 6px rgba(41, 45, 50, 0.16));
+  filter: drop-shadow(0 2px 6px rgba(67, 52, 34, 0.16));
 }
 
 .continue-body {
@@ -479,7 +479,7 @@ html {
   margin: 10px 0 18px;
   overflow: hidden;
   border-radius: 3px;
-  background: rgba(41, 45, 50, 0.1);
+  background: rgba(67, 52, 34, 0.1);
 }
 
 .quiz-bar div {
@@ -529,7 +529,7 @@ html {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: rgba(41, 45, 50, 0.08);
+  background: rgba(67, 52, 34, 0.08);
   font-weight: 700;
 }
 
@@ -784,7 +784,7 @@ html {
   z-index: 20;
   width: min(340px, 86vw);
   padding: 4px 14px 14px;
-  box-shadow: 0 20px 40px rgba(41, 45, 50, 0.15);
+  box-shadow: 0 20px 40px rgba(67, 52, 34, 0.15);
 }
 
 /* On a phone the button can sit anywhere in the row, so a panel tied to its edge can run off
@@ -847,7 +847,7 @@ html {
   border-radius: 50%;
   background: radial-gradient(circle at 30% 25%, var(--accent-ink), var(--primary) 45%, #0891b2);
   color: #fff;
-  box-shadow: 0 10px 30px rgba(85, 124, 114, 0.55), inset 0 0 18px rgba(41, 45, 50, 0.25);
+  box-shadow: 0 10px 30px rgba(85, 124, 114, 0.55), inset 0 0 18px rgba(67, 52, 34, 0.25);
   cursor: pointer;
 }
 
@@ -858,7 +858,7 @@ html {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  box-shadow: 0 12px 38px rgba(34, 211, 238, 0.5), inset 0 0 22px rgba(41, 45, 50, 0.3);
+  box-shadow: 0 12px 38px rgba(34, 211, 238, 0.5), inset 0 0 22px rgba(67, 52, 34, 0.3);
   opacity: 0;
   pointer-events: none;
   animation: orb-breathe 4s ease-in-out infinite;
@@ -954,8 +954,8 @@ html {
   overflow: hidden;
   border: 1px solid rgba(85, 124, 114, 0.45);
   border-radius: 20px;
-  background: rgba(255, 253, 248, 0.97);
-  box-shadow: 0 24px 60px rgba(41, 45, 50, 0.16);
+  background: rgba(251, 245, 230, 0.97);
+  box-shadow: 0 24px 60px rgba(67, 52, 34, 0.16);
   backdrop-filter: blur(16px);
   animation: panel-in 0.22s ease-out;
 }
@@ -1171,7 +1171,7 @@ html {
   border: 1px solid rgba(34, 211, 238, 0.4);
   border-radius: 16px;
   background: rgba(247, 245, 239, 0.94);
-  box-shadow: 0 16px 40px rgba(41, 45, 50, 0.15);
+  box-shadow: 0 16px 40px rgba(67, 52, 34, 0.15);
   backdrop-filter: blur(12px);
   font-size: 17px;
   font-weight: 600;
@@ -1521,7 +1521,7 @@ html {
 }
 
 .lesson-chapters button.is-current {
-  background: rgba(41, 45, 50, 0.06);
+  background: rgba(67, 52, 34, 0.06);
   color: var(--text);
   font-weight: 600;
 }
@@ -1553,8 +1553,8 @@ html {
   overflow: hidden;
   border: 1px solid rgba(34, 211, 238, 0.35);
   border-radius: 16px;
-  background: rgba(255, 253, 248, 0.96);
-  box-shadow: 0 16px 40px rgba(41, 45, 50, 0.15);
+  background: rgba(251, 245, 230, 0.96);
+  box-shadow: 0 16px 40px rgba(67, 52, 34, 0.15);
   backdrop-filter: blur(12px);
 }
 
@@ -1812,7 +1812,7 @@ html {
 .inspector-panel {
   padding: 16px 18px;
   border-top: 1px solid var(--line);
-  background: rgba(255, 253, 248, 0.98);
+  background: rgba(251, 245, 230, 0.98);
   font-size: 14px;
 }
 
@@ -1959,7 +1959,7 @@ html {
   margin-top: 8px;
   overflow: hidden;
   border-radius: 3px;
-  background: rgba(41, 45, 50, 0.1);
+  background: rgba(67, 52, 34, 0.1);
 }
 
 .sp-progress span {
@@ -2151,7 +2151,7 @@ html {
   z-index: 61;
   max-height: calc(100dvh - var(--top-h) - 24px);
   overflow-y: auto;
-  box-shadow: 0 24px 60px rgba(41, 45, 50, 0.16);
+  box-shadow: 0 24px 60px rgba(67, 52, 34, 0.16);
 }
 
 @media (min-width: 640px) {
@@ -2619,7 +2619,7 @@ html {
   }
 
   .appbar-tabs .tab:hover {
-    background: rgba(41, 45, 50, 0.05);
+    background: rgba(67, 52, 34, 0.05);
     color: var(--text);
   }
 
@@ -3926,7 +3926,7 @@ html {
 
 .apps-item:hover,
 .apps-item[aria-current='page'] {
-  background: rgba(41, 45, 50, 0.06);
+  background: rgba(67, 52, 34, 0.06);
 }
 
 .apps-mark {
@@ -4583,7 +4583,7 @@ a.btn {
 }
 
 .roadmap-check:hover {
-  background: rgba(41, 45, 50, 0.06);
+  background: rgba(67, 52, 34, 0.06);
 }
 
 .roadmap-step.is-done .roadmap-check {
@@ -4679,7 +4679,7 @@ button.roadmap-step-title:hover {
 
 .roadmap-guide {
   overflow: hidden;
-  background: rgba(41, 45, 50, 0.03);
+  background: rgba(67, 52, 34, 0.03);
   color: var(--muted);
 }
 
@@ -6290,7 +6290,7 @@ button.area-tag {
   flex: 1;
   height: 4px;
   border-radius: 4px;
-  background: rgba(41, 45, 50, 0.12);
+  background: rgba(67, 52, 34, 0.12);
   transition: background 0.3s;
 }
 
@@ -6299,7 +6299,7 @@ button.area-tag {
 }
 
 .lesson-progress .is-here {
-  background: linear-gradient(90deg, var(--primary) 50%, rgba(41, 45, 50, 0.12) 50%);
+  background: linear-gradient(90deg, var(--primary) 50%, rgba(67, 52, 34, 0.12) 50%);
 }
 
 .lesson-count {
@@ -6417,7 +6417,7 @@ button.area-tag {
   border: 1px solid var(--line);
   border-radius: 18px;
   background: rgba(247, 245, 239, 0.94);
-  box-shadow: 0 8px 24px rgba(41, 45, 50, 0.08);
+  box-shadow: 0 8px 24px rgba(67, 52, 34, 0.08);
   backdrop-filter: blur(10px);
 }
 
@@ -6608,7 +6608,7 @@ button.area-tag {
   --dv-bg: var(--card);
   --dv-border: var(--line);
   --dv-header-bg: var(--primary-2);
-  --dv-header-fg: #fffdf8;
+  --dv-header-fg: #fbf5e6;
   --dv-row-fg: var(--text);
   --dv-type-fg: var(--muted);
   --dv-row-hover: var(--card-2);
@@ -6626,7 +6626,7 @@ button.area-tag {
 .data-model .react-flow__controls {
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 1px 4px rgba(41, 45, 50, 0.14);
+  box-shadow: 0 1px 4px rgba(67, 52, 34, 0.14);
 }
 
 .data-model .react-flow__controls-button {

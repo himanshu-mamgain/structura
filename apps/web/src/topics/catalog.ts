@@ -1,4 +1,5 @@
 import type { AreaId } from './areas'
+import { BASE, withBase } from '../base'
 import data from './catalog.json'
 import type { StaticTopic, TopicReel } from './types'
 
@@ -25,7 +26,10 @@ export interface TopicMeta {
   story?: unknown
 }
 
-export const TOPICS = data as unknown as TopicMeta[]
+export const TOPICS = (data as unknown as TopicMeta[]).map((t) =>
+  // Served from a sub-folder (GitHub Pages), videos and covers live under the base path.
+  BASE && (t.video || t.reels?.length) ? { ...t, video: withBase(t.video), reels: t.reels?.map((r) => ({ ...r, video: withBase(r.video) })) } : t,
+)
 
 /** A video's cover image, and the small copy (300px wide) for tiles and cards. */
 export const cover = (video: string) => video.replace(/\.mp4$/, '.jpg')

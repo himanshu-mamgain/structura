@@ -5,6 +5,7 @@
 // `npm run test:links` checks that every target topic and section exists.
 
 import type { Block, Rich } from './notesFormat'
+import { withBase } from '../base'
 
 export interface LinkRule {
   /** The topic that explains it. */
@@ -40,7 +41,20 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'redis-persistence', terms: ['AOF', 'RDB snapshot', 'RDB snapshots', 'RDB', 'appendfsync'], exact: true },
   { topic: 'redis-persistence', terms: ['append-only file'], near: REDIS, nearTopics: REDIS_TOPICS },
   { topic: 'redis-persistence', terms: ['persistence', 'fsync'], near: REDIS, nearTopics: ['redis-basics', 'redis-replication', 'distributed-cache'] },
-  { topic: 'locking', terms: ['distributed lock', 'distributed locks', 'Redis lock', 'Redis locks', 'fencing token', 'fencing tokens', 'Redlock'] },
+  { topic: 'locking', section: 'Mutex: a lock inside one program', terms: ['mutex', 'mutexes', 'mutual exclusion'], inTopic: true },
+  { topic: 'locking', section: 'What a race condition is', terms: ['race condition', 'race conditions', 'lost update', 'lost updates'], inTopic: true },
+  { topic: 'locking', section: 'The paused holder, and fencing tokens', terms: ['fencing token', 'fencing tokens'], inTopic: true },
+  { topic: 'saga-outbox', section: 'What a saga is', terms: ['saga pattern', 'Saga pattern', 'saga', 'sagas', 'compensating transaction', 'compensating transactions'], inTopic: true },
+  { topic: 'saga-outbox', section: 'The transactional outbox', terms: ['transactional outbox', 'outbox pattern', 'outbox table', 'dual-write problem', 'dual write', 'dual-write'], inTopic: true },
+  { topic: 'saga-outbox', section: 'Orchestration or choreography', terms: ['saga orchestrator', 'orchestration vs choreography', 'orchestration or choreography', 'choreography'], inTopic: true },
+  { topic: 'saga-outbox', section: 'Duplicates: the inbox table', terms: ['inbox table', 'idempotent consumer', 'idempotent consumers'], inTopic: true },
+  { topic: 'pagination', section: 'How keyset pagination works', terms: ['keyset pagination', 'cursor pagination', 'cursor-based pagination', 'keyset cursor', 'keyset cursors'], inTopic: true },
+  { topic: 'pagination', section: 'How OFFSET works underneath, and why it slows down', terms: ['offset pagination', 'deep pages', 'deep pagination'], inTopic: true },
+  { topic: 'pagination', terms: ['pagination', 'paginate', 'paginated'] },
+  { topic: 'locking', section: 'Database locks: let the data guard itself', terms: ['FOR NO KEY UPDATE', 'FOR KEY SHARE', 'row-lock levels', 'row lock levels'], exact: true, inTopic: true },
+  { topic: 'locking', section: 'Table locks in Postgres: locking the whole table', terms: ['table lock', 'table locks', 'table-level lock', 'table-level locks', 'ACCESS EXCLUSIVE', 'lock_timeout'], inTopic: true },
+  { topic: 'locking', section: 'Table locks in Postgres: locking the whole table', terms: ['advisory lock', 'advisory locks'], inTopic: true },
+  { topic: 'locking', terms: ['distributed lock', 'distributed locks', 'Redis lock', 'Redis locks', 'Redlock'] },
   { topic: 'redis-basics', terms: ['sorted set', 'sorted sets'] },
   { topic: 'redis-basics', terms: ['Redis'], exact: true },
 
@@ -93,6 +107,9 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'url-shortener', section: 'URL, URI and URN', terms: ['URI', 'URIs', 'URN', 'URNs'], exact: true, inTopic: true },
   { topic: 'url-shortener', terms: ['base62', 'base 62', 'URL shortener'] },
   { topic: 'twitter-timeline', terms: ['fan-out on write', 'fan-out on read', 'fanout', 'home timeline'] },
+  { topic: 'web-push', section: 'How it works underneath', terms: ['VAPID', 'VAPID key', 'VAPID keys'], exact: true, inTopic: true },
+  { topic: 'web-push', section: 'The web-push library', terms: ['web-push library', 'npx web-push'], inTopic: true },
+  { topic: 'web-push', terms: ['Web Push', 'web push', 'push subscription', 'push subscriptions', 'PushManager'] },
   { topic: 'notification-system', terms: ['push notification', 'push notifications'] },
   { topic: 'search-autocomplete', terms: ['autocomplete', 'typeahead', 'trie'] },
   { topic: 'proximity-service', terms: ['geohash', 'geohashes', 'quadtree'] },
@@ -125,6 +142,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'langgraph', section: 'Pause for a person: interrupt and resume', terms: ['interrupt()', 'human-in-the-loop'], inTopic: true },
   { topic: 'langgraph', terms: ['LangGraph', 'StateGraph'], exact: true },
   { topic: 'langchain', section: 'Middleware: rules around every step', terms: ['humanInTheLoopMiddleware', 'agent middleware'], inTopic: true },
+  { topic: 'llm-guardrails', section: 'Evaluating an agent, and the tools for it: LangSmith vs Langfuse', terms: ['LangSmith', 'Langfuse'], exact: true, inTopic: true },
   { topic: 'langchain', terms: ['LangChain', 'createAgent', 'create_agent'], exact: true },
   { topic: 'llm-inference', section: 'The KV cache', terms: ['KV cache', 'KV caches', 'paged attention', 'PagedAttention'], inTopic: true },
   { topic: 'llm-inference', section: 'Quantization: fewer bits for each weight', terms: ['quantization', 'quantized', 'quantize'], far: /product quantization|IVF|\bPQ\b|vector/i, inTopic: true },
@@ -144,6 +162,7 @@ export const LINK_RULES: LinkRule[] = [
 
   // Infra
   { topic: 'docker-vs-vm', section: 'Writing a Dockerfile', terms: ['Dockerfile', 'Dockerfiles'], exact: true },
+  { topic: 'docker-vs-vm', section: 'Dockerfile vs docker-compose.yaml', terms: ['Docker Compose', 'docker-compose.yaml', 'compose.yaml', 'Compose file', 'Compose files'], inTopic: true },
   { topic: 'docker-vs-vm', section: 'Container vs virtual machine', terms: ['virtual machine', 'virtual machines', 'hypervisor'] },
   { topic: 'docker-vs-vm', terms: ['Docker'], exact: true },
   { topic: 'aws-vpc', section: 'Security groups and network ACLs', terms: ['security group', 'security groups', 'network ACL', 'network ACLs'] },
@@ -180,8 +199,8 @@ export const anchor = (heading: string) => `read-${heading.toLowerCase().replace
 
 /** Where a rule's link goes: the section in Read mode, or the topic itself. */
 export function hrefOf(rule: LinkRule, read: boolean): string {
-  if (rule.section) return `/topic/${rule.topic}/?read#${anchor(rule.section)}`
-  return `/topic/${rule.topic}/${read ? '?read' : ''}`
+  if (rule.section) return withBase(`/topic/${rule.topic}/?read#${anchor(rule.section)}`)
+  return withBase(`/topic/${rule.topic}/${read ? '?read' : ''}`)
 }
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

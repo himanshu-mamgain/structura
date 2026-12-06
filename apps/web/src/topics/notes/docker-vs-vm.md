@@ -377,6 +377,140 @@ docker compose down -v          # ...and delete the volumes: the database is gon
 
 ---
 
+## Dockerfile vs docker-compose.yaml
+
+They're often confused because both are "Docker config files", but they answer different questions:
+
+- A **Dockerfile** is the **recipe for one image**: which base to start from, which files to copy in, what to install, and which command starts the app. It describes what the app *is*.
+- A **Compose file** (`compose.yaml`, or the older name `docker-compose.yaml`) is the **plan for running several containers together**: which services exist, which image each uses, their ports, environment variables, volumes, networks and start order. It describes how the app *runs here*.
+
+A Dockerfile alone gives you one image and one `docker run` at a time. A Compose file alone can run ready-made images (Postgres, Redis) with no Dockerfile at all. Most projects use both: the Compose file points at the Dockerfile to build the app's own image, and runs it next to ready-made ones.
+
+| | Dockerfile | Compose file |
+| --- | --- | --- |
+| Describes | How to build **one image** | How to run **several containers together** |
+| Answers | "What's inside my app's container?" | "Which containers run, and how are they wired up?" |
+| Written in | Dockerfile instructions (`FROM`, `RUN`, `COPY`, `CMD`) | YAML: `services`, `volumes`, `networks` |
+| Main command | `docker build -t shop/api .` | `docker compose up` |
+| Output | An image, stored and shared through a registry | Running containers, a network and volumes on one machine |
+| Used in production? | Always: every deploy starts from an image | Rarely for big systems: an orchestrator (ECS, Kubernetes) runs the images instead |
+| Can work alone? | Yes, with `docker run` | Yes, with ready-made images only |
+
+### How the two connect: `build:`
+
+The Compose file's `build:` key tells Compose to build a service's image from a Dockerfile:
+
+```yaml
+services:
+  api:
+    build:
+      context: .               # the folder sent to the builder (the build context)
+      dockerfile: Dockerfile   # the default name; set it if yours is called something else
+      target: build            # stop at the multi-stage build's "build" stage (for development)
+      args:
+        NODE_VERSION: "22"     # becomes ARG NODE_VERSION inside the Dockerfile
+    image: shop/api:dev        # the name to give the image it builds
+```
+
+`build: .` is the short form of `context: .` with the default Dockerfile. `target:` picks one stage of a multi-stage Dockerfile, so the same Dockerfile can give a development image (with dev tools) and a slim production one. `args:` fills the Dockerfile's `ARG` values. Like `ARG`, they're visible in the image history, so never pass secrets this way.
+
+### Follow `docker compose up --build`, step by step
+
+The project folder is called `shop`, and `compose.yaml` is the three-service file above (api, db, cache):
+
+| Step | What Compose does | Which file decides |
+| --- | --- | --- |
+| 1 | Reads `compose.yaml`, then merges `compose.override.yaml` if it exists | Compose files |
+| 2 | Fills in any `${VARIABLE}` from your shell or the project's `.env` file | Compose file + `.env` |
+| 3 | Builds the `api` image: runs the Dockerfile's instructions, reusing cached layers that haven't changed | Dockerfile |
+| 4 | Pulls `postgres:17` and `redis:7-alpine` if they aren't on the machine yet | Compose file (`image:`) |
+| 5 | Creates a network called `shop_default` (the project name is the folder's name) and the volume `shop_pgdata` | Compose file |
+| 6 | Starts `db` and `cache`, then waits until `db`'s health check passes | Compose file (`depends_on`, `healthcheck`) |
+| 7 | Starts `api` with its environment variables and port `8080:3000`; it reaches the database at `db:5432` | Compose file |
+| 8 | Inside the container, runs the Dockerfile's `CMD`, unless the Compose file set `command:` | Dockerfile, unless Compose overrides |
+
+Steps 3 and 8 come from the Dockerfile; everything else comes from the Compose file. Change only your code, and step 3 rebuilds just the last layers. Change only `compose.yaml` (a port, a variable), and nothing is rebuilt: `docker compose up` recreates only the containers whose settings changed.
+
+### Which setting goes where, and which one wins
+
+Some settings can be written in either file. **The Compose file wins**, because it's applied when the container starts, on top of the image's defaults:
+
+| Setting | In the Dockerfile | In the Compose file | Which applies |
+| --- | --- | --- | --- |
+| Base image | `FROM node:22-slim` | `image:` (or `build:`, which uses the Dockerfile's `FROM`) | Compose's `image:` when there's no `build:` |
+| Install dependencies | `RUN npm ci` | Not possible | Dockerfile only |
+| Copy your code in | `COPY . .` | A bind mount (`./src:/app/src`) for development | Both: the mount hides the copied files while it's there |
+| Start command | `CMD ["node", "dist/server.js"]` | `command: npm run dev` | Compose |
+| Fixed executable | `ENTRYPOINT` | `entrypoint:` | Compose |
+| Environment variables | `ENV NODE_ENV=production` | `environment:` or `env_file:` | Compose (see the order below) |
+| Ports | `EXPOSE 3000` only documents the port | `ports: ["8080:3000"]` publishes it | Only Compose's `ports` makes it reachable |
+| Health check | `HEALTHCHECK …` | `healthcheck:` | Compose |
+| User | `USER node` | `user:` | Compose |
+| Build-time variables | `ARG NODE_VERSION` | `build: args:` | Compose fills the Dockerfile's `ARG` |
+| Data that must survive | `VOLUME` (marks a folder) | `volumes:` (names and mounts it) | Compose decides what's mounted |
+| Restart policy | Not possible | `restart: unless-stopped` | Compose only |
+| Start order, networks, how many copies | Not possible | `depends_on`, `networks`, `deploy.replicas` | Compose only |
+
+A rule that decides almost every case: **what the app needs to exist goes in the Dockerfile; how it runs in this place goes in the Compose file.** The Node version, packages, code and start command belong in the Dockerfile, so the image is the same everywhere. Ports, passwords, which database to talk to and local mounts belong in the Compose file, because they differ between your laptop, CI (continuous integration: the server that builds and tests every push) and production.
+
+### Environment variables: `.env` vs `env_file`
+
+Two features with similar names do different jobs:
+
+- **The project `.env` file** (next to `compose.yaml`) fills in `${…}` placeholders **in the Compose file itself**. On its own, it puts nothing into any container.
+- **`env_file:`** on a service passes every line of that file **into that container's environment**.
+
+```yaml
+services:
+  api:
+    image: shop/api:${TAG}   # TAG comes from .env (TAG=1.4) or your shell
+    env_file: api.env        # every line of api.env becomes a variable inside the api container
+    environment:
+      NODE_ENV: development  # set directly; beats the same name from env_file and the image
+```
+
+When the same variable is set in several places, Compose uses this order, highest first: `docker compose run -e`; then `environment:` or `env_file:` values filled in from your shell or `.env`; then a plain value in `environment:`; then `env_file:`; and last, the image's own `ENV`.
+
+### One Dockerfile, a Compose file for each place
+
+Compose reads `compose.yaml` and, if it's there, `compose.override.yaml`, and merges them. That gives a clean split:
+
+```yaml
+# compose.override.yaml: development only, applied automatically by `docker compose up`
+services:
+  api:
+    build:
+      context: .
+      target: build                # the stage with dev dependencies
+    command: npm run dev           # restart on code changes
+    volumes:
+      - ./src:/app/src             # edit on your laptop, see it in the container
+    environment:
+      LOG_LEVEL: debug
+```
+
+```bash
+docker compose up                                        # compose.yaml + compose.override.yaml
+docker compose -f compose.yaml -f compose.prod.yaml up -d  # base + production, no dev override
+```
+
+When files are merged, a single value (`image`, `command`) from the later file replaces the earlier one; `ports` lists are joined; `environment` is merged by variable name; and `volumes` are merged by the path inside the container.
+
+### `docker-compose` or `docker compose`?
+
+`docker-compose` (with a hyphen) is **Compose v1**, an old separate Python program, no longer maintained. `docker compose` (with a space) is **Compose v2**, written in Go and built into the Docker command line. Use v2. Both read the same files; the preferred file name is `compose.yaml`, and `docker-compose.yaml` still works.
+
+### Common mix-ups
+
+- Putting the database password in the Dockerfile (`ENV DB_PASSWORD=…`): it's baked into the image for everyone who pulls it. Pass it in the Compose file, from a file that isn't committed, or as a secret.
+- Expecting `EXPOSE` to open a port: it only documents it. `ports:` publishes it.
+- Changing `compose.yaml` and running `docker compose build`: nothing in the image changed. `docker compose up -d` applies it.
+- Changing the Dockerfile and running `docker compose up`: it reuses the old image. Add `--build`.
+- Writing `RUN npm ci` steps in Compose's `command:`: dependencies get reinstalled at every start. Installing is the Dockerfile's job.
+- A bind mount in production: the container then depends on files on that one server. Production runs the image as built.
+
+---
+
 ## From laptop to production
 
 ```text
@@ -430,6 +564,8 @@ Many containers across many machines, with scaling and healing?   → an orchest
 - Mounting `/var/run/docker.sock` into a container, or `--privileged`: that container now controls the host.
 - A memory limit with no matching heap size: Node grows past it and is OOM-killed (137) under load. Set `--max-old-space-size` to about three quarters of the limit.
 - Treating `depends_on` as "wait until ready".
+- Secrets in the Dockerfile instead of the Compose file or a secret store: they ship inside the image.
+- Editing the Dockerfile, then `docker compose up` without `--build`: the old image keeps running.
 
 ---
 
@@ -471,6 +607,18 @@ A: Put them on the same user-defined network (Compose does this for you) and use
 
 A: `docker stop` sends `SIGTERM` and waits 10 s before `SIGKILL`. Your app is PID 1 in its container, and PID 1 ignores a `SIGTERM` it has no handler for. Node adds no `SIGTERM` handler by default, and a shell-form `CMD` makes `sh` PID 1, which doesn't pass the signal on. Use exec form, handle `SIGTERM` (close the server, then exit), or add `--init`.
 
+**Q: Dockerfile vs docker-compose.yaml?**
+
+A: A Dockerfile is the recipe for one image: base image, files, installed packages and the start command. A Compose file runs several containers together on one machine: which images, their ports, environment variables, volumes, network and start order. Compose usually builds the app's own image from its Dockerfile (`build:`) and runs it next to ready-made images such as Postgres and Redis. Settings in both, like the start command or environment variables, are taken from the Compose file.
+
+**Q: What belongs in the Dockerfile, and what in the Compose file?**
+
+A: What the app needs to exist goes in the Dockerfile, so the image is the same everywhere: the runtime, packages, code and start command. How it runs in a particular place goes in the Compose file: ports, passwords, which database, local mounts, restart policy. Secrets never go in the Dockerfile, because they'd be baked into the image.
+
+**Q: Would you use Docker Compose in production?**
+
+A: For a small app on one server, it can be fine. For anything that needs several machines, automatic restarts across them, rolling deploys and scaling, you hand the same images to an orchestrator such as ECS or Kubernetes. Compose stays for development and CI.
+
 **Q: Docker vs Kubernetes?**
 
 A: Docker builds images and runs containers on one machine. Kubernetes (or ECS) runs containers across a cluster of machines: it decides where each one goes, keeps the requested number running, restarts failed ones, rolls out new versions gradually, gives services stable names and scales them. They work together: you build with Docker, and the orchestrator runs what you built.
@@ -497,6 +645,9 @@ A: Not by itself, because every container shares the host kernel. For untrusted 
 - [Docker: Volumes](https://docs.docker.com/engine/storage/volumes/)
 - [Docker: Networking overview](https://docs.docker.com/engine/network/)
 - [Docker: Control startup order in Compose](https://docs.docker.com/compose/how-tos/startup-order/)
+- [Docker: Merge Compose files](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/)
+- [Docker: Environment variables precedence in Compose](https://docs.docker.com/compose/how-tos/environment-variables/envvars-precedence/)
+- [Docker: Migrate to Compose v2](https://docs.docker.com/compose/migrate)
 - [Linux namespaces (man 7 namespaces)](https://man7.org/linux/man-pages/man7/namespaces.7.html)
 - [docker-curriculum](https://docker-curriculum.com/): a free hands-on tutorial (MIT)
 - [Firecracker](https://firecracker-microvm.github.io/)

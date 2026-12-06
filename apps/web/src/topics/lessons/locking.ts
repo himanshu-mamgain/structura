@@ -20,6 +20,20 @@ const lesson: Lesson = {
       example: 'BEGIN;\nSELECT status FROM seats WHERE id = \'14A\' FOR UPDATE;\nUPDATE seats SET status = \'booked\' WHERE id = \'14A\';\nCOMMIT;',
     },
     {
+      title: 'Postgres has four row-lock levels',
+      text: 'From weakest to strongest: FOR KEY SHARE, FOR SHARE, FOR NO KEY UPDATE, FOR UPDATE. A foreign-key check takes KEY SHARE; a plain UPDATE takes NO KEY UPDATE. Those two don\'t block each other, so new bookings don\'t wait for edits to the user\'s row.',
+      focus: ['Seats Table'],
+      example: 'INSERT INTO bookings (…, user_id) VALUES (…, 1201);  -- KEY SHARE on user 1201\nUPDATE users SET phone = … WHERE id = 1201;          -- NO KEY UPDATE: no wait\nDELETE FROM users WHERE id = 1201;                    -- FOR UPDATE: waits',
+      remember: 'A plain SELECT takes no row lock at all.',
+    },
+    {
+      title: 'Every statement locks the table too',
+      text: 'Postgres has eight table-lock modes. SELECT, INSERT and UPDATE take mild ones that never block each other. Most ALTER TABLE takes ACCESS EXCLUSIVE, which blocks even SELECT, and new queries queue behind it while it waits.',
+      focus: ['Seats Table'],
+      example: 'SET lock_timeout = \'3s\';\nALTER TABLE orders ADD COLUMN coupon text;\n-- times out? wait, then run it again',
+      remember: 'Migrations: set lock_timeout and build indexes CONCURRENTLY.',
+    },
+    {
       title: 'Or one update that checks itself',
       text: 'Even simpler: one UPDATE that only succeeds if the seat is still free. If it changes 0 rows, someone else got there first. Nobody waits at all.',
       focus: ['Seats Table'],

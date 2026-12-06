@@ -1,4 +1,5 @@
 import { CopyLink } from './Share'
+import { withBase } from '../base'
 import { type FormEvent, Fragment, type ReactNode, useEffect, useState } from 'react'
 import { ArrowUpRight, Check, ChevronRight, FileText, KeyRound, Link2, Loader2, Lock, NotebookPen, Send } from 'lucide-react'
 import { ago } from '../learn/progress'
@@ -323,13 +324,13 @@ function Text({ r, index, onNote }: { r: Rich[]; index?: NotesIndex; onNote: (id
         if (marks.includes('u')) el = <u>{el}</u>
         // Links to topics stay in the app: /topic/… deep links (learn/links.ts) are opened
         // by App.tsx, /?topic=… by read mode.
-        if (href?.startsWith('/topic/')) el = <a href={href} className="topic-link" data-topic-link>{el}</a>
-        else if (href?.startsWith('/?')) el = <a href={href}>{el}</a>
+        if (href?.startsWith('/topic/')) el = <a href={withBase(href)} className="topic-link" data-topic-link>{el}</a>
+        else if (href?.startsWith('/?')) el = <a href={withBase(href)}>{el}</a>
         else if (href) {
           const target = index ? noteIdIn(href, index) : null
           el = target ? (
             <a
-              href={`/?note=${target}`}
+              href={withBase(`/?note=${target}`)}
               onClick={(e) => {
                 e.preventDefault()
                 onNote(target)

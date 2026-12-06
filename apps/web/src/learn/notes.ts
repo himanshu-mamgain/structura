@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { withBase } from '../base'
 import type { TopicMeta } from '../topics/catalog'
 import { exportKey, fromBase64, importKey, deriveKey, type NoteFile, type NoteMeta, type NotesIndex, type PublishedIndex, seal, toBase64, unseal } from './notesFormat'
 
@@ -32,7 +33,7 @@ async function start() {
   if (started) return
   started = true
   try {
-    const res = await fetch('/notion/index.json', { cache: 'no-cache' })
+    const res = await fetch(withBase('/notion/index.json'), { cache: 'no-cache' })
     // A site built without notes has no file (or answers with the app's page).
     if (!res.ok || !res.headers.get('content-type')?.includes('json')) return set({ status: 'none' })
     const published = (await res.json()) as PublishedIndex
@@ -117,7 +118,7 @@ export async function saveNote(topic: TopicMeta, text: string): Promise<string> 
   const data = toBase64(await seal(key, new TextEncoder().encode(JSON.stringify(note))))
   let res: Response
   try {
-    res = await fetch('/api/notion-note', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data }) })
+    res = await fetch(NOTE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data }) })
   } catch {
     throw new Error("You're offline. Your note is kept here; save it when you're back online.")
   }
@@ -125,6 +126,10 @@ export async function saveNote(topic: TopicMeta, text: string): Promise<string> 
   if (!res.ok || !body.url) throw new Error(body.error ?? `Saving failed (${res.status}).`)
   return body.url
 }
+
+// Where "Write a note" sends a sealed note: a Supabase Edge Function on GitHub Pages
+// (VITE_NOTE_URL), or the old Netlify Function on a host that has one.
+const NOTE_URL = (import.meta.env.VITE_NOTE_URL as string | undefined) || withBase('/api/notion-note')
 
 async function fetchBytes(url: string) {
   const res = await fetch(url)
@@ -137,7 +142,7 @@ const files = new Map<string, Promise<NoteFile>>()
 export function loadNote(id: string): Promise<NoteFile> {
   let file = files.get(id)
   if (!file) {
-    file = fetchBytes(`/notion/${id}.${key ? 'bin' : 'json'}`).then((bytes) => JSON.parse(new TextDecoder().decode(bytes)) as NoteFile)
+    file = fetchBytes(withBase(`/notion/${id}.${key ? 'bin' : 'json'}`)).then((bytes) => JSON.parse(new TextDecoder().decode(bytes)) as NoteFile)
     file.catch(() => files.delete(id))
     files.set(id, file)
   }
