@@ -25,6 +25,8 @@ concurrency:
 
 env:
   BASE_PATH: /structura/
+  # onnxruntime-node (the voice engine's Node build) tries to download GPU files that don't exist; skip them.
+  npm_config_onnxruntime_node_install_cuda: skip
   URL: https://himanshu-mamgain.github.io/structura
 
 jobs:
