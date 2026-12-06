@@ -5,6 +5,7 @@
 // `npm run test:links` checks that every target topic and section exists.
 
 import type { Block, Rich } from './notesFormat'
+import { withBase } from '../base'
 
 export interface LinkRule {
   /** The topic that explains it. */
@@ -191,8 +192,8 @@ export const anchor = (heading: string) => `read-${heading.toLowerCase().replace
 
 /** Where a rule's link goes: the section in Read mode, or the topic itself. */
 export function hrefOf(rule: LinkRule, read: boolean): string {
-  if (rule.section) return `/topic/${rule.topic}/?read#${anchor(rule.section)}`
-  return `/topic/${rule.topic}/${read ? '?read' : ''}`
+  if (rule.section) return withBase(`/topic/${rule.topic}/?read#${anchor(rule.section)}`)
+  return withBase(`/topic/${rule.topic}/${read ? '?read' : ''}`)
 }
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

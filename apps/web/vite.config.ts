@@ -4,7 +4,12 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// GitHub Pages serves the app from a sub-folder (BASE_PATH=/structura/); everywhere else, the root.
+const base = process.env.BASE_PATH ?? '/'
+const under = (folder: string) => new RegExp(`^${base.replace(/\/$/, '')}/${folder}/`)
+
 export default defineConfig({
+  base,
   resolve: {
     alias: [
       // The data model view never parses DBML in the browser (see src/diagram/no-dbml-parser.ts).
@@ -20,7 +25,7 @@ export default defineConfig({
       // Icons are generated from public/favicon.svg by pwa-assets.config.ts.
       pwaAssets: { config: true, overrideManifestIcons: true },
       manifest: {
-        id: '/',
+        id: base,
         name: 'Structura: system design, visualised',
         short_name: 'Structura',
         description:
@@ -30,18 +35,18 @@ export default defineConfig({
         background_color: '#f7f5ef',
         display: 'standalone',
         orientation: 'any',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         shortcuts: [
-          { name: 'Quiz', short_name: 'Quiz', url: '/?page=quiz', description: 'Test yourself on the fundamentals' },
-          { name: 'Glossary', short_name: 'Glossary', url: '/?page=glossary', description: 'System design terms' },
-          { name: 'URL Shortener', short_name: 'URL Shortener', url: '/?topic=url-shortener' },
+          { name: 'Quiz', short_name: 'Quiz', url: `${base}?page=quiz`, description: 'Test yourself on the fundamentals' },
+          { name: 'Glossary', short_name: 'Glossary', url: `${base}?page=glossary`, description: 'System design terms' },
+          { name: 'URL Shortener', short_name: 'URL Shortener', url: `${base}?topic=url-shortener` },
         ],
         // Shown on Android's install sheet and in app stores (captured from the running app at 390x844 and 1536x960).
         screenshots: [
-          { src: '/screenshots/phone-home.png', sizes: '780x1688', type: 'image/png', form_factor: 'narrow', label: 'Home: continue learning and videos' },
-          { src: '/screenshots/phone-topic.png', sizes: '780x1688', type: 'image/png', form_factor: 'narrow', label: 'An interactive topic' },
-          { src: '/screenshots/wide-topic.png', sizes: '1536x960', type: 'image/png', form_factor: 'wide', label: 'Topic dashboard with diagram and video' },
+          { src: `${base}screenshots/phone-home.png`, sizes: '780x1688', type: 'image/png', form_factor: 'narrow', label: 'Home: continue learning and videos' },
+          { src: `${base}screenshots/phone-topic.png`, sizes: '780x1688', type: 'image/png', form_factor: 'narrow', label: 'An interactive topic' },
+          { src: `${base}screenshots/wide-topic.png`, sizes: '1536x960', type: 'image/png', form_factor: 'wide', label: 'Topic dashboard with diagram and video' },
         ],
       },
       workbox: {
@@ -59,7 +64,7 @@ export default defineConfig({
           {
             // Commute-mode lessons saved for offline (learn/commute.ts) play from the cache, seeking
             // included, with no connection; unsaved ones stream as usual.
-            urlPattern: ({ url }) => url.pathname.startsWith('/lessons/') && url.pathname.endsWith('.m4a'),
+            urlPattern: ({ url }) => url.pathname.includes('/lessons/') && url.pathname.endsWith('.m4a'),
             handler: 'CacheFirst',
             options: { cacheName: 'structura-lessons', rangeRequests: true, cacheableResponse: { statuses: [200] } },
           },
@@ -72,14 +77,14 @@ export default defineConfig({
           },
           {
             // Notion notes (scripts/notion.ts): fresh when online, the last copy when offline.
-            urlPattern: ({ url }) => url.pathname.startsWith('/notion/'),
+            urlPattern: ({ url }) => url.pathname.includes('/notion/'),
             handler: 'NetworkFirst',
             options: { cacheName: 'structura-notes', networkTimeoutSeconds: 4, cacheableResponse: { statuses: [200] } },
           },
           {
             // Videos the learner saved for offline (see OfflineVideo.tsx) play from the
             // cache, seeking included; others stream from the network as usual.
-            urlPattern: ({ url }) => url.pathname.startsWith('/videos/') && url.pathname.endsWith('.mp4'),
+            urlPattern: ({ url }) => url.pathname.includes('/videos/') && url.pathname.endsWith('.mp4'),
             handler: 'CacheFirst',
             options: {
               cacheName: 'structura-videos',
@@ -89,7 +94,7 @@ export default defineConfig({
           },
         ],
         // Files under /licenses and /videos are real files, not app routes.
-        navigateFallbackDenylist: [/^\/licenses\//, /^\/videos\//, /^\/notion\//, /^\/api\//, /^\/voice-samples\//],
+        navigateFallbackDenylist: [under('licenses'), under('videos'), under('notion'), under('api'), under('voice-samples')],
       },
     }),
   ],

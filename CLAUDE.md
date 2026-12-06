@@ -3,8 +3,8 @@
 A PWA for learning system design by seeing it work. Each topic is an interactive,
 hand-drawn architecture diagram (rough.js), a step-by-step walkthrough with a
 "try your own input" simulator, an explanation, code, a data model, key
-takeaways and (for some) a narrated Remotion video. Deployed to Netlify as a
-static site from `main`: https://structura-web.netlify.app
+takeaways and (for some) a narrated Remotion video. Deployed to **GitHub Pages** as a
+static site from `main`: https://himanshu-mamgain.github.io/structura/ (see "Deploying").
 
 ## Hard rules
 
@@ -26,8 +26,8 @@ static site from `main`: https://structura-web.netlify.app
   it into more without the owner asking.
 - **Work on a branch and open a pull request, then merge it. Never push to `main`.**
   Every change lands through a PR, and the owner wants Claude to merge its own PRs
-  (including the daily topic routine's) once the Netlify deploy preview and any CI
-  pass and the PR is mergeable, with a merge commit. If a check fails, fix it on the
+  (including the daily topic routine's) once the **Check** workflow (`.github/workflows/ci.yml`)
+  passes and the PR is mergeable, with a merge commit. If a check fails, fix it on the
   branch; if it can't be made green or a conflict can't be resolved safely, leave the
   PR open and say what is blocking.
 - **Respect source licences** (see "Sources" below). When in doubt, link, don't copy.
@@ -111,6 +111,31 @@ npm workspaces, TypeScript 7, React 19, Vite 8.
 - `packages/shared`: zod schemas for diagrams, ERDs, traces and explanations (`src/schemas.ts`).
 - `packages/sim`: Rust load simulator compiled to WASM. `pkg/` is committed, so
   **Rust is not needed** unless you change `packages/sim/src`.
+
+## Deploying (GitHub Pages)
+
+Netlify went down for good in December 2026, so the site moved to GitHub Pages, in a sub-folder:
+**https://himanshu-mamgain.github.io/structura/**. Schemata, DSA Atlas and Studia are its neighbours
+(`/schemata/`, `/dsa-atlas/`, `/studia/`) on the same address.
+
+- `.github/workflows/pages.yml` builds and publishes `main` on every push. `ci.yml` (**Check**) runs
+  typecheck, the content tests and the same build on every pull request: it is the check to wait for.
+- **The base path.** The build sets `BASE_PATH=/structura/`, so Vite's `base` and `import.meta.env.BASE_URL`
+  carry it. Every root path the app builds goes through `withBase()` from `src/base.ts`
+  (`/topic/kafka/` → `/structura/topic/kafka/`), and `stripBase()` reads the route back. Data keeps
+  plain paths (`/videos/x.mp4` in `videos.json`, `catalog.json`, `lessons.json`); `catalog.ts`,
+  `topics/index.ts` and `commute.ts` add the base when they load it. **Never write a root path into an
+  `href`, `src` or `fetch` without `withBase`.** Locally, without `BASE_PATH`, everything stays at `/`.
+- Pages has no rewrites or headers: the workflow copies `index.html` to `404.html`, topic pages are
+  ready-made files, and caching is GitHub's (about 10 minutes).
+- Build settings are Actions **variables** (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`,
+  `VITE_STUDIA_URL`, `VITE_REQUIRE_SIGN_IN`, `VITE_PUSH_URL`, `VITE_NOTE_URL`, `NOTION_ROOT_PAGE_ID`)
+  and **secrets** (`NOTION_TOKEN`, `NOTION_PASSPHRASE`), set by the owner. Never print them.
+- All four apps share one origin, `himanshu-mamgain.github.io`. So the `studia-auth` cookie (path `/`)
+  is shared: signing in once signs you in to every app. Keep every `localStorage` key prefixed with
+  the app's name.
+- Push notifications and "Write a note" move to Supabase Edge Functions (the owner's choice, see
+  the studia repo); until they're live, those two features answer "not set up".
 
 ## Commands
 
