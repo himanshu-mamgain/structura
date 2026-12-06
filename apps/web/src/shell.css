@@ -4,16 +4,17 @@
    two columns (1200px+). */
 
 :root {
-  /* Warm Paper: paper-like and comfortable for long reading. */
-  --bg: #f7f5ef;
-  --bg-2: #efebe1;
-  --card: #fffdf8;
-  --card-2: #f1ede4;
-  --line: rgba(41, 45, 50, 0.12);
-  --text: #292d32;
+  /* Warm Sepia (the owner's pick): a cream page and dark brown ink, like a printed book.
+     Easy on the eyes for long reading. */
+  --bg: #f4ecd8;
+  --bg-2: #ebdfc3;
+  --card: #fbf5e6;
+  --card-2: #efe4ca;
+  --line: rgba(67, 52, 34, 0.14);
+  --text: #3b2c1c;
   /* Secondary text: darker than muted, for long passages. */
-  --ink-2: #4a4e55;
-  --muted: #77736b;
+  --ink-2: #5b4636;
+  --muted: #7a6650;
   --primary: #557c72;
   --primary-2: #46685f;
   --primary-soft: rgba(85, 124, 114, 0.13);
@@ -223,7 +224,7 @@ button {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--card);
-  box-shadow: 0 20px 40px rgba(41, 45, 50, 0.14);
+  box-shadow: 0 20px 40px rgba(67, 52, 34, 0.14);
 }
 
 .search.is-inline .search-results {
@@ -433,7 +434,7 @@ button {
   gap: 5px;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(41, 45, 50, 0.06);
+  background: rgba(67, 52, 34, 0.06);
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
@@ -541,8 +542,8 @@ button {
   padding: 12px 14px;
   border: 1px solid rgba(85, 124, 114, 0.45);
   border-radius: 14px;
-  background: rgba(255, 253, 248, 0.95);
-  box-shadow: 0 12px 30px rgba(41, 45, 50, 0.14);
+  background: rgba(251, 245, 230, 0.95);
+  box-shadow: 0 12px 30px rgba(67, 52, 34, 0.14);
 }
 
 .walk-count {
@@ -628,7 +629,7 @@ button {
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 253, 248, 0.9);
+  background: rgba(251, 245, 230, 0.9);
   color: var(--muted);
   font-size: 13px;
 }
@@ -1281,7 +1282,7 @@ button {
   width: min(300px, calc(100vw - 24px));
   box-sizing: border-box;
   padding: 14px 16px;
-  box-shadow: 0 24px 60px rgba(41, 45, 50, 0.16);
+  box-shadow: 0 24px 60px rgba(67, 52, 34, 0.16);
   font-size: 14px;
 }
 

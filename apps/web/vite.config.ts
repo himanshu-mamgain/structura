@@ -31,8 +31,8 @@ export default defineConfig({
         description:
           'Learn system design by seeing it work: interactive architecture diagrams, step-by-step walkthroughs, load tests, narrated videos, quizzes and progress tracking. Works offline.',
         categories: ['education', 'developer', 'productivity'],
-        theme_color: '#f7f5ef',
-        background_color: '#f7f5ef',
+        theme_color: '#f4ecd8',
+        background_color: '#f4ecd8',
         display: 'standalone',
         orientation: 'any',
         start_url: base,
