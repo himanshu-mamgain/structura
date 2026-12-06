@@ -1,0 +1,77 @@
+# Builds Structura and publishes it to GitHub Pages, at https://himanshu-mamgain.github.io/structura/.
+# Runs on every push to main (a merged pull request), and by hand from the Actions tab.
+#
+# Settings it reads (Settings → Secrets and variables → Actions):
+#   variables: VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_STUDIA_URL, VITE_REQUIRE_SIGN_IN,
+#              VITE_PUSH_URL and VITE_NOTE_URL (the Supabase functions), NOTION_ROOT_PAGE_ID, NOTION_EXCLUDE
+#   secrets:   NOTION_TOKEN, NOTION_PASSPHRASE
+# Any that are missing switch that feature off; the site still builds.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push replaces one still waiting.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  BASE_PATH: /structura/
+  # onnxruntime-node (the voice engine's Node build) tries to download GPU files that don't exist; skip them.
+  npm_config_onnxruntime_node_install_cuda: skip
+  URL: https://himanshu-mamgain.github.io/structura
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Keeps the Notion notes of unchanged pages between builds (scripts/notion.ts).
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.cache/structura-notion
+          key: notion-${{ github.run_id }}
+          restore-keys: notion-
+      - name: Build
+        run: npm run build -w @structura/web
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_STUDIA_URL: ${{ vars.VITE_STUDIA_URL }}
+          VITE_REQUIRE_SIGN_IN: ${{ vars.VITE_REQUIRE_SIGN_IN }}
+          VITE_AUTH_COOKIE_DOMAIN: ${{ vars.VITE_AUTH_COOKIE_DOMAIN }}
+          VITE_PUSH_URL: ${{ vars.VITE_PUSH_URL }}
+          VITE_NOTE_URL: ${{ vars.VITE_NOTE_URL }}
+          NOTION_ROOT_PAGE_ID: ${{ vars.NOTION_ROOT_PAGE_ID }}
+          NOTION_EXCLUDE: ${{ vars.NOTION_EXCLUDE }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PASSPHRASE: ${{ secrets.NOTION_PASSPHRASE }}
+      # GitHub Pages has no rewrites: a path it can't find gets 404.html, so make that the app too.
+      # Pages also skips files starting with "_" unless .nojekyll is there.
+      - run: cp apps/web/dist/index.html apps/web/dist/404.html && touch apps/web/dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

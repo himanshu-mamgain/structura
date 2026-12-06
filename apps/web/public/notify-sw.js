@@ -25,7 +25,12 @@ self.addEventListener('push', (event) => {
 self.addEventListener('notificationclick', (event) => {
   event.notification.close()
   const { url = '/', id = '' } = event.notification.data || {}
-  const target = new URL(url, self.location.origin)
+  // Paths like "/?topic=kafka" are the app's own: resolve them inside its folder (the service
+  // worker's scope, such as /structura/ on GitHub Pages), not at the site's root.
+  const scope = new URL(self.registration.scope)
+  const target = url.startsWith('/') && !url.startsWith('//') && !url.startsWith(scope.pathname)
+    ? new URL(url.slice(1), scope)
+    : new URL(url, scope)
   // Same-origin pages only; ?n= lets the app mark the reminder read.
   if (target.origin !== self.location.origin) return
   if (id) target.searchParams.set('n', id)

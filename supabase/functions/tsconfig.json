@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true
+  },
+  // The logic and its tests. The functions themselves (index.ts) and the files that use Deno or
+  // npm: imports are checked by Deno instead (`deno check` in ci.yml).
+  "include": ["_shared/push.ts", "_shared/notion-save.ts", "_shared/notesFormat.ts", "_shared/*.test.ts"]
+}

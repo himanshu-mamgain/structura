@@ -1,0 +1,13 @@
+# Only what `supabase functions deploy` needs. The project and its tables are the studia repo's.
+project_id = "studia"
+
+# Called from GitHub Pages with no Supabase session, so the gateway doesn't check one. The send
+# function checks the timers' CRON_SECRET; the note function only saves what opens with the notes key.
+[functions.structura-push]
+verify_jwt = false
+
+[functions.structura-push-send]
+verify_jwt = false
+
+[functions.structura-notion-note]
+verify_jwt = false
