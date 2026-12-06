@@ -2504,6 +2504,43 @@
   "simulator": true
  },
  {
+  "id": "web-push",
+  "title": "Web Push Notifications",
+  "blurb": "How a website sends notifications to a closed browser: service workers, VAPID, encryption and web-push",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "explanation": {
+   "summary": "Web Push lets a website show a notification even when none of its tabs is open. The browser subscribes through its maker's push service (Google, Mozilla or Apple) and gets an endpoint URL and two keys. Your server stores them, and when a message is due it encrypts it for that browser, signs it with the site's VAPID private key and POSTs it to the endpoint. The push service holds it until the device is online (up to the TTL) and wakes the browser's service worker, which shows it. The web-push library does the encryption, signing and sending.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "langchain",
   "title": "LangChain: Building LLM Apps",
   "blurb": "Standard pieces for LLM apps: one interface for every model, tools, retrievers, and an agent loop with middleware",

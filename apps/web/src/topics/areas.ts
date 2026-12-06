@@ -100,6 +100,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'tool-calling': 'ai',
   pagination: 'databases',
   'saga-outbox': 'development',
+  'web-push': 'development',
   langchain: 'ai',
   langgraph: 'ai',
 }

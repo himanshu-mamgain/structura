@@ -9,6 +9,7 @@ import { langgraph } from './langgraph'
 import { toolCalling } from './tool-calling'
 import { pagination } from './pagination'
 import { sagaOutbox } from './saga-outbox'
+import { webPush } from './web-push'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
 import { awsEcsFullstack } from './aws-ecs-fullstack'
@@ -125,6 +126,7 @@ const BASE_TOPICS: StaticTopic[] = [
   toolCalling,
   pagination,
   sagaOutbox,
+  webPush,
   langchain,
   langgraph,
   awsVpc,

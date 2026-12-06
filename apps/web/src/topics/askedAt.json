@@ -66,7 +66,11 @@
     "docusign": "DocuSign",
     "zomato": "Zomato",
     "hex": "Hex",
-    "netapp": "NetApp"
+    "netapp": "NetApp",
+    "adobe": "Adobe",
+    "phonepe": "PhonePe",
+    "replit": "Replit",
+    "fora-travel": "Fora Travel"
   },
   "topics": {
     "ai-agent": [
@@ -1532,6 +1536,37 @@
         "question": "HLD: deep dives on distributed transactions, scalability, failure handling, self-healing systems, a little on saga pattern",
         "url": "https://leetcode.com/discuss/post/7333207/salesforce-lmts-india-interview-experien-bb2k/",
         "source": "leetcode"
+      }
+    ],
+    "web-push": [
+      {
+        "company": "adobe",
+        "question": "design LLD of Notification Service. The notification will be sent to multiple platform such as SMS,WHATSAPP,PUSH notification",
+        "url": "https://leetcode.com/discuss/post/6789642/",
+        "source": "leetcode",
+        "date": "2025-05-27",
+        "similar": true
+      },
+      {
+        "company": "phonepe",
+        "question": "design a notification service that supports email, SMS, and push notifications",
+        "url": "https://leetcode.com/discuss/post/5789558/",
+        "source": "leetcode",
+        "similar": true
+      },
+      {
+        "company": "replit",
+        "question": "Design a Multi-Channel Notification System",
+        "url": "https://prachub.com/interview-questions/design-a-multi-channel-notification-system-4",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "fora-travel",
+        "question": "Design Emergency Notification System",
+        "url": "https://prachub.com/interview-questions/design-emergency-notification-system",
+        "source": "prachub",
+        "similar": true
       }
     ]
   }
