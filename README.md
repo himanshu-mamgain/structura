@@ -52,14 +52,19 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | Distributed Message Queue | Intermediate | | | |
 | Types of Queues | Intermediate | | | |
 | Unique ID Generator (Snowflake) | Intermediate | | | |
+| Real-time Leaderboard | Intermediate | | | |
 | Bloom Filter: Skip Lookups for Things That Don't Exist | Intermediate | | | |
 | Ticket Booking System (BookMyShow-style) | Intermediate | | | |
 | Distributed Job Scheduler (Cron at Scale) | Intermediate | | | |
+| Payment System (Checkout, PSP and Ledger) | Advanced | | | |
 | Search Autocomplete (Typeahead) | Intermediate | | | |
 | Proximity Service (Nearby Places) | Intermediate | | | |
+| Google Maps: Routing, Tiles and ETA | Advanced | | | |
 | Video Streaming (YouTube-style) | Intermediate | | | |
 | Metrics & Monitoring System | Intermediate | | | |
+| Stock Exchange (Order Matching) | Advanced | | | |
 | Circuit Breaker and Resilience Patterns | Intermediate | | | |
+| Authentication: Sessions, JWT and OAuth | Intermediate | | | |
 | Ad Click Aggregator | Advanced | | | |
 | Object Storage (S3-style) | Advanced | | | |
 | File Sync (Dropbox-style) | Intermediate | | | |
@@ -68,6 +73,7 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | Locking: Redis & Database | Intermediate | | | |
 | Distributed Cache | Intermediate | | | |
 | Database Sharding | Intermediate | | | |
+| Distributed Transactions: 2PC vs Saga | Advanced | | | |
 | RAG Pipeline | Intermediate | | | |
 | Vector Database | Advanced | | | |
 | LLM Gateway | Intermediate | | | |

@@ -55,6 +55,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-url', title: 'URL shortener', detail: 'Base62 codes, read-heavy caching and redirects.', topic: 'url-shortener' },
       { id: 'cl-paste', title: 'Pastebin', detail: 'Object storage for content, metadata in a database.', topic: 'pastebin' },
       { id: 'cl-rbac', title: 'Role-based access control', detail: 'Users, roles and permissions, checked on every request.', topic: 'rbac' },
+      { id: 'cl-auth', title: 'Sessions, JWT and OAuth', detail: 'How an app remembers who signed in: cookies, signed tokens and "Sign in with Google".', topic: 'authentication' },
     ],
   },
   {
@@ -66,6 +67,7 @@ export const ROADMAP: RoadmapPart[] = [
     steps: [
       { id: 'sd-ids', title: 'Unique IDs at scale', detail: 'Snowflake IDs: sortable, unique and generated without coordination.', topic: 'unique-id-generator' },
       { id: 'sd-notifications', title: 'A notification system', detail: 'Queues, retries and fan-out to push, email and SMS.', topic: 'notification-system' },
+      { id: 'sd-web-push', title: 'Web Push in the browser', detail: 'Service workers, push services, VAPID keys, encrypted payloads, TTL and the web-push library.', topic: 'web-push' },
       { id: 'sd-retries', title: 'Retries without a retry storm', detail: 'Exponential backoff, jitter, retry budgets and dead letters.', topic: 'retry-backoff', guides: ['how-do-we-retry-on-failures'] },
       { id: 'sd-resilience', title: 'Surviving a slow dependency', detail: 'Timeouts, retries with backoff, circuit breakers and bulkheads.', topic: 'circuit-breaker', guides: ['resiliency-patterns'] },
       { id: 'sd-queue', title: 'A distributed message queue', detail: 'Acks, visibility timeouts, dead-letter queues and at-least-once delivery.', topic: 'message-queue', guides: ['types-of-message-queue'] },
@@ -73,7 +75,9 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'sd-chat', title: 'A chat system', detail: 'WebSockets, presence and message ordering.', topic: 'chat-system' },
       { id: 'sd-websockets', title: 'Scaling WebSockets vs HTTP', detail: 'Connections not requests, pub/sub between servers, pings, reconnect storms and Socket.IO.', topic: 'websocket-scaling', guides: ['shortlong-polling-sse-websocket'] },
       { id: 'sd-scheduler', title: 'A distributed job scheduler', detail: 'Cron at scale: due-time polling, leased runs, retries and dead letters.', topic: 'job-scheduler', guides: ['scale-distributed-task-scheduling-3-parts-at-pagerduty'] },
+      { id: 'sd-payments', title: 'A payment system', detail: 'Hosted card page, signed webhooks, a double-entry ledger and daily reconciliation.', topic: 'payment-system', guides: ['payment-system'] },
       { id: 'sd-tickets', title: 'A ticket booking system', detail: 'Waiting rooms, timed seat holds and never selling a seat twice.', topic: 'ticket-booking' },
+      { id: 'sd-leaderboard', title: 'A real-time leaderboard', detail: 'Redis sorted sets: top N and "my rank" without scanning every player.', topic: 'leaderboard', guides: ['how-can-redis-be-used'] },
       { id: 'sd-timeline', title: 'A timeline with fan-out', detail: 'Push vs pull, and the celebrity problem.', topic: 'twitter-timeline' },
     ],
   },
@@ -87,6 +91,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-crawler', title: 'Web crawler', detail: 'A frontier queue, politeness and deduplication.', topic: 'web-crawler' },
       { id: 'cl-autocomplete', title: 'Search autocomplete', detail: 'Tries, top-k suggestions and precomputation.', topic: 'search-autocomplete' },
       { id: 'cl-proximity', title: 'Proximity service', detail: 'Geohashes and finding what is nearby.', topic: 'proximity-service' },
+      { id: 'cl-maps', title: 'Google Maps', detail: 'Tiles on a CDN, shortest paths with Dijkstra and A*, and live traffic for the ETA.', topic: 'google-maps', guides: ['design-google-maps'] },
     ],
   },
   {
@@ -99,6 +104,17 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-video', title: 'Video streaming', detail: 'Transcoding, adaptive bitrate and CDNs.', topic: 'video-streaming' },
       { id: 'cl-sync', title: 'File sync', detail: 'Chunking, deduplication and conflict handling.', topic: 'file-sync' },
       { id: 'cl-collab', title: 'Collaborative editing', detail: 'Operational transformation: many people typing in one document.', topic: 'collaborative-editing' },
+    ],
+  },
+  {
+    id: 'dev-microservices',
+    area: 'development',
+    stage: 'Advanced',
+    title: 'Microservices patterns',
+    why: 'Once each service owns its data, one order spans several databases. These patterns keep it consistent.',
+    steps: [
+      { id: 'ms-saga', title: 'Saga and transactional outbox', detail: 'Local transactions with compensations, orchestration vs choreography, publishing events safely, and idempotent consumers.', topic: 'saga-outbox', guides: ['orchestration-vs-choreography-microservices', 'scale-life-beyond-distributed-transactions'] },
+      { id: 'ms-saga-practice', title: 'Draw a checkout saga', detail: 'For order, stock, payment and shipping: write each step, its compensation, and what the customer sees while it runs. Then make each step fail in turn.', practice: true },
     ],
   },
   {
@@ -119,10 +135,12 @@ export const ROADMAP: RoadmapPart[] = [
     area: 'development',
     stage: 'Expert',
     title: 'Hard problems',
-    why: 'A social graph across shards, and pricing a marketplace in real time.',
+    why: 'A social graph across shards, a stock exchange, pricing a marketplace in real time, and one checkout across many services.',
     steps: [
       { id: 'cl-graph', title: 'Social graph', detail: 'Friends of friends across shards.', topic: 'social-graph' },
+      { id: 'cl-exchange', title: 'A stock exchange', detail: 'Price-time priority, a single-threaded matching engine and a replayable journal.', topic: 'stock-exchange', guides: ['design-stock-exchange'] },
       { id: 'cl-surge', title: 'Surge pricing', detail: 'Supply, demand and real-time pricing by area.', topic: 'uber-surge' },
+      { id: 'cl-transactions', title: 'Distributed transactions', detail: 'One checkout across three services: two-phase commit, sagas, undo steps and idempotent retries.', topic: 'distributed-transactions', guides: ['orchestration-vs-choreography-microservices', 'scale-life-beyond-distributed-transactions'] },
     ],
   },
   // Infra

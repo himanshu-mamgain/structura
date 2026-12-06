@@ -565,6 +565,53 @@
   "simulator": true
  },
  {
+  "id": "payment-system",
+  "title": "Payment System (Checkout, PSP and Ledger)",
+  "blurb": "Take a card payment safely: a hosted page, signed webhooks, a double-entry ledger and nightly reconciliation",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "payment-system",
+   "the-payments-ecosystem",
+   "how-to-avoid-double-payment",
+   "reconciliation-in-payment",
+   "10-principles-for-building-resilient-payment-systems-by-shopify",
+   "scale-avoiding-double-payments-in-a-distributed-payments-system-at-airbnb",
+   "scale-scaling-payments-3-parts-at-etsy",
+   "polling-vs-webhooks"
+  ],
+  "explanation": {
+   "summary": "A payment system lets a shop take a card payment without losing money or charging twice. A payment provider handles the card and the bank, and the shop tracks each payment as a small state machine, keeps its own books in a double-entry ledger and checks them against the provider every day.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "mint",
   "title": "Mint: Personal Finance Aggregator",
   "blurb": "Pulling bank transactions through a queue, then categorizing and budgeting them",
@@ -1391,6 +1438,94 @@
   "simulator": true
  },
  {
+  "id": "leaderboard",
+  "title": "Real-time Leaderboard",
+  "blurb": "Redis sorted sets, a queue for scores, and top-N and \"my rank\" in milliseconds",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "how-can-redis-be-used",
+   "the-ultimate-redis-101",
+   "why-is-redis-so-fast",
+   "primer-design-amazons-sales-ranking-by-category-feature",
+   "primer-cache"
+  ],
+  "explanation": {
+   "summary": "A leaderboard ranks players by score and answers two questions fast: who is in the top N, and what is my rank. The game server reports each match, the result is saved and queued, and a worker updates a Redis sorted set that keeps players in order. Reads come straight from that set.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "authentication",
+  "title": "Authentication: Sessions, JWT and OAuth",
+  "blurb": "How an app knows who you are after you sign in: session cookies, signed tokens and \"Sign in with Google\"",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "cookies-vs-sessions-vs-jwt-vs-paseto",
+   "jwt-101-key-to-stateless-authentication",
+   "oauth-20-flows",
+   "session-cookie-jwt-token-sso-and-oauth-2",
+   "top-4-forms-of-authentication-mechanisms"
+  ],
+  "explanation": {
+   "summary": "HTTP forgets you after every request, so after sign-in the app must recognise you again on the next one. A session cookie does it with a random id and a server-side lookup. A JWT does it with a signed token any server can check alone. \"Sign in with Google\" hands the password step to someone else. Each choice trades control for speed.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "ticket-booking",
   "title": "Ticket Booking System (BookMyShow-style)",
   "blurb": "Sell 18k seats to 600k fans in minutes: waiting room, timed seat holds and no double booking",
@@ -1405,6 +1540,49 @@
   ],
   "explanation": {
    "summary": "Selling tickets looks like a shop, but for a popular show many thousands of fans want the same few seats at the same second. A good design lets fans in at a safe speed, holds a seat for a short time while they pay, and makes it impossible to sell one seat twice.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "stock-exchange",
+  "title": "Stock Exchange (Order Matching)",
+  "blurb": "How an exchange pairs buyers and sellers fairly in microseconds: one thread, an in-memory order book and a journal",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "design-stock-exchange",
+   "low-latency-stock-exchange",
+   "top-6-cases-to-apply-idempotency",
+   "differences-in-event-sourcing-system-design"
+  ],
+  "explanation": {
+   "summary": "A stock exchange is a market that pairs people who want to buy a share with people who want to sell it. The hard part is doing it fairly, in microseconds, without losing an order. The answer: one thread per stock, an order book in memory and a journal of every message.",
    "sections": [
     {
      "heading": "Overview"
@@ -2432,6 +2610,170 @@
   ],
   "explanation": {
    "summary": "Pagination splits a long list into pages. The easy way, LIMIT 20 OFFSET 119980, makes the database read every row it skips, so page 6,000 reads 120k rows to return 20 and gets slower the deeper you go. Keyset (cursor) pagination remembers the last row's sort key instead and asks for rows after it, so an index finds the spot directly and every page costs the same. It also stops pages from repeating rows when new data arrives. The trade-off is that you can't jump straight to page 4,000.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "saga-outbox",
+  "title": "Saga Pattern and Transactional Outbox",
+  "blurb": "Keep an order consistent across services with local transactions, compensations and an outbox",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "orchestration-vs-choreography-microservices",
+   "scale-life-beyond-distributed-transactions",
+   "scale-payment-transaction-management-in-microservices-at-mercari"
+  ],
+  "explanation": {
+   "summary": "When each service owns its own database, one order can't be a single transaction: the stock, the payment and the shipment live in different databases. A saga splits the order into local transactions, one per service, each with a compensation that undoes it (a refund, a stock release). If a later step fails, the compensations run in reverse. A transactional outbox makes each step's event safe to publish: the event is saved in the same transaction as the data, and a relay sends it on, so a crash never loses it. Because brokers deliver at least once, consumers keep an inbox of processed message ids so a repeat does nothing.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "web-push",
+  "title": "Web Push Notifications",
+  "blurb": "How a website sends notifications to a closed browser: service workers, VAPID, encryption and web-push",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "explanation": {
+   "summary": "Web Push lets a website show a notification even when none of its tabs is open. The browser subscribes through its maker's push service (Google, Mozilla or Apple) and gets an endpoint URL and two keys. Your server stores them, and when a message is due it encrypts it for that browser, signs it with the site's VAPID private key and POSTs it to the endpoint. The push service holds it until the device is online (up to the TTL) and wakes the browser's service worker, which shows it. The web-push library does the encryption, signing and sending.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "distributed-transactions",
+  "title": "Distributed Transactions: 2PC vs Saga",
+  "blurb": "How three services with three databases agree on one checkout: two-phase commit, sagas and undo steps",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "orchestration-vs-choreography-microservices",
+   "scale-life-beyond-distributed-transactions",
+   "scale-payment-transaction-management-in-microservices-at-mercari",
+   "db-transaction"
+  ],
+  "explanation": {
+   "summary": "A transaction is a group of changes that all happen or none does. That is easy inside one database, but a checkout changes stock, money and shipping in three services with three databases. Two-phase commit (2PC) asks every service to prepare and lock, then tells them all to commit; it is all-or-nothing, but locks are held across the network and a crashed coordinator can freeze them. A saga runs one small local transaction per service, and if a later one fails it runs undo steps (compensations) for the earlier ones. A saga never blocks, but other users can see half-done states, and every step must be safe to repeat.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "google-maps",
+  "title": "Google Maps: Routing, Tiles and ETA",
+  "blurb": "How a maps app draws the map from tiles, finds the fastest route on a road graph, and predicts arrival from live traffic",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "design-google-maps",
+   "quadtree",
+   "consistent-hashing"
+  ],
+  "explanation": {
+   "summary": "A maps app does three jobs. It draws the map from small square pictures called tiles, which a CDN serves because they rarely change. It finds the fastest route by searching a graph where intersections are nodes and road segments are edges with a travel-time cost, using Dijkstra, A* or a precomputed road hierarchy. And it predicts arrival time from live speeds that drivers' phones report every few seconds. The simulator runs real searches on a 41 × 41 street grid: change the traffic, the algorithm and the zoom, and watch the route, the work done and the tile count change.",
    "sections": [
     {
      "heading": "Overview"

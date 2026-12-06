@@ -62,8 +62,8 @@ export type NodeShape = 'rectangle' | 'ellipse' | 'diamond' | 'hexagon' | 'cloud
 
 // Marker-pen inks that read well on the warm paper background.
 export const INK: Record<string, string> = {
-  black: '#4a4e55',
-  grey: '#77736b',
+  black: '#5b4636',
+  grey: '#7a6650',
   'light-violet': '#8a6fc4',
   violet: '#6b4fb3',
   blue: '#2e63b8',
@@ -74,7 +74,7 @@ export const INK: Record<string, string> = {
   'light-green': '#4f9a6c',
   'light-red': '#c0605a',
   red: '#b4443a',
-  white: '#4a4e55',
+  white: '#5b4636',
 }
 
 /** A diagram node's drawn shape: green rectangles are data stores, so they become cylinders. */
@@ -170,11 +170,11 @@ export function groupSketch(id: string, x: number, y: number, w: number, h: numb
   return toPaths(
     gen.path(roundedRectPath(x, y, w, h, 18), {
       seed: seedOf(id),
-      stroke: 'rgba(41, 45, 50, 0.38)',
+      stroke: 'rgba(67, 52, 34, 0.38)',
       strokeWidth: 1.4,
       strokeLineDash: [9, 8],
       roughness: 1.4,
-      fill: 'rgba(41, 45, 50, 0.03)',
+      fill: 'rgba(67, 52, 34, 0.03)',
       fillStyle: 'solid',
     }),
     'stroke',

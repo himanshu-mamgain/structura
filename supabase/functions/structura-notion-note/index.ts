@@ -1,17 +1,17 @@
-import type { Config } from '@netlify/functions'
-import { deriveKey, fromBase64, PBKDF2_ITERATIONS, saltFor, unseal } from '../../apps/web/src/learn/notesFormat'
-import { FOLDER, noteBlocks, pageIdOf, parseNote } from '../lib/notion-save'
+import { deriveKey, fromBase64, PBKDF2_ITERATIONS, saltFor, unseal } from '../_shared/notesFormat.ts'
+import { FOLDER, noteBlocks, pageIdOf, parseNote } from '../_shared/notion-save.ts'
+import { cors, preflight } from '../_shared/http.ts'
 
-// /api/notion-note, called by the note box on a topic (apps/web/src/shell/Notes.tsx):
+// Structura's "Write a note" (was /api/notion-note on Netlify), called by the note box on a topic
+// (apps/web/src/shell/Notes.tsx):
 //   POST { data }  a note sealed with the notes key; appended to
 //                  <root page> / Notes from Structura / <topic title> in Notion.
-// Off unless NOTION_TOKEN, NOTION_ROOT_PAGE_ID and NOTION_PASSPHRASE are set. It
-// writes only the owner's notes, only when he saves one; it never reads progress.
+// Off unless the function secrets STRUCTURA_NOTION_TOKEN, STRUCTURA_NOTION_ROOT_PAGE_ID and
+// STRUCTURA_NOTION_PASSPHRASE are set. It writes only the owner's notes, only when he saves one;
+// it never reads progress.
 
-export const config: Config = { path: '/api/notion-note' }
+const API = Deno.env.get('NOTION_API') ?? 'https://api.notion.com/v1'
 
-const API = process.env.NOTION_API ?? 'https://api.notion.com/v1'
-const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
 
 // Deriving the key takes a moment, so a warm function keeps it.
 let keyFor: { root: string; key: Promise<CryptoKey> } | null = null
@@ -54,10 +54,13 @@ async function childPage(token: string, parent: string, title: string, emoji: st
   return made.id
 }
 
-export default async (req: Request) => {
-  const token = process.env.NOTION_TOKEN?.trim()
-  const root = pageIdOf(process.env.NOTION_ROOT_PAGE_ID ?? '')
-  const passphrase = process.env.NOTION_PASSPHRASE
+Deno.serve(async (req) => {
+  const early = preflight(req)
+  if (early) return early
+  const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
+  const token = Deno.env.get('STRUCTURA_NOTION_TOKEN')?.trim()
+  const root = pageIdOf(Deno.env.get('STRUCTURA_NOTION_ROOT_PAGE_ID') ?? '')
+  const passphrase = Deno.env.get('STRUCTURA_NOTION_PASSPHRASE')
   if (!token || !root || !passphrase) return json({ error: "Saving to Notion isn't set up on this site." }, 503)
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
   if (Number(req.headers.get('content-length') ?? 0) > 64 * 1024) return json({ error: 'Too large' }, 413)
@@ -83,4 +86,4 @@ export default async (req: Request) => {
   } catch (error) {
     return json({ error: `Couldn't save to Notion (${(error as Error).message}). Is the page still shared with the integration?` }, 502)
   }
-}
+})

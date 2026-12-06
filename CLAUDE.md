@@ -3,8 +3,8 @@
 A PWA for learning system design by seeing it work. Each topic is an interactive,
 hand-drawn architecture diagram (rough.js), a step-by-step walkthrough with a
 "try your own input" simulator, an explanation, code, a data model, key
-takeaways and (for some) a narrated Remotion video. Deployed to Netlify as a
-static site from `main`: https://structura-web.netlify.app
+takeaways and (for some) a narrated Remotion video. Deployed to **GitHub Pages** as a
+static site from `main`: https://himanshu-mamgain.github.io/structura/ (see "Deploying").
 
 ## Hard rules
 
@@ -12,11 +12,11 @@ static site from `main`: https://structura-web.netlify.app
   API calls, servers, API keys or LLM features to the app. On-device speech is fine
   (the voice assistant runs Kokoro in a Web Worker; its "brain" is search, not AI). (`apps/server` was
   deleted on purpose; a Render build failing on `@structura/server` is expected.)
-  **The one exception is push notifications** (`netlify/functions`, see "Notifications"
-  below): they only store and send reminder texts the browser worked out. Don't grow
+  **The one exception is push notifications** (Supabase Edge Functions in `supabase/functions`, see
+  "Notifications" below): they only store and send reminder texts the browser worked out. Don't grow
   them into a general backend, and never send learner progress to them. (The owner's
   Notion notes are fetched at **build** time, not at runtime: see "Notion notes". The
-  second, owner-approved exception is `/api/notion-note`, which only appends a note the
+  second, owner-approved exception is the `structura-notion-note` function, which only appends a note the
   owner writes and seals with his notes key; nothing else may write to Notion.)
   **The third, owner-approved exception is the Studia account** (Supabase, see "Studia
   accounts"): a GitHub sign-in on the Studia site, shared by Structura, Schemata and DSA Atlas, and
@@ -26,10 +26,14 @@ static site from `main`: https://structura-web.netlify.app
   it into more without the owner asking.
 - **Work on a branch and open a pull request, then merge it. Never push to `main`.**
   Every change lands through a PR, and the owner wants Claude to merge its own PRs
-  (including the daily topic routine's) once the Netlify deploy preview and any CI
-  pass and the PR is mergeable, with a merge commit. If a check fails, fix it on the
+  (including the daily topic routine's) once the **Check** workflow (`.github/workflows/ci.yml`)
+  passes and the PR is mergeable, with a merge commit. If a check fails, fix it on the
   branch; if it can't be made green or a conflict can't be resolved safely, leave the
   PR open and say what is blocking.
+  **Always merge your own PRs, new topics included** (the owner's rule): don't open a topic PR and
+  leave it waiting. If it conflicts with `main` (topic PRs often touch the same lists: `index.ts`,
+  `areas.ts`, `roadmap.ts`, `links.ts`, `topicIcons.ts`, `askedAt.json`), merge `main` into the
+  branch, keep both sides, run `npm run catalog` to remake `catalog.json`, wait for Check, then merge.
 - **Respect source licences** (see "Sources" below). When in doubt, link, don't copy.
 - Keep the mobile-first layout working: check anything visual at 390px wide too.
 
@@ -111,6 +115,31 @@ npm workspaces, TypeScript 7, React 19, Vite 8.
 - `packages/shared`: zod schemas for diagrams, ERDs, traces and explanations (`src/schemas.ts`).
 - `packages/sim`: Rust load simulator compiled to WASM. `pkg/` is committed, so
   **Rust is not needed** unless you change `packages/sim/src`.
+
+## Deploying (GitHub Pages)
+
+Netlify went down for good in December 2026, so the site moved to GitHub Pages, in a sub-folder:
+**https://himanshu-mamgain.github.io/structura/**. Schemata, DSA Atlas and Studia are its neighbours
+(`/schemata/`, `/dsa-atlas/`, `/studia/`) on the same address.
+
+- `.github/workflows/pages.yml` builds and publishes `main` on every push. `ci.yml` (**Check**) runs
+  typecheck, the content tests and the same build on every pull request: it is the check to wait for.
+- **The base path.** The build sets `BASE_PATH=/structura/`, so Vite's `base` and `import.meta.env.BASE_URL`
+  carry it. Every root path the app builds goes through `withBase()` from `src/base.ts`
+  (`/topic/kafka/` → `/structura/topic/kafka/`), and `stripBase()` reads the route back. Data keeps
+  plain paths (`/videos/x.mp4` in `videos.json`, `catalog.json`, `lessons.json`); `catalog.ts`,
+  `topics/index.ts` and `commute.ts` add the base when they load it. **Never write a root path into an
+  `href`, `src` or `fetch` without `withBase`.** Locally, without `BASE_PATH`, everything stays at `/`.
+- Pages has no rewrites or headers: the workflow copies `index.html` to `404.html`, topic pages are
+  ready-made files, and caching is GitHub's (about 10 minutes).
+- Build settings are Actions **variables** (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`,
+  `VITE_STUDIA_URL`, `VITE_REQUIRE_SIGN_IN`, `VITE_PUSH_URL`, `VITE_NOTE_URL`, `NOTION_ROOT_PAGE_ID`)
+  and **secrets** (`NOTION_TOKEN`, `NOTION_PASSPHRASE`), set by the owner. Never print them.
+- All four apps share one origin, `himanshu-mamgain.github.io`. So the `studia-auth` cookie (path `/`)
+  is shared: signing in once signs you in to every app. Keep every `localStorage` key prefixed with
+  the app's name.
+- Push notifications and "Write a note" are Supabase Edge Functions (see "Notifications"); until
+  `VITE_PUSH_URL` and `VITE_NOTE_URL` are set, those two features answer "not set up".
 
 ## Commands
 
@@ -197,11 +226,17 @@ you add to or change a topic that has none, write its note too. When you add a s
 worked example with real numbers, code, mistakes and interview Q&As, not a one-line mention. A short
 summary is not a deep note.
 
-**Always cover the interview questions about it.** `## Interview Q&As` answers the questions
-interviewers really ask about the topic: the questions in its `askedAt.json` reports, the usual
-follow-ups ("why not X?", "what breaks at 10× the load?", "how would you test it?") and the trade-off
-questions. Aim for 5 or more, each answered in the note's own words with the numbers and the
-"say this in the interview" line. When you add a section, add its Q&As too.
+**Always cover the questions real interviews asked.** Before writing `## Interview Q&As`, search for
+what candidates actually reported being asked about the topic (the same search as "Asked at" below:
+PracHub question pages, LeetCode Discuss interview experiences, IGotAnOffer's Glassdoor-based guides).
+Answer those questions first, each one quoted as reported, with the company and a link to the report:
+`**Q: Design cursor pagination for a large dataset** ([Wells Fargo, PracHub](https://…))`. Add every
+one you find to `askedAt.json` too. Then add the follow-ups interviewers push with ("why not X?",
+"what breaks at 10× the load?", "how would you test it?") and the trade-off questions, without a
+company. Aim for 5 or more in all, each answered in the note's own words with the numbers and the
+"say this in the interview" line. **Never put a company on a question without a link to a real
+report**, and never write one from memory or a "commonly asked" list; if the search finds nothing,
+say so in the PR. When you add a section, search for its real questions too.
 
 A learner reads a deep note on their own, often on a phone, with no one to ask. So a note must
 answer every "what is that?" before the reader has to ask it. These rules apply to new notes and to
@@ -356,20 +391,26 @@ The bell in the app bar (`src/shell/Notifications.tsx`) shows a daily study remi
 and reviews 1, 3 and 7 days after finishing one. They're worked out in the browser
 from progress (`src/learn/notify.ts`).
 
-Phone notifications use Web Push through Netlify Functions:
+Phone notifications use Web Push through **Supabase Edge Functions** (they moved from Netlify Functions
+when Netlify went down; the owner's choice). The functions are in `supabase/functions/`; the tables they
+use and the timers that run them are in the studia repo (`supabase/migrations/…_push.sql`), and its
+`docs/push.md` has the owner's setup.
 
-- `/api/push` (`netlify/functions/push.mts`) stores each browser's subscription and
-  its upcoming reminders (text, link, time) in Netlify Blobs.
-- `push-send.mts` runs every 15 minutes in production, sends what's due, and announces
-  topics added since its last run (from `/topics.json`, written by `npm run build`).
-- `public/notify-sw.js` (added to the service worker) shows them and opens the page.
+- `structura-push` (the app calls it at `VITE_PUSH_URL`) stores each browser's subscription and its
+  upcoming reminders (text, link, time) in the `push_records` table.
+- `structura-push-send` runs every 15 minutes (a `pg_cron` timer, with the `CRON_SECRET` header), sends
+  what's due, and announces topics added since its last run (from the live site's `/topics.json`,
+  written by `npm run build`).
+- `public/notify-sw.js` (added to the service worker) shows them and opens the page, inside the app's folder.
 - **Phone push sends new-topic announcements only** (`PHONE_KINDS` in `src/pwa/push.ts`, the owner's choice):
   the daily, review and nudge reminders stay in the bell, and the Studia site's daily plan (studia repo,
   `/today`) sends one set of phone reminders for all three apps at 11:00, 17:00 and 21:30.
-- Logic lives in `netlify/lib/push.ts`; test it with `npm run test:push`.
-- Setup, once: `npx web-push generate-vapid-keys`, then set `VAPID_PUBLIC_KEY`,
-  `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT` (a `mailto:` address) in Netlify's
-  environment variables. Without them push is off and the bell still works.
+- Logic lives in `supabase/functions/_shared/push.ts`; test it with `npm run test:push`. The functions
+  run on Deno: `ci.yml` checks them with `deno check`. `.github/workflows/supabase-functions.yml`
+  deploys them (needs `SUPABASE_PROJECT_REF` and the `SUPABASE_ACCESS_TOKEN` secret).
+- VAPID keys (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`) and `CRON_SECRET` are Supabase
+  function secrets, set by the owner. Without them, or without `VITE_PUSH_URL`, push is off and the bell
+  still works.
 - iPhone and iPad get push only from the Home Screen app (iOS 16.4+).
 
 ## Notion notes
@@ -382,7 +423,7 @@ the takeaways of matching topics (`notesFor` in `src/learn/notes.ts` matches not
 to topics; add words to its `ALIASES` to link more). Format and encryption:
 `src/learn/notesFormat.ts`.
 
-- Netlify environment variables: `NOTION_TOKEN` (an internal integration's secret; the
+- Build settings (GitHub Actions): the secrets `NOTION_TOKEN` (an internal integration's secret; the
   page must be shared with it), `NOTION_ROOT_PAGE_ID`, `NOTION_PASSPHRASE` (encrypts every
   file with AES-GCM; the app asks for it once and keeps the derived key, not the
   passphrase) and optionally `NOTION_EXCLUDE` (comma-separated titles to leave out).
@@ -390,9 +431,10 @@ to topics; add words to its `ALIASES` to link more). Format and encryption:
   the build. Unchanged pages are reused from `node_modules/.cache/structura-notion`.
 - Notes change on the next deploy. Test locally against a mock with `NOTION_API=<url>`.
 - Writing back: once the notes are unlocked, each topic shows "Write a note". It's sealed
-  with the notes key and sent to `/api/notion-note` (`netlify/functions/notion-note.mts`,
-  logic in `netlify/lib/notion-save.ts`, `npm run test:notion`), which derives the same key
-  from `NOTION_PASSPHRASE`, refuses anything that doesn't open or is over 5 minutes old,
+  with the notes key and sent to the `structura-notion-note` Edge Function (`VITE_NOTE_URL`;
+  logic in `supabase/functions/_shared/notion-save.ts`, `npm run test:notion`), which derives the same key
+  from the function secret `STRUCTURA_NOTION_PASSPHRASE` (with `STRUCTURA_NOTION_TOKEN` and
+  `STRUCTURA_NOTION_ROOT_PAGE_ID`; the same values as the build's), refuses anything that doesn't open or is over 5 minutes old,
   and appends it to *<root> / Notes from Structura / <topic title>*. Those pages come back
   into the app on the next build. The integration needs the "Insert content" capability.
 - Never commit the token or generated notes, and never log note content.
@@ -403,9 +445,9 @@ to topics; add words to its `ALIASES` to link more). Format and encryption:
 (next to this one on the owner's GitHub), holds what they share: the Supabase migrations, the account contract (`docs/accounts.md`) and the setup steps. The plan is a
 domain, `studia.dev`, with each app on a subdomain (`structura.studia.dev`, `schemata.studia.dev`,
 `atlas.studia.dev`). `ECOSYSTEM_NAME` and `ECOSYSTEM_DOMAIN` are in `src/ecosystem.ts`; the app URLs
-there stay on `netlify.app` until the domain is live.
+there stay on GitHub Pages (`himanshu-mamgain.github.io/<app>/`) until the domain is live.
 
-- **Signing in happens on the Studia site** (`VITE_STUDIA_URL`, `studia-hub.netlify.app`; its code
+- **Signing in happens on the Studia site** (`VITE_STUDIA_URL`, `https://himanshu-mamgain.github.io/studia`; its code
   is `web/` in the studia repo). The account button (`src/account/AccountButton.tsx`) shows only
   when the build has Supabase settings; "Continue with GitHub" opens
   `<Studia>/login?app=structura&next=<this page>`. Studia signs in with GitHub, then sends the
@@ -422,8 +464,9 @@ there stay on `netlify.app` until the domain is live.
   reach them. A session that runs out sends the learner to the login again.
 - **One session for every app.** `client.ts` keeps the session in a cookie named `studia-auth`. With
   `VITE_AUTH_COOKIE_DOMAIN=.studia.dev`, every subdomain reads the same cookie, so signing in once
-  signs you in everywhere. On `*.netlify.app` it can't: browsers don't let one Netlify site set
-  cookies for another, so each app signs in on its own until the move.
+  signs you in everywhere. On GitHub Pages every app shares one address, so the cookie (path `/`) is
+  already shared: signing in on Studia signs you in to all of them. (On separate `*.netlify.app` sites it couldn't: browsers don't let one site set
+  cookies for another.)
 - **Progress sync.** The `structura:progress:v1` object (`src/learn/progress.ts`) is saved to the
   shared `app_progress` table, one row per user and app (`app = 'structura'`). Sync is
   read-merge-write (`account.ts`): fetch the account's copy, merge it with this device's
@@ -433,9 +476,9 @@ there stay on `netlify.app` until the domain is live.
   local settings (voice, code language, the notes key) are never synced.
 - **Supabase stays out of start-up.** The client is a separate chunk, loaded only when the browser
   has a `studia-auth` cookie or is coming back from signing in (`?code=`, `#access_token=`).
-- **Settings** (Netlify environment variables, read at build time):
+- **Settings** (GitHub Actions variables, read at build time):
   `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` (public by design: row-level security decides
-  what each user may read or write), `VITE_STUDIA_URL=https://studia-hub.netlify.app`,
+  what each user may read or write), `VITE_STUDIA_URL=https://himanshu-mamgain.github.io/studia`,
   `VITE_REQUIRE_SIGN_IN=true` and, after the move, `VITE_AUTH_COOKIE_DOMAIN=.studia.dev`.
   Without the first two the account button is hidden, nothing is loaded and nobody is sent away.
 - The table, its policies and the owner's setup steps (Supabase project, GitHub OAuth app, redirect

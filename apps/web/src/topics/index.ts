@@ -1,4 +1,6 @@
+import { authentication } from './authentication'
 import { adClickAggregator } from './ad-click-aggregator'
+import { BASE, withBase } from '../base'
 import { objectStorage } from './object-storage'
 import { apiGateway } from './api-gateway'
 import { agentContext } from './agent-context'
@@ -6,7 +8,11 @@ import { aiAgent } from './ai-agent'
 import { langchain } from './langchain'
 import { langgraph } from './langgraph'
 import { toolCalling } from './tool-calling'
+import { googleMaps } from './google-maps'
 import { pagination } from './pagination'
+import { sagaOutbox } from './saga-outbox'
+import { webPush } from './web-push'
+import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
@@ -22,6 +28,7 @@ import { dockerVsVm } from './docker-vs-vm'
 import { globalLoadBalancing } from './global-load-balancing'
 import { fileSync } from './file-sync'
 import { jobScheduler } from './job-scheduler'
+import { leaderboard } from './leaderboard'
 import { leaderElection } from './leader-election'
 import { loadBalancer } from './load-balancer'
 import { llmGateway } from './llm-gateway'
@@ -47,6 +54,7 @@ import { mint } from './mint'
 import { notificationSystem } from './notification-system'
 import { pastebin } from './pastebin'
 import { paymentIdempotency } from './payment-idempotency'
+import { paymentSystem } from './payment-system'
 import { proximityService } from './proximity-service'
 import { queryCache } from './query-cache'
 import { ragPipeline } from './rag-pipeline'
@@ -60,6 +68,7 @@ import { terraformState } from './terraform-state'
 import { scalingAws } from './scaling-aws'
 import { searchAutocomplete } from './search-autocomplete'
 import { socialGraph } from './social-graph'
+import { stockExchange } from './stock-exchange'
 import { ticketBooking } from './ticket-booking'
 import { twitterTimeline } from './twitter-timeline'
 import type { StaticTopic } from './types'
@@ -83,6 +92,7 @@ const BASE_TOPICS: StaticTopic[] = [
   webCrawler,
   kafka,
   paymentIdempotency,
+  paymentSystem,
   mint,
   pastebin,
   keyValueStore,
@@ -99,7 +109,10 @@ const BASE_TOPICS: StaticTopic[] = [
   cdn,
   notificationSystem,
   uniqueIdGenerator,
+  leaderboard,
+  authentication,
   ticketBooking,
+  stockExchange,
   jobScheduler,
   searchAutocomplete,
   proximityService,
@@ -123,6 +136,10 @@ const BASE_TOPICS: StaticTopic[] = [
   agentContext,
   toolCalling,
   pagination,
+  sagaOutbox,
+  webPush,
+  distributedTransactions,
+  googleMaps,
   bloomFilter,
   langchain,
   langgraph,
@@ -154,5 +171,9 @@ const BASE_TOPICS: StaticTopic[] = [
  */
 export const STATIC_TOPICS: StaticTopic[] = BASE_TOPICS.map((t) => {
   const auto = (autoVideos as unknown as Record<string, { video: string; chapters: [number, string][] }>)[t.id]
-  return t.video || !auto ? t : { ...t, video: auto.video, chapters: auto.chapters }
+  const topic = t.video || !auto ? t : { ...t, video: auto.video, chapters: auto.chapters }
+  // Served from a sub-folder (GitHub Pages), the files live under the base path.
+  // Only in the browser: catalog.json (written in Node) keeps plain paths, and catalog.ts adds the base.
+  if (!BASE || typeof window === 'undefined' || (!topic.video && !topic.reels?.length)) return topic
+  return { ...topic, video: withBase(topic.video), reels: topic.reels?.map((r) => ({ ...r, video: withBase(r.video) })) }
 })

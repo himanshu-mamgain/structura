@@ -1,4 +1,5 @@
 import type { Notice } from '../learn/notify'
+import { withBase } from '../base'
 
 // Phone notifications through Web Push. The browser subscribes with the site's
 // public key and hands the subscription, plus the reminders worked out from the
@@ -6,7 +7,9 @@ import type { Notice } from '../learn/notify'
 // scheduled function (push-send.mts) sends each reminder at its time, and the
 // service worker (public/notify-sw.js) shows it. Progress itself stays here.
 
-const API = '/api/push'
+// The push function: a Supabase Edge Function on GitHub Pages (VITE_PUSH_URL), or the old
+// Netlify Function on a host that has one.
+const API = (import.meta.env.VITE_PUSH_URL as string | undefined) || withBase('/api/push')
 
 export type PushSupport =
   | 'ok'
