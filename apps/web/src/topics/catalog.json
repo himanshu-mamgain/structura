@@ -2462,6 +2462,47 @@
   "simulator": true
  },
  {
+  "id": "bloom-filter",
+  "title": "Bloom Filter: Skip Lookups for Things That Don't Exist",
+  "blurb": "A tiny bit array that answers \"definitely not\" or \"maybe\", so 99% of misses never touch the database",
+  "difficulty": "Intermediate",
+  "area": "databases",
+  "guides": [
+   "db-bloom-filter",
+   "db-lsm-tree"
+  ],
+  "explanation": {
+   "summary": "A Bloom filter is a small array of bits that answers \"is this key in the set?\" with either \"definitely not\" or \"maybe\". It never forgets a key you added, so \"definitely not\" is always right. It can be wrong the other way: a \"maybe\" for a key that was never added, called a false positive. In return it is tiny: 10 bits a key gives about a 1% false positive rate, so 10 million usernames fit in about 12 MB. Put it in front of a database or a disk file, and almost every lookup for a missing key is answered from memory.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "langchain",
   "title": "LangChain: Building LLM Apps",
   "blurb": "Standard pieces for LLM apps: one interface for every model, tools, retrievers, and an agent loop with middleware",

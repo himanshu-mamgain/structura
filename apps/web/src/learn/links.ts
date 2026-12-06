@@ -46,6 +46,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'pagination', section: 'How keyset pagination works', terms: ['keyset pagination', 'cursor pagination', 'cursor-based pagination', 'keyset cursor', 'keyset cursors'], inTopic: true },
   { topic: 'pagination', section: 'How OFFSET works underneath, and why it slows down', terms: ['offset pagination', 'deep pages', 'deep pagination'], inTopic: true },
   { topic: 'pagination', terms: ['pagination', 'paginate', 'paginated'] },
+  { topic: 'bloom-filter', terms: ['bloom filter', 'bloom filters', 'bloom-filter'] },
   { topic: 'locking', section: 'Database locks: let the data guard itself', terms: ['FOR NO KEY UPDATE', 'FOR KEY SHARE', 'row-lock levels', 'row lock levels'], exact: true, inTopic: true },
   { topic: 'locking', section: 'Table locks in Postgres: locking the whole table', terms: ['table lock', 'table locks', 'table-level lock', 'table-level locks', 'ACCESS EXCLUSIVE', 'lock_timeout'], inTopic: true },
   { topic: 'locking', section: 'Table locks in Postgres: locking the whole table', terms: ['advisory lock', 'advisory locks'], inTopic: true },

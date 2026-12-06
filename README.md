@@ -52,6 +52,7 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | Distributed Message Queue | Intermediate | | | |
 | Types of Queues | Intermediate | | | |
 | Unique ID Generator (Snowflake) | Intermediate | | | |
+| Bloom Filter: Skip Lookups for Things That Don't Exist | Intermediate | | | |
 | Ticket Booking System (BookMyShow-style) | Intermediate | | | |
 | Distributed Job Scheduler (Cron at Scale) | Intermediate | | | |
 | Search Autocomplete (Typeahead) | Intermediate | | | |

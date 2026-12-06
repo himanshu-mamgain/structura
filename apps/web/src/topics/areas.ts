@@ -99,6 +99,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'ai-agent': 'ai',
   'tool-calling': 'ai',
   pagination: 'databases',
+  'bloom-filter': 'databases',
   langchain: 'ai',
   langgraph: 'ai',
 }
