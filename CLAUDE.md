@@ -222,11 +222,17 @@ you add to or change a topic that has none, write its note too. When you add a s
 worked example with real numbers, code, mistakes and interview Q&As, not a one-line mention. A short
 summary is not a deep note.
 
-**Always cover the interview questions about it.** `## Interview Q&As` answers the questions
-interviewers really ask about the topic: the questions in its `askedAt.json` reports, the usual
-follow-ups ("why not X?", "what breaks at 10× the load?", "how would you test it?") and the trade-off
-questions. Aim for 5 or more, each answered in the note's own words with the numbers and the
-"say this in the interview" line. When you add a section, add its Q&As too.
+**Always cover the questions real interviews asked.** Before writing `## Interview Q&As`, search for
+what candidates actually reported being asked about the topic (the same search as "Asked at" below:
+PracHub question pages, LeetCode Discuss interview experiences, IGotAnOffer's Glassdoor-based guides).
+Answer those questions first, each one quoted as reported, with the company and a link to the report:
+`**Q: Design cursor pagination for a large dataset** ([Wells Fargo, PracHub](https://…))`. Add every
+one you find to `askedAt.json` too. Then add the follow-ups interviewers push with ("why not X?",
+"what breaks at 10× the load?", "how would you test it?") and the trade-off questions, without a
+company. Aim for 5 or more in all, each answered in the note's own words with the numbers and the
+"say this in the interview" line. **Never put a company on a question without a link to a real
+report**, and never write one from memory or a "commonly asked" list; if the search finds nothing,
+say so in the PR. When you add a section, search for its real questions too.
 
 A learner reads a deep note on their own, often on a phone, with no one to ask. So a note must
 answer every "what is that?" before the reader has to ask it. These rules apply to new notes and to
