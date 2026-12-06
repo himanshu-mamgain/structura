@@ -127,6 +127,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'websocket-scaling', section: 'What each one is', terms: ['long polling', 'long-polling', 'server-sent events'], inTopic: true },
   { topic: 'chat-system', terms: ['WebSocket', 'WebSockets'] },
   { topic: 'uber-surge', terms: ['surge pricing'] },
+  { topic: 'stock-exchange', terms: ['order book', 'matching engine', 'price-time priority'] },
   { topic: 'rbac', terms: ['RBAC', 'JWT', 'JWTs'], exact: true },
   { topic: 'rbac', terms: ['role-based access control'] },
 

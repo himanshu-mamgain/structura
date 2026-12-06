@@ -1482,6 +1482,49 @@
   "simulator": true
  },
  {
+  "id": "stock-exchange",
+  "title": "Stock Exchange (Order Matching)",
+  "blurb": "How an exchange pairs buyers and sellers fairly in microseconds: one thread, an in-memory order book and a journal",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "design-stock-exchange",
+   "low-latency-stock-exchange",
+   "top-6-cases-to-apply-idempotency",
+   "differences-in-event-sourcing-system-design"
+  ],
+  "explanation": {
+   "summary": "A stock exchange is a market that pairs people who want to buy a share with people who want to sell it. The hard part is doing it fairly, in microseconds, without losing an order. The answer: one thread per stock, an order book in memory and a journal of every message.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "job-scheduler",
   "title": "Distributed Job Scheduler (Cron at Scale)",
   "blurb": "Run millions of jobs on time: a due-time poller, leased runs, retries with backoff and no double runs",

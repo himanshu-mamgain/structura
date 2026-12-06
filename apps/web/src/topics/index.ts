@@ -63,6 +63,7 @@ import { terraformState } from './terraform-state'
 import { scalingAws } from './scaling-aws'
 import { searchAutocomplete } from './search-autocomplete'
 import { socialGraph } from './social-graph'
+import { stockExchange } from './stock-exchange'
 import { ticketBooking } from './ticket-booking'
 import { twitterTimeline } from './twitter-timeline'
 import type { StaticTopic } from './types'
@@ -104,6 +105,7 @@ const BASE_TOPICS: StaticTopic[] = [
   notificationSystem,
   uniqueIdGenerator,
   ticketBooking,
+  stockExchange,
   jobScheduler,
   searchAutocomplete,
   proximityService,
