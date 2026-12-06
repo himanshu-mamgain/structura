@@ -9,8 +9,14 @@ export function vapid(): { publicKey: string; privateKey: string } | null {
   const publicKey = Deno.env.get('VAPID_PUBLIC_KEY')
   const privateKey = Deno.env.get('VAPID_PRIVATE_KEY')
   if (!publicKey || !privateKey) return null
-  webpush.setVapidDetails(Deno.env.get('VAPID_SUBJECT') || 'mailto:noreply@himanshu-mamgain.github.io', publicKey, privateKey)
+  webpush.setVapidDetails(subject(Deno.env.get('VAPID_SUBJECT')), publicKey, privateKey)
   return { publicKey, privateKey }
+}
+
+/** Push services want a mailto: or https: address; a bare email gets mailto: in front. */
+function subject(raw: string | undefined): string {
+  const value = raw?.trim() || 'noreply@himanshu-mamgain.github.io'
+  return /^(mailto:|https:)/.test(value) ? value : `mailto:${value}`
 }
 
 export const sendNotification = webpush.sendNotification.bind(webpush)
