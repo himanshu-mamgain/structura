@@ -25,6 +25,7 @@ import { dockerVsVm } from './docker-vs-vm'
 import { globalLoadBalancing } from './global-load-balancing'
 import { fileSync } from './file-sync'
 import { jobScheduler } from './job-scheduler'
+import { leaderboard } from './leaderboard'
 import { leaderElection } from './leader-election'
 import { loadBalancer } from './load-balancer'
 import { llmGateway } from './llm-gateway'
@@ -105,6 +106,7 @@ const BASE_TOPICS: StaticTopic[] = [
   cdn,
   notificationSystem,
   uniqueIdGenerator,
+  leaderboard,
   ticketBooking,
   stockExchange,
   jobScheduler,

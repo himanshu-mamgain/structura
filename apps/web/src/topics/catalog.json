@@ -1438,6 +1438,50 @@
   "simulator": true
  },
  {
+  "id": "leaderboard",
+  "title": "Real-time Leaderboard",
+  "blurb": "Redis sorted sets, a queue for scores, and top-N and \"my rank\" in milliseconds",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "how-can-redis-be-used",
+   "the-ultimate-redis-101",
+   "why-is-redis-so-fast",
+   "primer-design-amazons-sales-ranking-by-category-feature",
+   "primer-cache"
+  ],
+  "explanation": {
+   "summary": "A leaderboard ranks players by score and answers two questions fast: who is in the top N, and what is my rank. The game server reports each match, the result is saved and queued, and a worker updates a Redis sorted set that keeps players in order. Reads come straight from that set.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "ticket-booking",
   "title": "Ticket Booking System (BookMyShow-style)",
   "blurb": "Sell 18k seats to 600k fans in minutes: waiting room, timed seat holds and no double booking",

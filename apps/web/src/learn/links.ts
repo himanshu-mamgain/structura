@@ -85,6 +85,8 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'leader-election', terms: ['consensus'], far: /\bSentinel/ },
   { topic: 'unique-id-generator', terms: ['Snowflake ID', 'Snowflake IDs', 'Snowflake-style', 'Snowflake'], exact: true },
   { topic: 'unique-id-generator', terms: ['unique ID generator', 'ID generator'] },
+  { topic: 'leaderboard', section: 'What a Redis sorted set is', terms: ['sorted set', 'sorted sets', 'skip list', 'skip lists', 'ZREVRANK', 'ZREVRANGE'], near: REDIS, nearTopics: [...REDIS_TOPICS, 'leaderboard'], inTopic: true },
+  { topic: 'leaderboard', terms: ['leaderboard', 'leaderboards', 'game leaderboard'] },
   { topic: 'job-scheduler', terms: ['job scheduler', 'distributed scheduler', 'cron job', 'cron jobs', 'lease reaper'] },
   { topic: 'ticket-booking', terms: ['ticket booking', 'seat hold', 'seat holds', 'waiting room', 'virtual waiting room', 'double booking'] },
   { topic: 'payment-idempotency', terms: ['idempotency key', 'idempotency keys', 'Idempotency-Key'] },
