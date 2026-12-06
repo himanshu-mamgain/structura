@@ -69,6 +69,7 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | Locking: Redis & Database | Intermediate | | | |
 | Distributed Cache | Intermediate | | | |
 | Database Sharding | Intermediate | | | |
+| Distributed Transactions: 2PC vs Saga | Advanced | | | |
 | RAG Pipeline | Intermediate | | | |
 | Vector Database | Advanced | | | |
 | LLM Gateway | Intermediate | | | |

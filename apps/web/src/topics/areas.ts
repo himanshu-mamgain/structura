@@ -103,6 +103,7 @@ export const AREA_OF: Record<string, AreaId> = {
   pagination: 'databases',
   'saga-outbox': 'development',
   'web-push': 'development',
+  'distributed-transactions': 'development',
   langchain: 'ai',
   langgraph: 'ai',
 }
