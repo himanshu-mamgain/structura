@@ -5,6 +5,7 @@
 // `npm run test:links` checks that every target topic and section exists.
 
 import type { Block, Rich } from './notesFormat'
+import { withBase } from '../base'
 
 export interface LinkRule {
   /** The topic that explains it. */
@@ -43,6 +44,10 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'locking', section: 'Mutex: a lock inside one program', terms: ['mutex', 'mutexes', 'mutual exclusion'], inTopic: true },
   { topic: 'locking', section: 'What a race condition is', terms: ['race condition', 'race conditions', 'lost update', 'lost updates'], inTopic: true },
   { topic: 'locking', section: 'The paused holder, and fencing tokens', terms: ['fencing token', 'fencing tokens'], inTopic: true },
+  { topic: 'saga-outbox', section: 'What a saga is', terms: ['saga pattern', 'Saga pattern', 'saga', 'sagas', 'compensating transaction', 'compensating transactions'], inTopic: true },
+  { topic: 'saga-outbox', section: 'The transactional outbox', terms: ['transactional outbox', 'outbox pattern', 'outbox table', 'dual-write problem', 'dual write', 'dual-write'], inTopic: true },
+  { topic: 'saga-outbox', section: 'Orchestration or choreography', terms: ['saga orchestrator', 'orchestration vs choreography', 'orchestration or choreography', 'choreography'], inTopic: true },
+  { topic: 'saga-outbox', section: 'Duplicates: the inbox table', terms: ['inbox table', 'idempotent consumer', 'idempotent consumers'], inTopic: true },
   { topic: 'pagination', section: 'How keyset pagination works', terms: ['keyset pagination', 'cursor pagination', 'cursor-based pagination', 'keyset cursor', 'keyset cursors'], inTopic: true },
   { topic: 'pagination', section: 'How OFFSET works underneath, and why it slows down', terms: ['offset pagination', 'deep pages', 'deep pagination'], inTopic: true },
   { topic: 'pagination', terms: ['pagination', 'paginate', 'paginated'] },
@@ -83,6 +88,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'job-scheduler', terms: ['job scheduler', 'distributed scheduler', 'cron job', 'cron jobs', 'lease reaper'] },
   { topic: 'ticket-booking', terms: ['ticket booking', 'seat hold', 'seat holds', 'waiting room', 'virtual waiting room', 'double booking'] },
   { topic: 'payment-idempotency', terms: ['idempotency key', 'idempotency keys', 'Idempotency-Key'] },
+  { topic: 'payment-system', terms: ['payment system', 'payment service provider', 'double-entry ledger', 'reconciliation job', 'settlement file'] },
   { topic: 'distributed-transactions', section: 'The blocking problem', terms: ['blocking protocol'], inTopic: true },
   { topic: 'distributed-transactions', section: 'Two-phase commit: ask, lock, then decide', terms: ['two-phase commit', 'two phase commit', '2PC', 'PREPARE TRANSACTION', 'COMMIT PREPARED'], exact: true },
   { topic: 'distributed-transactions', section: 'Saga: small steps, with undo', terms: ['saga', 'sagas', 'compensating transaction', 'compensating transactions'] },
@@ -106,6 +112,9 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'url-shortener', section: 'URL, URI and URN', terms: ['URI', 'URIs', 'URN', 'URNs'], exact: true, inTopic: true },
   { topic: 'url-shortener', terms: ['base62', 'base 62', 'URL shortener'] },
   { topic: 'twitter-timeline', terms: ['fan-out on write', 'fan-out on read', 'fanout', 'home timeline'] },
+  { topic: 'web-push', section: 'How it works underneath', terms: ['VAPID', 'VAPID key', 'VAPID keys'], exact: true, inTopic: true },
+  { topic: 'web-push', section: 'The web-push library', terms: ['web-push library', 'npx web-push'], inTopic: true },
+  { topic: 'web-push', terms: ['Web Push', 'web push', 'push subscription', 'push subscriptions', 'PushManager'] },
   { topic: 'notification-system', terms: ['push notification', 'push notifications'] },
   { topic: 'search-autocomplete', terms: ['autocomplete', 'typeahead', 'trie'] },
   { topic: 'proximity-service', terms: ['geohash', 'geohashes', 'quadtree'] },
@@ -122,6 +131,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'websocket-scaling', section: 'What each one is', terms: ['long polling', 'long-polling', 'server-sent events'], inTopic: true },
   { topic: 'chat-system', terms: ['WebSocket', 'WebSockets'] },
   { topic: 'uber-surge', terms: ['surge pricing'] },
+  { topic: 'stock-exchange', terms: ['order book', 'matching engine', 'price-time priority'] },
   { topic: 'rbac', terms: ['RBAC', 'JWT', 'JWTs'], exact: true },
   { topic: 'rbac', terms: ['role-based access control'] },
 
@@ -195,8 +205,8 @@ export const anchor = (heading: string) => `read-${heading.toLowerCase().replace
 
 /** Where a rule's link goes: the section in Read mode, or the topic itself. */
 export function hrefOf(rule: LinkRule, read: boolean): string {
-  if (rule.section) return `/topic/${rule.topic}/?read#${anchor(rule.section)}`
-  return `/topic/${rule.topic}/${read ? '?read' : ''}`
+  if (rule.section) return withBase(`/topic/${rule.topic}/?read#${anchor(rule.section)}`)
+  return withBase(`/topic/${rule.topic}/${read ? '?read' : ''}`)
 }
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

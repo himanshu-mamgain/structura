@@ -54,10 +54,12 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | Unique ID Generator (Snowflake) | Intermediate | | | |
 | Ticket Booking System (BookMyShow-style) | Intermediate | | | |
 | Distributed Job Scheduler (Cron at Scale) | Intermediate | | | |
+| Payment System (Checkout, PSP and Ledger) | Advanced | | | |
 | Search Autocomplete (Typeahead) | Intermediate | | | |
 | Proximity Service (Nearby Places) | Intermediate | | | |
 | Video Streaming (YouTube-style) | Intermediate | | | |
 | Metrics & Monitoring System | Intermediate | | | |
+| Stock Exchange (Order Matching) | Advanced | | | |
 | Circuit Breaker and Resilience Patterns | Intermediate | | | |
 | Ad Click Aggregator | Advanced | | | |
 | Object Storage (S3-style) | Advanced | | | |
