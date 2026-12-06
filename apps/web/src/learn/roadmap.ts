@@ -66,6 +66,7 @@ export const ROADMAP: RoadmapPart[] = [
     steps: [
       { id: 'sd-ids', title: 'Unique IDs at scale', detail: 'Snowflake IDs: sortable, unique and generated without coordination.', topic: 'unique-id-generator' },
       { id: 'sd-notifications', title: 'A notification system', detail: 'Queues, retries and fan-out to push, email and SMS.', topic: 'notification-system' },
+      { id: 'sd-web-push', title: 'Web Push in the browser', detail: 'Service workers, push services, VAPID keys, encrypted payloads, TTL and the web-push library.', topic: 'web-push' },
       { id: 'sd-retries', title: 'Retries without a retry storm', detail: 'Exponential backoff, jitter, retry budgets and dead letters.', topic: 'retry-backoff', guides: ['how-do-we-retry-on-failures'] },
       { id: 'sd-resilience', title: 'Surviving a slow dependency', detail: 'Timeouts, retries with backoff, circuit breakers and bulkheads.', topic: 'circuit-breaker', guides: ['resiliency-patterns'] },
       { id: 'sd-queue', title: 'A distributed message queue', detail: 'Acks, visibility timeouts, dead-letter queues and at-least-once delivery.', topic: 'message-queue', guides: ['types-of-message-queue'] },
@@ -99,6 +100,17 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-video', title: 'Video streaming', detail: 'Transcoding, adaptive bitrate and CDNs.', topic: 'video-streaming' },
       { id: 'cl-sync', title: 'File sync', detail: 'Chunking, deduplication and conflict handling.', topic: 'file-sync' },
       { id: 'cl-collab', title: 'Collaborative editing', detail: 'Operational transformation: many people typing in one document.', topic: 'collaborative-editing' },
+    ],
+  },
+  {
+    id: 'dev-microservices',
+    area: 'development',
+    stage: 'Advanced',
+    title: 'Microservices patterns',
+    why: 'Once each service owns its data, one order spans several databases. These patterns keep it consistent.',
+    steps: [
+      { id: 'ms-saga', title: 'Saga and transactional outbox', detail: 'Local transactions with compensations, orchestration vs choreography, publishing events safely, and idempotent consumers.', topic: 'saga-outbox', guides: ['orchestration-vs-choreography-microservices', 'scale-life-beyond-distributed-transactions'] },
+      { id: 'ms-saga-practice', title: 'Draw a checkout saga', detail: 'For order, stock, payment and shipping: write each step, its compensation, and what the customer sees while it runs. Then make each step fail in turn.', practice: true },
     ],
   },
   {
@@ -271,6 +283,17 @@ export const ROADMAP: RoadmapPart[] = [
     ],
   },
   {
+    id: 'db-fast-queries',
+    area: 'databases',
+    stage: 'Intermediate',
+    title: 'Queries that stay fast',
+    why: 'Lists that stay quick on page 6,000, and why OFFSET doesn\'t.',
+    steps: [
+      { id: 'db-pagination', title: 'Pagination at scale', detail: 'Why OFFSET slows down on deep pages, keyset cursors on (created_at, id), previous pages, and totals without COUNT(*).', topic: 'pagination', guides: ['how-do-we-perform-pagination-in-api-design'] },
+      { id: 'db-pagination-practice', title: 'Switch one list to cursors', detail: 'Time an endpoint at page 1 and page 5k with EXPLAIN ANALYZE, add the (created_at, id) index, move it to a cursor, and time it again.', practice: true },
+    ],
+  },
+  {
     id: 'redis-coordination',
     area: 'databases',
     stage: 'Intermediate',
@@ -312,6 +335,7 @@ export const ROADMAP: RoadmapPart[] = [
     title: 'Replication and consensus',
     why: 'A Dynamo-style store with quorums, and Raft keeping replicas in agreement.',
     steps: [
+      { id: 'sd-object-store', title: 'Object storage (S3-style)', detail: 'Flat keys, a metadata index, erasure coding and checksums.', topic: 'object-storage', guides: ['scale-object-storage'] },
       { id: 'sd-kv', title: 'A key-value store, Dynamo-style', detail: 'Replication, quorums and what CAP means in practice.', topic: 'key-value-store', guides: ['db-replication-consistency'] },
       { id: 'sd-leader', title: 'Leader election', detail: 'How Raft picks one leader and keeps a log in agreement.', topic: 'leader-election', guides: ['db-consensus'] },
     ],

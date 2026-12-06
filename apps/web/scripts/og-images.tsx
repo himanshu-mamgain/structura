@@ -101,7 +101,7 @@ function Card({ kicker, title, blurb, boxes, labels }: { kicker: JSX.Element; ti
           <Boxes size={26} color="#fff" />
         </span>
         Structura
-        <span className="url">structura-web.netlify.app</span>
+        <span className="url">himanshu-mamgain.github.io/structura</span>
       </div>
       <div className="kicker">{kicker}</div>
       <h1>{title}</h1>

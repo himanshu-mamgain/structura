@@ -117,7 +117,7 @@ function PhoneNotifications() {
       {message && <p className="notify-note" role="status">{message}</p>}
       <p className="notify-note">
         Your daily plan for Structura, DSA Atlas and Schemata reminds you at 11:00, 17:00 and 21:30 from{' '}
-        <a href={`${STUDIA_URL || 'https://studia-hub.netlify.app'}/today`} target="_blank" rel="noreferrer">
+        <a href={`${STUDIA_URL || 'https://himanshu-mamgain.github.io/studia'}/today`} target="_blank" rel="noreferrer">
           Studia's Today page
         </a>
         . Here, phone notifications only announce new topics; the rest stay in this bell.

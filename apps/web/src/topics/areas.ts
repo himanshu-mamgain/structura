@@ -85,6 +85,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'database-sharding': 'databases',
   'key-value-store': 'databases',
   'leader-election': 'databases',
+  'object-storage': 'databases',
 
   // AI: systems built around language models
   'rag-pipeline': 'ai',
@@ -97,6 +98,9 @@ export const AREA_OF: Record<string, AreaId> = {
   'websocket-scaling': 'development',
   'ai-agent': 'ai',
   'tool-calling': 'ai',
+  pagination: 'databases',
+  'saga-outbox': 'development',
+  'web-push': 'development',
   langchain: 'ai',
   langgraph: 'ai',
 }

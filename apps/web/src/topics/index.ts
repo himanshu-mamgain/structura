@@ -1,10 +1,15 @@
 import { adClickAggregator } from './ad-click-aggregator'
+import { BASE, withBase } from '../base'
+import { objectStorage } from './object-storage'
 import { apiGateway } from './api-gateway'
 import { agentContext } from './agent-context'
 import { aiAgent } from './ai-agent'
 import { langchain } from './langchain'
 import { langgraph } from './langgraph'
 import { toolCalling } from './tool-calling'
+import { pagination } from './pagination'
+import { sagaOutbox } from './saga-outbox'
+import { webPush } from './web-push'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
 import { awsEcsFullstack } from './aws-ecs-fullstack'
@@ -119,6 +124,9 @@ const BASE_TOPICS: StaticTopic[] = [
   llmGuardrails,
   agentContext,
   toolCalling,
+  pagination,
+  sagaOutbox,
+  webPush,
   langchain,
   langgraph,
   awsVpc,
@@ -139,6 +147,7 @@ const BASE_TOPICS: StaticTopic[] = [
   terraformState,
   terraformModules,
   adClickAggregator,
+  objectStorage,
 ]
 
 /**
@@ -148,5 +157,9 @@ const BASE_TOPICS: StaticTopic[] = [
  */
 export const STATIC_TOPICS: StaticTopic[] = BASE_TOPICS.map((t) => {
   const auto = (autoVideos as unknown as Record<string, { video: string; chapters: [number, string][] }>)[t.id]
-  return t.video || !auto ? t : { ...t, video: auto.video, chapters: auto.chapters }
+  const topic = t.video || !auto ? t : { ...t, video: auto.video, chapters: auto.chapters }
+  // Served from a sub-folder (GitHub Pages), the files live under the base path.
+  // Only in the browser: catalog.json (written in Node) keeps plain paths, and catalog.ts adds the base.
+  if (!BASE || typeof window === 'undefined' || (!topic.video && !topic.reels?.length)) return topic
+  return { ...topic, video: withBase(topic.video), reels: topic.reels?.map((r) => ({ ...r, video: withBase(r.video) })) }
 })

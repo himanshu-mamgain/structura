@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 
-// What the push functions store and send, kept free of Netlify and network code
-// so it can be tested on its own (netlify/lib/push.test.ts).
+// What the push functions store and send, kept free of storage and network code
+// so it can be tested on its own (push.test.ts).
 //
 // Nothing here knows the learner's progress: the app works out its reminders
 // (apps/web/src/learn/notify.ts) and sends only what each notification says

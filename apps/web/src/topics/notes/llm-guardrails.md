@@ -150,6 +150,82 @@ Rules that keep an eval set useful:
 
 Evals before release are **offline**. Also grade a sample of real traffic every day (**online**): run the citation check and the judge over yesterday's traces, and watch the rates. A jump means something changed.
 
+## Evaluating an agent, and the tools for it: LangSmith vs Langfuse
+
+### What to check in an agent, not just its answer
+
+A plain assistant gives one answer, so you grade that answer. An **agent** (a model in a loop that calls tools) can reach a right-looking answer the wrong way: refunding before checking the order, or calling a search tool 12 times. So an agent's eval checks three things:
+
+| What you check | Question it answers | How it's graded |
+|---|---|---|
+| The **final answer** | Is it right, and backed by a source? | Code (exact match, citation check) or a judge model |
+| The **trajectory**: the tools it called, in order, with their arguments | Did it take the right steps, and nothing forbidden? | Code: compare with the expected tool calls ("`get_order` before `refund`, never `delete_account`") |
+| **Cost and time** | How many model calls, tokens and seconds did it take? | Code: limits, such as at most 6 tool calls |
+
+You need two things to do this well:
+
+- **Traces**: a record of every step of every run, with each model call and tool call, its input and output, tokens and time. Traces are how you find out *why* a run went wrong, and real traces are where good eval questions come from.
+- **Evals**: datasets of inputs with expected results, **experiments** (running the whole set against a version of your agent and comparing scores with the last version), graders (code, a judge model, or a person through an **annotation queue**, a list of runs waiting for human review), and **online evals** that grade a sample of live traffic.
+
+You can build all of this yourself with logs and scripts. Two popular tools do it for you: **LangSmith** and **Langfuse**.
+
+### LangSmith vs Langfuse
+
+**LangSmith** is LangChain's hosted platform for tracing and evaluating LLM apps. **Langfuse** is an open-source platform for the same jobs; the company was bought by ClickHouse (the analytics database company) in January 2026, which says its core stays open source under the MIT licence.
+
+| | LangSmith | Langfuse |
+|---|---|---|
+| Made by | LangChain, the company behind LangChain and LangGraph | Langfuse, now part of ClickHouse |
+| Open source? | No: the platform is closed; its client libraries are open source | Yes: the core is MIT-licensed |
+| Run it yourself (self-host) | Enterprise plan only | Free, on any plan |
+| Works with | Any framework, or plain SDK (software development kit) calls; easiest with LangChain and LangGraph (set two environment variables) | Any framework; its SDKs are built on OpenTelemetry |
+| OpenTelemetry | Accepts and sends OpenTelemetry traces | Built on it, and accepts it |
+| Evals | Datasets, experiments, judge-model and code graders, online evals, annotation queues | Datasets, experiments, judge-model and code graders, online evals, annotation queues |
+| Prompt management | Yes | Yes |
+| Price (Nov 2026) | Free: 1 seat, 5k traces a month. Plus: $39 a seat a month, 10k traces included, then pay per trace | Free to self-host; a hosted cloud with a free tier and paid plans |
+| Trace history kept | 14 days for base traces, 180 days for extended ones | Your choice when self-hosting |
+
+**OpenTelemetry** (often written OTel) is an open standard for sending traces, so an app instrumented once can send to either tool, or both.
+
+### What the code looks like
+
+Both wrap a function so each call becomes a step in a trace. LangSmith, with `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` set in the environment:
+
+```javascript
+import { traceable } from 'langsmith/traceable'
+
+// Every call to answer() is recorded as a run: input, output, time, and any traced calls inside it.
+export const answer = traceable(async (question) => runAgent(question), { name: 'support-agent' })
+```
+
+Langfuse, which sends traces through OpenTelemetry. Start the OpenTelemetry SDK with Langfuse's span processor once, then wrap the work:
+
+```javascript
+import { NodeSDK } from '@opentelemetry/sdk-node'
+import { LangfuseSpanProcessor } from '@langfuse/otel'
+import { startActiveObservation } from '@langfuse/tracing'
+
+new NodeSDK({ spanProcessors: [new LangfuseSpanProcessor()] }).start()
+
+export async function answer(question) {
+  return startActiveObservation('support-agent', async (span) => {
+    span.update({ input: { question } })
+    const reply = await runAgent(question)
+    span.update({ output: { reply } })
+    return reply
+  })
+}
+```
+
+A **span** is one timed step in a trace; `span.update` records its input and output. Langfuse reads its keys from environment variables, as its setup page lists. `runAgent` stands for your own agent.
+
+### How to choose between them
+
+- **Built on LangChain or LangGraph, and happy with a hosted service?** LangSmith: two environment variables and every step is traced.
+- **Data must stay on your own servers, or you want open source and no per-seat price?** Langfuse, self-hosted.
+- **Not sure, or might switch?** Instrument with OpenTelemetry; both accept it, so changing tools is a configuration change, not a rewrite.
+- **Either way**, the tool doesn't write your eval set. The value comes from real questions, the hard cases and a release gate, as above.
+
 ## Follow one example: the eval, setting by setting
 
 The topic's simulator runs all 20 questions through every combination. "Right" counts blocked attacks as right.
@@ -217,6 +293,14 @@ A: Judge the intent of the whole conversation, not each message alone: the input
 
 A: Start from real questions in your traces, each with a right answer written by someone who knows. Include questions your documents can't answer and attacks. Add every production failure as a new case. Run the set on every change to the prompt, model, retriever or documents, and block releases that show wrong answers or send too many right ones to humans.
 
+**Q: How do you evaluate an AI agent, not just a chatbot?**
+
+A: Check three things on a fixed dataset of real tasks: the final answer (code checks or a judge model), the trajectory (the tools it called, in order, with arguments, and nothing forbidden), and cost and time. Run it on every change as a release gate, and grade a sample of live traces every day.
+
+**Q: LangSmith or Langfuse?**
+
+A: Both trace every step and run evals with datasets, judge models and human review. LangSmith is LangChain's closed, hosted platform, easiest with LangChain and LangGraph; self-hosting is Enterprise-only. Langfuse is open source (MIT) and free to self-host, built on OpenTelemetry. Instrument with OpenTelemetry and you can move between them.
+
 ## Related topics
 
 - [RAG Pipeline](/?topic=rag-pipeline&read): retrieving the passages an answer is grounded in.
@@ -225,6 +309,10 @@ A: Start from real questions in your traces, each with a right answer written by
 - [LLM Gateway](/?topic=llm-gateway&read): one place for keys, routing, logging and masking personal data.
 
 ## Sources
+
+- LangChain: [LangSmith](https://www.langchain.com/langsmith) and [LangSmith pricing](https://www.langchain.com/langsmith-pricing)
+- Langfuse: [Langfuse vs LangSmith](https://langfuse.com/compare/langsmith) (Langfuse's own comparison) and [TypeScript instrumentation](https://langfuse.com/docs/observability/sdk/typescript/instrumentation)
+- ClickHouse: [ClickHouse welcomes Langfuse](https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability) (January 2026)
 
 - Civil Resolution Tribunal of British Columbia: [Moffatt v. Air Canada, 2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do), and the American Bar Association's [summary](https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/)
 - Zheng et al., [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) (2023)

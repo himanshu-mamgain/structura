@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { withBase } from '../base'
 import { Check, Link2, MessageCircle } from 'lucide-react'
 
 // Sharing is WhatsApp and Copy link, by choice. A wa.me link opens WhatsApp with the message
@@ -7,7 +8,7 @@ import { Check, Link2, MessageCircle } from 'lucide-react'
 
 /** The wa.me address that shares `text`, then the link to `path` on this site. */
 export function whatsappHref(text: string, path: string): string {
-  const url = new URL(path, window.location.origin).href
+  const url = new URL(withBase(path), window.location.origin).href
   return `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`
 }
 
@@ -53,7 +54,7 @@ export function CopyLink({ path, label = 'Copy link', className = 'btn', iconOnl
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const copy = async () => {
-    const url = path ? new URL(path, window.location.origin).href : hereUrl()
+    const url = path ? new URL(withBase(path), window.location.origin).href : hereUrl()
     if (!(await copyText(url))) return
     setCopied(true)
     window.clearTimeout(timer.current)

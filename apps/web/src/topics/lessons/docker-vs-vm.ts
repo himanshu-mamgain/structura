@@ -52,6 +52,13 @@ const lesson: Lesson = {
       example: 'docker push registry.example.com/shop-api:1.4\ndocker pull registry.example.com/shop-api:1.4',
     },
     {
+      title: 'Dockerfile vs Compose file',
+      text: 'A Dockerfile builds one image: what the app is. A compose.yaml runs several containers together on one machine: which images, ports, variables, volumes and start order. Compose usually builds your app from its Dockerfile and runs it next to ready-made images like Postgres.',
+      focus: ['Dockerfile', 'Image (layers)', 'Containers (App + Libs)'],
+      example: 'docker build -t shop/api .   # one image\ndocker compose up --build      # api + db + cache together',
+      remember: 'Dockerfile: what it is. Compose: how it runs here.',
+    },
+    {
       title: 'Which one to use',
       text: 'Use containers for most apps: they are light, start fast, and many fit on one server. Use a VM when you need a different operating system, such as Windows on a Linux host, or stronger walls around code you don\'t trust. In the cloud, your containers usually run inside VMs.',
       remember: 'Containers share a kernel. VMs share only the hardware.',

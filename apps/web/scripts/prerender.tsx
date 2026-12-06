@@ -23,7 +23,7 @@ const here = dirname(fileURLToPath(import.meta.url))
 const dist = join(here, '../dist')
 const publicDir = join(here, '../public')
 // Netlify's URL is the site's main address, also on deploy previews, which is right for canonical links.
-const SITE = (process.env.URL ?? 'https://structura-web.netlify.app').replace(/\/$/, '')
+const SITE = (process.env.URL ?? 'https://himanshu-mamgain.github.io/structura').replace(/\/$/, '')
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 if (!template.includes('<!-- seo') || !template.includes('<div id="root"></div>')) {
@@ -96,7 +96,7 @@ function Page({ topic }: { topic: StaticTopic }) {
     <div className="shell">
       <div className="main">
         <header className="appbar">
-          <a className="brand" href="/" aria-label="Structura, home">
+          <a className="brand" href={`${SITE.replace(/^https?:\/\/[^/]+/, "")}/`} aria-label="Structura, home">
             <span className="brand-mark" aria-hidden>
               <Boxes size={20} />
             </span>
@@ -225,7 +225,7 @@ ${byArea.join('\n\n')}
 ## Optional
 
 - [Sitemap](${SITE}/sitemap.xml): every topic page.
-- [Schemata](https://schemata-web.netlify.app/llms.txt): the sister app for SQL and databases.
+- [Schemata](https://himanshu-mamgain.github.io/schemata/llms.txt): the sister app for SQL and databases.
 `,
 )
 
