@@ -54,6 +54,7 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | Unique ID Generator (Snowflake) | Intermediate | | | |
 | Real-time Leaderboard | Intermediate | | | |
 | Bloom Filter: Skip Lookups for Things That Don't Exist | Intermediate | | | |
+| Top-K Trending: Heavy Hitters in a Stream | Intermediate | | | |
 | Ticket Booking System (BookMyShow-style) | Intermediate | | | |
 | Distributed Job Scheduler (Cron at Scale) | Intermediate | | | |
 | Payment System (Checkout, PSP and Ledger) | Advanced | | | |

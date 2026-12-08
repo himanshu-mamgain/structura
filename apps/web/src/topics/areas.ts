@@ -108,6 +108,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'distributed-transactions': 'development',
   'google-maps': 'development',
   'bloom-filter': 'databases',
+  'top-k-trending': 'development',
   langchain: 'ai',
   langgraph: 'ai',
 }

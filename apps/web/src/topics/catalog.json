@@ -2845,6 +2845,47 @@
   "simulator": true
  },
  {
+  "id": "top-k-trending",
+  "title": "Top-K Trending: Heavy Hitters in a Stream",
+  "blurb": "Find the 10 most-used hashtags in a firehose of posts with a count-min sketch, a tiny heap and a batch check",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "db-bloom-filter",
+   "primer-design-the-twitter-timeline-and-search-or-facebook-feed-and-search"
+  ],
+  "explanation": {
+   "summary": "A top-K service answers \"what are the K most-used items right now?\" over a stream too big to count exactly. The trick is a count-min sketch: a small grid of counters where each item adds 1 in d places and its count is read back as the smallest of those d counters. It can only guess too high, never too low. A small heap keeps the K best candidates, workers merge their lists every few seconds, and an hourly exact recount fixes any drift.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "langchain",
   "title": "LangChain: Building LLM Apps",
   "blurb": "Standard pieces for LLM apps: one interface for every model, tools, retrievers, and an agent loop with middleware",
