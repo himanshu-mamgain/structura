@@ -169,6 +169,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'aws-basics', title: 'What AWS is, and why', detail: 'Buying vs renting servers, regions and Availability Zones, Auto Scaling, Lambda, and what each one costs.', topic: 'aws-basics', guides: ['2-decades-of-cloud-evolution', 'hidden-costs-of-the-cloud'] },
       { id: 'aws-overview', title: 'The big picture', detail: 'From one server to millions of users, and which AWS service does each job.', topic: 'scaling-aws', guides: ['what-are-the-most-important-aws-services-to-learn', 'aws-services-cheat-sheet'] },
       { id: 'aws-iam', title: 'IAM: users, roles and policies', detail: 'Who can do what. Roles for services, least privilege, explicit deny, and never long-lived keys in code.', topic: 'aws-iam', guides: ['scale-scalable-iam-architecture-to-secure-access-to-100-aws-accounts-at-segm'] },
+      { id: 'aws-s3-upload', title: 'File uploads to S3', detail: 'Presigned URLs, PUT vs POST, multipart uploads that resume, and checking files after they land.', topic: 's3-file-upload', guides: ['how-to-upload-a-large-file-to-s3'] },
     ],
   },
   {

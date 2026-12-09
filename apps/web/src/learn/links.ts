@@ -117,6 +117,8 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'url-shortener', section: 'URL, URI and URN', terms: ['URI', 'URIs', 'URN', 'URNs'], exact: true, inTopic: true },
   { topic: 'url-shortener', terms: ['base62', 'base 62', 'URL shortener'] },
   { topic: 'twitter-timeline', terms: ['fan-out on write', 'fan-out on read', 'fanout', 'home timeline'] },
+  { topic: 's3-file-upload', section: 'How it works underneath', terms: ['presigned URL', 'presigned URLs', 'pre-signed URL', 'pre-signed URLs', 'presigned POST'], inTopic: true },
+  { topic: 's3-file-upload', section: 'How it works underneath', terms: ['multipart upload', 'multipart uploads'], inTopic: true },
   { topic: 'web-push', section: 'How it works underneath', terms: ['VAPID', 'VAPID key', 'VAPID keys'], exact: true, inTopic: true },
   { topic: 'web-push', section: 'The web-push library', terms: ['web-push library', 'npx web-push'], inTopic: true },
   { topic: 'web-push', terms: ['Web Push', 'web push', 'push subscription', 'push subscriptions', 'PushManager'] },

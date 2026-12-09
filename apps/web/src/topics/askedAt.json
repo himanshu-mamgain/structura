@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-06",
+  "checked": "2026-12-09",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -71,7 +71,8 @@
     "phonepe": "PhonePe",
     "replit": "Replit",
     "fora-travel": "Fora Travel",
-    "confluent": "Confluent"
+    "confluent": "Confluent",
+    "legora": "Legora"
   },
   "topics": {
     "ai-agent": [
@@ -1598,6 +1599,33 @@
         "company": "confluent",
         "question": "Design a temporary email service",
         "url": "https://prachub.com/interview-questions/design-a-temporary-email-service",
+        "source": "prachub",
+        "similar": true
+      }
+    ],
+    "s3-file-upload": [
+      {
+        "company": "microsoft",
+        "question": "Design a file upload/download system.",
+        "url": "https://leetcode.com/discuss/post/7422741/microsoft-interview-experience-se2-l61-b-fpf3/",
+        "source": "leetcode"
+      },
+      {
+        "company": "microsoft",
+        "question": "Design an image upload/download service",
+        "url": "https://prachub.com/interview-questions/design-an-image-upload-download-service",
+        "source": "prachub"
+      },
+      {
+        "company": "legora",
+        "question": "They gave me a chat app setup, asked about the general functionality, and then had me design a system for a file upload feature.",
+        "url": "https://prachub.com/interview-experiences/legora-software-engineer-interview-experience-a-system-design-round-with-almost-no-coding",
+        "source": "prachub"
+      },
+      {
+        "company": "harvey",
+        "question": "Design a Cloud File Storage Service",
+        "url": "https://prachub.com/interview-questions/design-a-cloud-file-storage-service-2",
         "source": "prachub",
         "similar": true
       }

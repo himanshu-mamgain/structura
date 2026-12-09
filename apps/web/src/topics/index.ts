@@ -12,6 +12,7 @@ import { googleMaps } from './google-maps'
 import { pagination } from './pagination'
 import { sagaOutbox } from './saga-outbox'
 import { webPush } from './web-push'
+import { s3FileUpload } from './s3-file-upload'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { awsAlb } from './aws-alb'
@@ -140,6 +141,7 @@ const BASE_TOPICS: StaticTopic[] = [
   pagination,
   sagaOutbox,
   webPush,
+  s3FileUpload,
   distributedTransactions,
   googleMaps,
   bloomFilter,
