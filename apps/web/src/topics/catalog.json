@@ -2762,6 +2762,47 @@
   "simulator": true
  },
  {
+  "id": "s3-file-upload",
+  "title": "File Uploads to S3 (Presigned URLs)",
+  "blurb": "Upload files straight from the app to S3: presigned URLs, multipart uploads, and checking files after they land",
+  "difficulty": "Intermediate",
+  "area": "infra",
+  "guides": [
+   "how-to-upload-a-large-file-to-s3",
+   "what-happens-when-you-upload-a-file-to-amazon-s3"
+  ],
+  "explanation": {
+   "summary": "An app should upload files straight to S3, not through your servers. Your Upload API checks the request, saves a \"pending\" row and signs a presigned URL: a link that allows one upload to one key for a few minutes. The app sends the bytes to S3 with it. Big files use a multipart upload, so parts go in parallel and a dropped connection resumes. S3 then sends an event, and a worker checks the real bytes, scans them and marks the file ready.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "distributed-transactions",
   "title": "Distributed Transactions: 2PC vs Saga",
   "blurb": "How three services with three databases agree on one checkout: two-phase commit, sagas and undo steps",
