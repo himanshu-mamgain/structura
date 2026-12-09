@@ -36,6 +36,7 @@ import { llmGuardrails } from './llm-guardrails'
 import { llmInference } from './llm-inference'
 import { locking } from './locking'
 import { distributedCache } from './distributed-cache'
+import { emailService } from './email-service'
 import { awsBasics } from './aws-basics'
 import { awsDisasterRecovery } from './aws-disaster-recovery'
 import { awsIam } from './aws-iam'
@@ -126,6 +127,7 @@ const BASE_TOPICS: StaticTopic[] = [
   queueTypes,
   locking,
   distributedCache,
+  emailService,
   databaseSharding,
   ragPipeline,
   vectorDatabase,

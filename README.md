@@ -49,6 +49,7 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | Chat System (WhatsApp-style) | Intermediate | | | |
 | CDN: Content Delivery Network | Intermediate | | | |
 | Notification System | Intermediate | | | |
+| Email Service (Gmail) | Intermediate | | | |
 | Distributed Message Queue | Intermediate | | | |
 | Types of Queues | Intermediate | | | |
 | Unique ID Generator (Snowflake) | Intermediate | | | |

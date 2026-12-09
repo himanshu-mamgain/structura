@@ -70,7 +70,8 @@
     "adobe": "Adobe",
     "phonepe": "PhonePe",
     "replit": "Replit",
-    "fora-travel": "Fora Travel"
+    "fora-travel": "Fora Travel",
+    "confluent": "Confluent"
   },
   "topics": {
     "ai-agent": [
@@ -1588,6 +1589,15 @@
         "company": "google",
         "question": "Engineering a 100 ms Google Maps Load: Latency Budget, On-Device Caching and Edge Serving",
         "url": "https://prachub.com/interview-questions/engineering-a-100-ms-google-maps-load-latency-budget-on-device-caching-and-edge-serving",
+        "source": "prachub",
+        "similar": true
+      }
+    ],
+    "email-service": [
+      {
+        "company": "confluent",
+        "question": "Design a temporary email service",
+        "url": "https://prachub.com/interview-questions/design-a-temporary-email-service",
         "source": "prachub",
         "similar": true
       }
