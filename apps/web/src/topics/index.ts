@@ -15,6 +15,7 @@ import { webPush } from './web-push'
 import { s3FileUpload } from './s3-file-upload'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
+import { topKTrending } from './top-k-trending'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
 import { awsEcsFullstack } from './aws-ecs-fullstack'
@@ -145,6 +146,7 @@ const BASE_TOPICS: StaticTopic[] = [
   distributedTransactions,
   googleMaps,
   bloomFilter,
+  topKTrending,
   langchain,
   langgraph,
   awsVpc,

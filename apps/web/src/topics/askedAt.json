@@ -72,7 +72,8 @@
     "replit": "Replit",
     "fora-travel": "Fora Travel",
     "confluent": "Confluent",
-    "legora": "Legora"
+    "legora": "Legora",
+    "ebay": "eBay"
   },
   "topics": {
     "ai-agent": [
@@ -1626,6 +1627,33 @@
         "company": "harvey",
         "question": "Design a Cloud File Storage Service",
         "url": "https://prachub.com/interview-questions/design-a-cloud-file-storage-service-2",
+        "source": "prachub",
+        "similar": true
+      }
+    ],
+    "top-k-trending": [
+      {
+        "company": "meta",
+        "question": "Design a Real-Time Trending Hashtags System",
+        "url": "https://prachub.com/interview-questions/design-a-real-time-trending-hashtags-system",
+        "source": "prachub"
+      },
+      {
+        "company": "meta",
+        "question": "Design a top K trending items service",
+        "url": "https://prachub.com/interview-questions/design-a-top-k-trending-items-service",
+        "source": "prachub"
+      },
+      {
+        "company": "ebay",
+        "question": "Design a Top-K trending service",
+        "url": "https://prachub.com/interview-questions/design-a-top-k-trending-service",
+        "source": "prachub"
+      },
+      {
+        "company": "linkedin",
+        "question": "Design Top K ranking system",
+        "url": "https://prachub.com/interview-questions/design-top-k-ranking-system",
         "source": "prachub",
         "similar": true
       }
