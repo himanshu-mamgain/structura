@@ -137,6 +137,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'websocket-scaling', section: 'Problem 1: a broadcast reaches one server\'s fans', terms: ['Redis adapter', 'pub/sub between servers'], inTopic: true },
   { topic: 'websocket-scaling', section: 'Socket.IO vs plain WebSockets', terms: ['Socket.IO'], exact: true, inTopic: true },
   { topic: 'websocket-scaling', section: 'What each one is', terms: ['long polling', 'long-polling', 'server-sent events'], inTopic: true },
+  { topic: 'email-service', terms: ['SMTP', 'MX record', 'MX records', 'SPF', 'DKIM', 'DMARC'], exact: true },
   { topic: 'chat-system', terms: ['WebSocket', 'WebSockets'] },
   { topic: 'uber-surge', terms: ['surge pricing'] },
   { topic: 'stock-exchange', terms: ['order book', 'matching engine', 'price-time priority'] },

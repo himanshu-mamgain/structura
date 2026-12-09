@@ -2202,6 +2202,49 @@
   "simulator": true
  },
  {
+  "id": "email-service",
+  "title": "Email Service (Gmail)",
+  "blurb": "How one email travels between servers: SMTP, MX records, retries, spam checks, storage and search",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "design-gmail",
+   "how-is-email-delivered",
+   "scale-scaling-email-infrastructure-at-medium",
+   "scale-deduplication-at-mailru"
+  ],
+  "explanation": {
+   "summary": "Email is a chain of servers that pass a message along. Your provider accepts it, queues it, finds the recipient's server through DNS, and hands it over with SMTP, retrying if the server is down. On the receiving side a spam filter checks it, then it is stored, indexed for search and pushed to the app.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "database-sharding",
   "title": "Database Sharding",
   "blurb": "How to split one table over many databases, and why the choice of shard key decides everything",
