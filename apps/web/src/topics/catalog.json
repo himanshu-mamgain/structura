@@ -2202,6 +2202,49 @@
   "simulator": true
  },
  {
+  "id": "email-service",
+  "title": "Email Service (Gmail)",
+  "blurb": "How one email travels between servers: SMTP, MX records, retries, spam checks, storage and search",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "design-gmail",
+   "how-is-email-delivered",
+   "scale-scaling-email-infrastructure-at-medium",
+   "scale-deduplication-at-mailru"
+  ],
+  "explanation": {
+   "summary": "Email is a chain of servers that pass a message along. Your provider accepts it, queues it, finds the recipient's server through DNS, and hands it over with SMTP, retrying if the server is down. On the receiving side a spam filter checks it, then it is stored, indexed for search and pushed to the app.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "database-sharding",
   "title": "Database Sharding",
   "blurb": "How to split one table over many databases, and why the choice of shard key decides everything",
@@ -2689,6 +2732,47 @@
   "area": "development",
   "explanation": {
    "summary": "Web Push lets a website show a notification even when none of its tabs is open. The browser subscribes through its maker's push service (Google, Mozilla or Apple) and gets an endpoint URL and two keys. Your server stores them, and when a message is due it encrypts it for that browser, signs it with the site's VAPID private key and POSTs it to the endpoint. The push service holds it until the device is online (up to the TTL) and wakes the browser's service worker, which shows it. The web-push library does the encryption, signing and sending.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "s3-file-upload",
+  "title": "File Uploads to S3 (Presigned URLs)",
+  "blurb": "Upload files straight from the app to S3: presigned URLs, multipart uploads, and checking files after they land",
+  "difficulty": "Intermediate",
+  "area": "infra",
+  "guides": [
+   "how-to-upload-a-large-file-to-s3",
+   "what-happens-when-you-upload-a-file-to-amazon-s3"
+  ],
+  "explanation": {
+   "summary": "An app should upload files straight to S3, not through your servers. Your Upload API checks the request, saves a \"pending\" row and signs a presigned URL: a link that allows one upload to one key for a few minutes. The app sends the bytes to S3 with it. Big files use a multipart upload, so parts go in parallel and a dropped connection resumes. S3 then sends an event, and a worker checks the real bytes, scans them and marks the file ready.",
    "sections": [
     {
      "heading": "Overview"

@@ -12,6 +12,7 @@ import { googleMaps } from './google-maps'
 import { pagination } from './pagination'
 import { sagaOutbox } from './saga-outbox'
 import { webPush } from './web-push'
+import { s3FileUpload } from './s3-file-upload'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
@@ -37,6 +38,7 @@ import { llmGuardrails } from './llm-guardrails'
 import { llmInference } from './llm-inference'
 import { locking } from './locking'
 import { distributedCache } from './distributed-cache'
+import { emailService } from './email-service'
 import { awsBasics } from './aws-basics'
 import { awsDisasterRecovery } from './aws-disaster-recovery'
 import { awsIam } from './aws-iam'
@@ -127,6 +129,7 @@ const BASE_TOPICS: StaticTopic[] = [
   queueTypes,
   locking,
   distributedCache,
+  emailService,
   databaseSharding,
   ragPipeline,
   vectorDatabase,
@@ -139,6 +142,7 @@ const BASE_TOPICS: StaticTopic[] = [
   pagination,
   sagaOutbox,
   webPush,
+  s3FileUpload,
   distributedTransactions,
   googleMaps,
   bloomFilter,
