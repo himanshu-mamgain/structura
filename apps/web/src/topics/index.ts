@@ -13,6 +13,7 @@ import { pagination } from './pagination'
 import { sagaOutbox } from './saga-outbox'
 import { webPush } from './web-push'
 import { s3FileUpload } from './s3-file-upload'
+import { llmVsJevVsCdm } from './llm-vs-jev-vs-cdm'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
@@ -143,6 +144,7 @@ const BASE_TOPICS: StaticTopic[] = [
   sagaOutbox,
   webPush,
   s3FileUpload,
+  llmVsJevVsCdm,
   distributedTransactions,
   googleMaps,
   bloomFilter,

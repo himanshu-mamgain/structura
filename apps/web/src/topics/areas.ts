@@ -107,6 +107,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'saga-outbox': 'development',
   'web-push': 'development',
   's3-file-upload': 'infra',
+  'llm-vs-jev-vs-cdm': 'ai',
   'distributed-transactions': 'development',
   'google-maps': 'development',
   'bloom-filter': 'databases',
