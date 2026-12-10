@@ -1657,6 +1657,22 @@
         "source": "prachub",
         "similar": true
       }
+    ],
+    "food-delivery": [
+      {
+        "company": "uber",
+        "question": "Design a food delivery backend (Uber Eats style)",
+        "url": "https://prachub.com/interview-questions/design-a-food-delivery-backend-uber-eats-style",
+        "source": "prachub",
+        "date": "2026-06-23"
+      },
+      {
+        "company": "uber",
+        "question": "System design for the Uber Eats delivery platform: geo search, dispatch and live tracking",
+        "url": "https://prachub.com/interview-questions/system-design-for-the-uber-eats-delivery-platform-geo-search-dispatch-and-live-tracking",
+        "source": "prachub",
+        "date": "2024-09-01"
+      }
     ]
   }
 }
