@@ -60,6 +60,7 @@ const ICONS: Record<string, LucideIcon> = {
   'web-push': BellRing,
   's3-file-upload': CloudUpload,
   'llm-vs-jev-vs-cdm': ListChecks,
+  dbml: FileCode2,
   'distributed-transactions': Handshake,
   'google-maps': Route,
   'bloom-filter': ScanSearch,

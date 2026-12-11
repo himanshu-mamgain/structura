@@ -61,3 +61,16 @@ Table "follows (both ways)" as follows {
 `,
   )
 })
+
+test('the DBML topic shows what @dbml/core really exports', async () => {
+  const { createRequire } = await import('node:module')
+  const { exporter } = createRequire(import.meta.url)('@dbml/core') as { exporter: { export: (src: string, db: string) => string } }
+  const { DBML_EXAMPLES } = await import('../topics/dbml-examples')
+  for (const [name, ex] of Object.entries(DBML_EXAMPLES)) {
+    for (const db of ['postgres', 'mysql', 'mssql'] as const) {
+      const want = ex[db]
+      if (typeof want === 'string') assert.equal(exporter.export(ex.src, db).trim(), want, `${name} → ${db}`)
+      else assert.throws(() => exporter.export(ex.src, db), `${name} → ${db} should fail`)
+    }
+  }
+})
