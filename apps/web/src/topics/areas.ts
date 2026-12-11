@@ -105,6 +105,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'tool-calling': 'ai',
   pagination: 'databases',
   'saga-outbox': 'development',
+  'event-sourcing-cqrs': 'development',
   'web-push': 'development',
   's3-file-upload': 'infra',
   'llm-vs-jev-vs-cdm': 'ai',
@@ -112,6 +113,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'google-maps': 'development',
   'bloom-filter': 'databases',
   'top-k-trending': 'development',
+  'food-delivery': 'development',
   langchain: 'ai',
   langgraph: 'ai',
 }

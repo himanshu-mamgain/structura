@@ -115,6 +115,7 @@ export const ROADMAP: RoadmapPart[] = [
     why: 'Once each service owns its data, one order spans several databases. These patterns keep it consistent.',
     steps: [
       { id: 'ms-saga', title: 'Saga and transactional outbox', detail: 'Local transactions with compensations, orchestration vs choreography, publishing events safely, and idempotent consumers.', topic: 'saga-outbox', guides: ['orchestration-vs-choreography-microservices', 'scale-life-beyond-distributed-transactions'] },
+      { id: 'ms-eventsourcing', title: 'Event sourcing and CQRS', detail: 'Save every change as an event, rebuild state from them, split writes from reads, and check versions so two writers can\'t clash.', topic: 'event-sourcing-cqrs', guides: ['how-do-we-incorporate-event-sourcing-into-the-systems'] },
       { id: 'ms-saga-practice', title: 'Draw a checkout saga', detail: 'For order, stock, payment and shipping: write each step, its compensation, and what the customer sees while it runs. Then make each step fail in turn.', practice: true },
     ],
   },
@@ -129,6 +130,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-mint', title: 'Personal finance aggregator', detail: 'Pulling bank data on a schedule and categorising it.', topic: 'mint' },
       { id: 'cl-metrics', title: 'Metrics and monitoring', detail: 'Collecting time series, compressing them, and alerting without false pages.', topic: 'metrics-monitoring', guides: ['push-vs-pull-in-metrics-collecting-systems'] },
       { id: 'cl-ad-clicks', title: 'Ad click aggregator', detail: 'Counting clicks in windows, late events, duplicates and exact billing.', topic: 'ad-click-aggregator', guides: ['scale-stream-data-deduplication'] },
+      { id: 'cl-food-delivery', title: 'Food delivery', detail: 'The order state machine, matching a courier to a kitchen, sending them just in time and live tracking.', topic: 'food-delivery', guides: ['proximity-service'] },
       { id: 'cl-top-k', title: 'Top-K trending', detail: 'Finding the most-used hashtags in a stream with a count-min sketch, a small heap, merging workers and an exact recount.', topic: 'top-k-trending' },
     ],
   },

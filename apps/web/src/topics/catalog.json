@@ -2725,6 +2725,48 @@
   "simulator": true
  },
  {
+  "id": "event-sourcing-cqrs",
+  "title": "Event Sourcing and CQRS",
+  "blurb": "Store every change as an event, and keep a separate model for reads",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "how-do-we-incorporate-event-sourcing-into-the-systems",
+   "differences-in-event-sourcing-system-design",
+   "scale-scalable-content-feed-using-event-sourcing-and-cqrs-patterns-at-brainl"
+  ],
+  "explanation": {
+   "summary": "Most apps save only the latest state: the balance is 12,400 and the old value is gone. Event sourcing saves every change as an event (MoneyDeposited ₹5,000) and works out the state by adding them up. CQRS (command query responsibility segregation) gives writes and reads separate models, so reads can be fast and shaped for the screen. Together you get a full history, easy replays and independent scaling, and you pay with eventual consistency and more moving parts.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "web-push",
   "title": "Web Push Notifications",
   "blurb": "How a website sends notifications to a closed browser: service workers, VAPID, encryption and web-push",
@@ -2977,6 +3019,49 @@
   ],
   "explanation": {
    "summary": "A top-K service answers \"what are the K most-used items right now?\" over a stream too big to count exactly. The trick is a count-min sketch: a small grid of counters where each item adds 1 in d places and its count is read back as the smallest of those d counters. It can only guess too high, never too low. A small heap keeps the K best candidates, workers merge their lists every few seconds, and an hourly exact recount fixes any drift.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "food-delivery",
+  "title": "Food Delivery (Order, Dispatch and Live Tracking)",
+  "blurb": "A three-sided marketplace: the order state machine, finding a courier near a kitchen, timing pickup to the food, and live tracking",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "proximity-service",
+   "shortlong-polling-sse-websocket",
+   "scale-search-engine-at-doordash",
+   "scale-real-time-predictions-at-doordash"
+  ],
+  "explanation": {
+   "summary": "A food delivery app is a three-sided marketplace: customers order, restaurants cook, couriers carry. The order is a state machine saved in a database. When a kitchen accepts it, an event reaches a Dispatch Service that finds free couriers near the kitchen in a geo index, chooses one, and sends an offer that can be declined. Couriers send their position every few seconds, and a WebSocket gateway pushes it to the customer's map. The hard part is timing: a courier who arrives too early wastes time, and one who arrives late lets the food go cold.",
    "sections": [
     {
      "heading": "Overview"
