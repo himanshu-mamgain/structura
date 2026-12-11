@@ -381,6 +381,7 @@ export const ROADMAP: RoadmapPart[] = [
     why: 'How a model uses your code: definitions in, a structured request out, your app runs it.',
     steps: [
       { id: 'ai-tool-calling', title: 'Tool calling under the hood', detail: 'The five steps, both providers\' formats, validation, permissions and parallel calls.', topic: 'tool-calling', guides: ['what-is-an-ai-agent'] },
+      { id: 'ai-structured-decisions', title: 'LLM vs Jev vs constrained decoding', detail: 'Free text, JSON mode, schema-constrained decoding and decision models with probabilities; routing on a confidence threshold.', topic: 'llm-vs-jev-vs-cdm' },
     ],
   },
   {

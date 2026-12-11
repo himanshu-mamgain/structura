@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -73,7 +73,8 @@
     "fora-travel": "Fora Travel",
     "confluent": "Confluent",
     "legora": "Legora",
-    "ebay": "eBay"
+    "ebay": "eBay",
+    "intuit": "Intuit"
   },
   "topics": {
     "ai-agent": [
@@ -1672,6 +1673,36 @@
         "url": "https://prachub.com/interview-questions/system-design-for-the-uber-eats-delivery-platform-geo-search-dispatch-and-live-tracking",
         "source": "prachub",
         "date": "2024-09-01"
+      }
+    ],
+    "llm-vs-jev-vs-cdm": [
+      {
+        "company": "intuit",
+        "question": "Design prompts for JSON-only LLM responses",
+        "url": "https://prachub.com/interview-questions/design-prompts-for-json-only-llm-responses",
+        "source": "prachub"
+      },
+      {
+        "company": "scale-ai",
+        "question": "Design an LLM API pipeline",
+        "url": "https://prachub.com/interview-questions/design-an-llm-api-pipeline",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "intuit",
+        "question": "Classify and cluster business records into industries using LLMs",
+        "url": "https://prachub.com/interview-questions/classify-and-cluster-business-records-into-industries-using-llms",
+        "source": "prachub",
+        "date": "2026-11-02"
+      },
+      {
+        "company": "scale-ai",
+        "question": "Build a CSV-to-JSON Classification Service",
+        "url": "https://prachub.com/interview-questions/build-a-csv-to-json-classification-service",
+        "source": "prachub",
+        "date": "2026-07-27",
+        "similar": true
       }
     ]
   }

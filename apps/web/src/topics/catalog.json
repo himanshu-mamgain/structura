@@ -2845,6 +2845,43 @@
   "simulator": true
  },
  {
+  "id": "llm-vs-jev-vs-cdm",
+  "title": "LLM vs Jev vs Constrained Decoding",
+  "blurb": "Three ways to get one decision from a model: free text, a schema-constrained LLM, or a decision model with probabilities",
+  "difficulty": "Intermediate",
+  "area": "ai",
+  "explanation": {
+   "summary": "When your code needs one answer from a fixed list (which team gets this ticket?), there are three ways to ask. A plain LLM writes free text that you must parse, and even \"JSON mode\" can return the wrong keys. A constrained decoding model (CDM) masks every token the schema forbids, so the answer always fits, but it gives no sense of doubt. A decision model such as TypeSafe's Jev answers a choice question with a probability for every option, so you can auto-route the clear cases and send the close ones to a person.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "distributed-transactions",
   "title": "Distributed Transactions: 2PC vs Saga",
   "blurb": "How three services with three databases agree on one checkout: two-phase commit, sagas and undo steps",

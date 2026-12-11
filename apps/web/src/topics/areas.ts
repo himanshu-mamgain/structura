@@ -108,6 +108,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'event-sourcing-cqrs': 'development',
   'web-push': 'development',
   's3-file-upload': 'infra',
+  'llm-vs-jev-vs-cdm': 'ai',
   'distributed-transactions': 'development',
   'google-maps': 'development',
   'bloom-filter': 'databases',
