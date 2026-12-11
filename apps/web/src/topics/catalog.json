@@ -2919,6 +2919,43 @@
   "simulator": true
  },
  {
+  "id": "lora-qlora",
+  "title": "LoRA and QLoRA Fine-Tuning",
+  "blurb": "Fine-tune a large model by training two thin matrices per layer, and shrink the frozen base to 4 bits so it fits one GPU",
+  "difficulty": "Advanced",
+  "area": "ai",
+  "explanation": {
+   "summary": "Fine-tuning changes a model's weights so it behaves the way you want. Changing all of them needs about 16 bytes of memory per weight, which is 128 GB for an 8-billion-weight model. LoRA (low-rank adaptation) freezes the original weights and learns each layer's change as two thin matrices, so well under 1% of the weights train and the memory falls to about 19 GB. QLoRA also stores the frozen weights in 4 bits, so the same model trains in about 9 GB, on one 16 GB GPU. The result is a small adapter file you merge in or load next to the base.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "distributed-transactions",
   "title": "Distributed Transactions: 2PC vs Saga",
   "blurb": "How three services with three databases agree on one checkout: two-phase commit, sagas and undo steps",

@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -74,7 +74,9 @@
     "confluent": "Confluent",
     "legora": "Legora",
     "ebay": "eBay",
-    "intuit": "Intuit"
+    "intuit": "Intuit",
+    "bytedance": "ByteDance",
+    "siemens": "Siemens"
   },
   "topics": {
     "ai-agent": [
@@ -1703,6 +1705,21 @@
         "source": "prachub",
         "date": "2026-07-27",
         "similar": true
+      }
+    ],
+    "lora-qlora": [
+      {
+        "company": "bytedance",
+        "question": "LoRA vs Full Supervised Fine-Tuning: Trade-offs, Training Data Format and Loss",
+        "url": "https://prachub.com/interview-questions/lora-vs-full-supervised-fine-tuning-trade-offs-training-data-format-and-loss",
+        "source": "prachub"
+      },
+      {
+        "company": "siemens",
+        "question": "When would you use a low-rank adaptation method such as LoRA for fine-tuning a language model, and what limitations would you evaluate before choosing it over full fine-tuning?",
+        "url": "https://prachub.com/interview-questions/choose-lora-for-fine-tuning-and-explain-its-limitations",
+        "source": "prachub",
+        "date": "2026-09-04"
       }
     ]
   }

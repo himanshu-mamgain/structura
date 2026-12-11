@@ -16,6 +16,7 @@ import { webPush } from './web-push'
 import { s3FileUpload } from './s3-file-upload'
 import { llmVsJevVsCdm } from './llm-vs-jev-vs-cdm'
 import { dbml } from './dbml'
+import { loraQlora } from './lora-qlora'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
@@ -150,6 +151,7 @@ const BASE_TOPICS: StaticTopic[] = [
   s3FileUpload,
   llmVsJevVsCdm,
   dbml,
+  loraQlora,
   distributedTransactions,
   googleMaps,
   bloomFilter,

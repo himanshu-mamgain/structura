@@ -122,6 +122,8 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'url-shortener', section: 'URL, URI and URN', terms: ['URI', 'URIs', 'URN', 'URNs'], exact: true, inTopic: true },
   { topic: 'url-shortener', terms: ['base62', 'base 62', 'URL shortener'] },
   { topic: 'twitter-timeline', terms: ['fan-out on write', 'fan-out on read', 'fanout', 'home timeline'] },
+  { topic: 'lora-qlora', section: 'How LoRA works underneath', terms: ['LoRA', 'low-rank adaptation', 'LoRA adapter', 'LoRA adapters'], exact: true, inTopic: true },
+  { topic: 'lora-qlora', section: 'How QLoRA works underneath', terms: ['QLoRA', 'NF4', 'NormalFloat'], exact: true, inTopic: true },
   { topic: 'dbml', section: 'The syntax, one piece at a time', terms: ['DBML', 'Database Markup Language'], exact: true, inTopic: true },
   { topic: 'dbml', section: 'The tools', terms: ['dbml2sql', 'db2dbml', 'sql2dbml', 'dbdiagram.io'], inTopic: true },
   { topic: 'llm-vs-jev-vs-cdm', section: 'How it works underneath', terms: ['constrained decoding', 'structured outputs', 'structured output', 'JSON mode', 'logit masking'], inTopic: true },

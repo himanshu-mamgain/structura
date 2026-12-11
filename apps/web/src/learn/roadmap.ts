@@ -438,6 +438,16 @@ export const ROADMAP: RoadmapPart[] = [
     ],
   },
   {
+    id: 'ai-fine-tuning',
+    area: 'ai',
+    stage: 'Expert',
+    title: 'Fine-tuning a model',
+    why: 'Teach an open model your format and tone on one GPU, and serve one adapter per task.',
+    steps: [
+      { id: 'ai-lora', title: 'LoRA and QLoRA', detail: 'Low-rank adapters, where the memory goes, 4-bit NF4 bases, and merging or serving many adapters.', topic: 'lora-qlora' },
+    ],
+  },
+  {
     id: 'ai-inference',
     area: 'ai',
     stage: 'Expert',
