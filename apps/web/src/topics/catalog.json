@@ -2725,6 +2725,48 @@
   "simulator": true
  },
  {
+  "id": "event-sourcing-cqrs",
+  "title": "Event Sourcing and CQRS",
+  "blurb": "Store every change as an event, and keep a separate model for reads",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "how-do-we-incorporate-event-sourcing-into-the-systems",
+   "differences-in-event-sourcing-system-design",
+   "scale-scalable-content-feed-using-event-sourcing-and-cqrs-patterns-at-brainl"
+  ],
+  "explanation": {
+   "summary": "Most apps save only the latest state: the balance is 12,400 and the old value is gone. Event sourcing saves every change as an event (MoneyDeposited ₹5,000) and works out the state by adding them up. CQRS (command query responsibility segregation) gives writes and reads separate models, so reads can be fast and shaped for the screen. Together you get a full history, easy replays and independent scaling, and you pay with eventual consistency and more moving parts.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "web-push",
   "title": "Web Push Notifications",
   "blurb": "How a website sends notifications to a closed browser: service workers, VAPID, encryption and web-push",

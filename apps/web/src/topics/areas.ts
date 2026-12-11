@@ -105,6 +105,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'tool-calling': 'ai',
   pagination: 'databases',
   'saga-outbox': 'development',
+  'event-sourcing-cqrs': 'development',
   'web-push': 'development',
   's3-file-upload': 'infra',
   'distributed-transactions': 'development',

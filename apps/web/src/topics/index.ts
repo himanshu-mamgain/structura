@@ -11,6 +11,7 @@ import { toolCalling } from './tool-calling'
 import { googleMaps } from './google-maps'
 import { pagination } from './pagination'
 import { sagaOutbox } from './saga-outbox'
+import { eventSourcingCqrs } from './event-sourcing-cqrs'
 import { webPush } from './web-push'
 import { s3FileUpload } from './s3-file-upload'
 import { distributedTransactions } from './distributed-transactions'
@@ -142,6 +143,7 @@ const BASE_TOPICS: StaticTopic[] = [
   toolCalling,
   pagination,
   sagaOutbox,
+  eventSourcingCqrs,
   webPush,
   s3FileUpload,
   distributedTransactions,
