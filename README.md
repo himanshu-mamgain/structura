@@ -76,6 +76,7 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | Distributed Cache | Intermediate | | | |
 | Database Sharding | Intermediate | | | |
 | Distributed Transactions: 2PC vs Saga | Advanced | | | |
+| Event Sourcing and CQRS | Advanced | | | |
 | RAG Pipeline | Intermediate | | | |
 | Vector Database | Advanced | | | |
 | LLM Gateway | Intermediate | | | |
