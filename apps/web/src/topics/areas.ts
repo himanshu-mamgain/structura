@@ -109,6 +109,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'web-push': 'development',
   's3-file-upload': 'infra',
   'llm-vs-jev-vs-cdm': 'ai',
+  dbml: 'databases',
   'distributed-transactions': 'development',
   'google-maps': 'development',
   'bloom-filter': 'databases',

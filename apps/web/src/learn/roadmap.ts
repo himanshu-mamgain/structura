@@ -272,6 +272,17 @@ export const ROADMAP: RoadmapPart[] = [
     ],
   },
   {
+    id: 'db-schema',
+    area: 'databases',
+    stage: 'Foundations',
+    title: 'Writing a schema down',
+    why: 'Tables, keys and relationships as text you can review, draw and turn into SQL.',
+    steps: [
+      { id: 'db-dbml', title: 'DBML: schemas as text', detail: 'Tables, refs, indexes and enums in DBML; the diagram, dbml2sql and db2dbml; and where generated SQL goes wrong.', topic: 'dbml' },
+      { id: 'db-dbml-practice', title: 'Design three schemas in Schemata', detail: 'Answer Schemata\'s DBML design questions: a food-delivery app, a hotel booking and a team chat. Check each against its rules.', practice: true },
+    ],
+  },
+  {
     id: 'db-inside',
     area: 'databases',
     stage: 'Foundations',

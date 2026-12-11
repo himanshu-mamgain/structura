@@ -2882,6 +2882,43 @@
   "simulator": true
  },
  {
+  "id": "dbml",
+  "title": "DBML: Database Markup Language",
+  "blurb": "Write a database schema as short, readable text, draw it as a diagram and turn it into SQL",
+  "difficulty": "Beginner",
+  "area": "databases",
+  "explanation": {
+   "summary": "DBML (Database Markup Language) is a small, open text language for describing a database schema: tables, columns, primary and foreign keys, indexes, enums and relationships. You write it in a .dbml file, keep it in Git, and tools turn it into a diagram (dbdiagram.io), documentation, or SQL for PostgreSQL, MySQL, SQL Server or Oracle. It describes the schema you want; it is not a migration tool, and generated SQL must be checked.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "distributed-transactions",
   "title": "Distributed Transactions: 2PC vs Saga",
   "blurb": "How three services with three databases agree on one checkout: two-phase commit, sagas and undo steps",

@@ -15,6 +15,7 @@ import { eventSourcingCqrs } from './event-sourcing-cqrs'
 import { webPush } from './web-push'
 import { s3FileUpload } from './s3-file-upload'
 import { llmVsJevVsCdm } from './llm-vs-jev-vs-cdm'
+import { dbml } from './dbml'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
@@ -148,6 +149,7 @@ const BASE_TOPICS: StaticTopic[] = [
   webPush,
   s3FileUpload,
   llmVsJevVsCdm,
+  dbml,
   distributedTransactions,
   googleMaps,
   bloomFilter,
