@@ -3012,6 +3012,49 @@
   "simulator": true
  },
  {
+  "id": "food-delivery",
+  "title": "Food Delivery (Order, Dispatch and Live Tracking)",
+  "blurb": "A three-sided marketplace: the order state machine, finding a courier near a kitchen, timing pickup to the food, and live tracking",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "proximity-service",
+   "shortlong-polling-sse-websocket",
+   "scale-search-engine-at-doordash",
+   "scale-real-time-predictions-at-doordash"
+  ],
+  "explanation": {
+   "summary": "A food delivery app is a three-sided marketplace: customers order, restaurants cook, couriers carry. The order is a state machine saved in a database. When a kitchen accepts it, an event reaches a Dispatch Service that finds free couriers near the kitchen in a geo index, chooses one, and sends an offer that can be declined. Couriers send their position every few seconds, and a WebSocket gateway pushes it to the customer's map. The hard part is timing: a courier who arrives too early wastes time, and one who arrives late lets the food go cold.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "langchain",
   "title": "LangChain: Building LLM Apps",
   "blurb": "Standard pieces for LLM apps: one interface for every model, tools, retrievers, and an agent loop with middleware",

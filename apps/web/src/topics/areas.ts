@@ -112,6 +112,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'google-maps': 'development',
   'bloom-filter': 'databases',
   'top-k-trending': 'development',
+  'food-delivery': 'development',
   langchain: 'ai',
   langgraph: 'ai',
 }
