@@ -2916,13 +2916,16 @@ html {
   background: #000;
 }
 
-/* Reels stay dark, like the videos, so their tab bar does too. */
-.shell.is-reels .tab {
-  color: rgba(255, 255, 255, 0.6);
-}
+/* On phones the tab bar is at the bottom, under the dark Reels, so it goes dark too. From 1024px
+   the tabs sit in the light top bar, where white text would vanish, so they keep their colours. */
+@media (max-width: 1023.98px) {
+  .shell.is-reels .tab {
+    color: rgba(255, 255, 255, 0.6);
+  }
 
-.shell.is-reels .tab.is-active {
-  color: #fff;
+  .shell.is-reels .tab.is-active {
+    color: #fff;
+  }
 }
 
 .reels {
@@ -3094,6 +3097,12 @@ html {
 
 .reel-blurb.is-open {
   white-space: normal;
+}
+
+/* While a reel plays, keep the bottom to one title row and the chapter, so the video's own
+   captions (in the lower part of the frame) stay readable. Pause or tap to see the blurb. */
+.reel.is-playing .reel-blurb:not(.is-open) {
+  display: none;
 }
 
 .reel-chapter {
