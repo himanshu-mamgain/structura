@@ -73,6 +73,7 @@ Everything runs in your browser: no backend of its own and no AI services. A **S
 | File Sync (Dropbox-style) | Intermediate | | | |
 | Collaborative Editing (Google Docs-style) | Advanced | | | |
 | Leader Election (Raft) | Advanced | | | |
+| Service Discovery | Intermediate | | | |
 | Locking: Redis & Database | Intermediate | | | |
 | Distributed Cache | Intermediate | | | |
 | Database Sharding | Intermediate | | | |
