@@ -1,107 +1,146 @@
 # Structura
 
-**Learn system design by seeing it work, and by listening on the go.**
+**Learn system design by seeing it work, reading it deeply, and listening on the go.**
 
-**Live app: [structura-web.netlify.app](https://structura-web.netlify.app/)**. Installable on Android, iOS and desktop, and works offline.
+**Live app: [himanshu-mamgain.github.io/structura](https://himanshu-mamgain.github.io/structura/)**. Installable on Android, iOS and desktop, and works offline. Part of **Studia**, with [Schemata](https://himanshu-mamgain.github.io/schemata/) (SQL and databases) and [DSA Atlas](https://himanshu-mamgain.github.io/dsa-atlas/) (data structures and algorithms).
 
 ![A Structura topic: interactive diagram, narrated video with chapters, and explanation](apps/web/public/screenshots/wide-topic.png)
 
 Every topic is a live architecture, not a static picture:
 
-- **Interactive diagram.** Glowing component cards joined by animated arrows. Click any component to see what it does, its key responsibilities and technologies, and what calls it. Switch parts off (a cache, a broker) and see which requests break.
-- **Walkthrough.** Follow one real request step by step, with a packet travelling the arrows and the actual request, cache entry or SQL at each step. Most topics let you try your own input; the Kafka topic uses Kafka's real partitioner.
-- **Load test.** Put real load on the design with a discrete-event simulator (Rust, compiled to WebAssembly). Each box on the diagram shows how busy it is, so you see queues build and the bottleneck light up.
-- **Narrated videos and Reels.** Vertical explainers made with [Remotion](https://www.remotion.dev/), with chapters, resume and save-for-offline. Every topic gets one automatically. The Reels tab plays them full screen, one after another, swiped like Instagram.
-- **Voice assistant.** Always on screen: ask by voice or text ("what is a load balancer?", "walk me through it", "what should I learn today?"). It answers aloud in a natural voice, drives the app, and highlights each word as it speaks.
-- **Commute mode.** Every topic as an offline audio lesson, like a podcast: save on Wi-Fi, listen with the screen off, lock-screen and earphone controls, interview practice with thinking pauses, and it remembers where you stopped.
-- **Explanation, code and data model** for each topic, with key takeaways and interview follow-ups.
-- **Your Notion notes.** Optionally, each deploy builds the owner's Notion notes into the app: a reader, search, and the matching notes on each topic, locked with a passphrase.
-- **Progress.** Today's pick, bookmarks, completed topics, difficulty levels and an interview-readiness score, saved on your device.
-- **Practice.** A quiz and a glossary.
-- **Library.** About 1,400 guides, chapters and articles from open system design and database collections, searchable in Explore, as the syllabus for future topics.
-- **Interview prep.** In the Practice tab: the best free repositories for DSA, system design, JavaScript and Node.js, and the whole interview process, linked with a note on what each is good for.
-- **App-style navigation.** Five tabs, as in Instagram: Home, Explore, Reels, Listen and Practice. They sit along the bottom on phones and in the top bar on desktop.
+- **Interactive diagram.** A hand-drawn architecture (rough.js). Click any box to see what it does and what calls it. Switch parts off (a cache, a broker) and see which requests break.
+- **Walkthrough and simulator.** Follow one real request step by step, with the actual request, cache entry or SQL at each step. Change the inputs (a dropped connection, a celebrity with millions of followers, a wrong file type) and watch the outcome change. The numbers are computed, not made up.
+- **Deep notes (Read mode).** A long article per topic, written so a newcomer can read it alone on a phone: every term and abbreviation explained where it first appears, one real example followed all the way through, code, how to choose, critical mistakes and interview Q&As.
+- **Asked at.** Which companies asked the topic in real interviews, each linked to the candidate's report (PracHub, LeetCode Discuss, IGotAnOffer). The deep note answers those questions first.
+- **Lesson mode.** 7 to 10 swipeable cards that light up the diagram as you go, then a three-question check.
+- **Data model.** The topic's tables as an ER (entity-relationship) diagram, and as DBML you can copy.
+- **Roadmap.** Four areas (Development, Infra, Databases, AI), each a track from Foundations to Expert, with practice steps between topics.
+- **Load test.** Put real load on the design with a discrete-event simulator (Rust, compiled to WebAssembly). Each box shows how busy it is, so you see queues build and the bottleneck light up.
+- **Narrated videos and Reels.** Vertical explainers made with [Remotion](https://www.remotion.dev/), with chapters, resume and save-for-offline. The Reels tab plays them full screen, one after another.
+- **Voice assistant.** Ask by voice or text ("what is a load balancer?", "walk me through it", "what should I learn today?"). It answers aloud, drives the app, and highlights each word as it speaks.
+- **Commute mode.** Topics as offline audio lessons, like a podcast: lock-screen and earphone controls, interview practice with thinking pauses, and it remembers where you stopped.
+- **Your Notion notes.** Optionally, each deploy builds the owner's Notion notes into the app, encrypted with a passphrase: a reader, search, and the matching notes on each topic.
+- **Progress and reminders.** Today's pick, bookmarks, completed topics and an interview-readiness score. The bell reminds you to review a topic 1, 3 and 7 days after finishing it, and your phone is told when a new topic arrives.
+- **Practice and interview prep.** A quiz, a glossary, and the best free repositories for DSA, system design, JavaScript and Node.js, each with a note on what it is good for.
+- **Library.** About 1,400 guides, chapters and articles from open system design and database collections, searchable in Explore.
+- **Shareable pages.** Every topic is also a ready-made HTML page (title, description, link preview and the explanation as text), plus a sitemap and an [`llms.txt`](https://himanshu-mamgain.github.io/structura/llms.txt) with a Markdown copy of every topic for AI assistants. Share to WhatsApp or copy the link.
 
-Everything runs in your browser: no backend of its own and no AI services. A **Studia account** (sign in once with GitHub on the Studia site, through Supabase) opens Structura, Schemata and DSA Atlas and keeps your progress in step across devices. Each app can require it or leave it optional. The voice is [Kokoro](https://github.com/hexgrad/kokoro), an open-weight speech model that runs on the device.
+Everything runs in your browser: no backend of its own and no AI at runtime. A **Studia account** (sign in once with GitHub on the [Studia site](https://himanshu-mamgain.github.io/studia/), through Supabase) opens Structura, Schemata and DSA Atlas, and keeps your progress in step across devices. The voice is [Kokoro](https://github.com/hexgrad/kokoro), an open-weight speech model that runs on the device.
 
 ## Topics
 
-| Topic | Level | Video | Audio lesson | Load test |
-| --- | --- | :---: | :---: | :---: |
-| URL Shortener | Beginner | ✓ | ✓ | ✓ |
-| Role-Based Access Control (RBAC) | Beginner | ✓ | ✓ | ✓ |
-| Docker vs Virtual Machines | Beginner | ✓ | ✓ | |
-| Uber Surge Pricing & Artificial Scarcity | Advanced | ✓ | ✓ | |
-| Twitter Timeline & Search | Intermediate | ✓ | ✓ | |
-| Web Crawler & Search | Intermediate | ✓ | ✓ | |
-| Kafka: Event Streaming | Intermediate | ✓ | ✓ | |
-| Mint: Personal Finance Aggregator | Intermediate | | | |
-| Pastebin | Beginner | | | |
-| Key-Value Store (Dynamo-style) | Advanced | | | |
-| Social Network Graph | Advanced | | | |
-| Amazon's Sales Rank by Category | Intermediate | | | |
-| Query Cache for a Search Engine | Intermediate | | | |
-| Scaling to Millions of Users on AWS | Intermediate | | | |
-| Rate Limiter | Intermediate | | | |
-| Retries: Backoff and Jitter | Intermediate | | | |
-| API Gateway | Intermediate | | | |
-| Consistent Hashing | Intermediate | | | |
-| Chat System (WhatsApp-style) | Intermediate | | | |
-| CDN: Content Delivery Network | Intermediate | | | |
-| Notification System | Intermediate | | | |
-| Email Service (Gmail) | Intermediate | | | |
-| Distributed Message Queue | Intermediate | | | |
-| Types of Queues | Intermediate | | | |
-| Unique ID Generator (Snowflake) | Intermediate | | | |
-| Real-time Leaderboard | Intermediate | | | |
-| Bloom Filter: Skip Lookups for Things That Don't Exist | Intermediate | | | |
-| Top-K Trending: Heavy Hitters in a Stream | Intermediate | | | |
-| Food Delivery (Order, Dispatch and Live Tracking) | Advanced | | | |
-| Ticket Booking System (BookMyShow-style) | Intermediate | | | |
-| Distributed Job Scheduler (Cron at Scale) | Intermediate | | | |
-| Payment System (Checkout, PSP and Ledger) | Advanced | | | |
-| Search Autocomplete (Typeahead) | Intermediate | | | |
-| Proximity Service (Nearby Places) | Intermediate | | | |
-| Google Maps: Routing, Tiles and ETA | Advanced | | | |
-| Video Streaming (YouTube-style) | Intermediate | | | |
-| Metrics & Monitoring System | Intermediate | | | |
-| Stock Exchange (Order Matching) | Advanced | | | |
-| Circuit Breaker and Resilience Patterns | Intermediate | | | |
-| Authentication: Sessions, JWT and OAuth | Intermediate | | | |
-| Ad Click Aggregator | Advanced | | | |
-| Object Storage (S3-style) | Advanced | | | |
-| File Sync (Dropbox-style) | Intermediate | | | |
-| Collaborative Editing (Google Docs-style) | Advanced | | | |
-| Leader Election (Raft) | Advanced | | | |
-| Service Discovery | Intermediate | | | |
-| Locking: Redis & Database | Intermediate | | | |
-| Distributed Cache | Intermediate | | | |
-| Database Sharding | Intermediate | | | |
-| Distributed Transactions: 2PC vs Saga | Advanced | | | |
-| Event Sourcing and CQRS | Advanced | | | |
-| RAG Pipeline | Intermediate | | | |
-| Vector Database | Advanced | | | |
-| LLM Gateway | Intermediate | | | |
-| AI Agent with Tools | Advanced | | | |
-| AWS VPC Networking | Intermediate | | | |
-| Application Load Balancer | Intermediate | | | |
-| ECS on Fargate | Intermediate | | | |
-| Full-stack App on ECS | Advanced | | | |
-| Load Balancer | Intermediate | | | |
-| Redis Basics: Data Types | Beginner | | | |
-| Redis Persistence and Replication | Advanced | | | |
-| AWS Basics: What the Cloud Is and Why | Beginner | | | |
-| AWS IAM: Who Can Do What | Beginner | | | |
-| Disaster Recovery Across AWS Regions | Advanced | | | |
-| Kafka Basics: Topics, Partitions, Groups | Beginner | | | |
-| Kafka Reliability: Durability, Exactly-Once | Advanced | | | |
-| Terraform Basics: Plan, Apply, State | Beginner | | | |
-| Terraform Remote State and Locking | Intermediate | | | |
-| Terraform Modules and Environments | Advanced | | | |
+87 topics in four areas. A deep note is the long Read-mode article; "Asked at" lists the companies with a linked interview report.
+
+### Development (41)
+
+| Topic | Level | Deep note | Asked at | Video | Audio | Load test |
+| --- | --- | :---: | --- | :---: | :---: | :---: |
+| [Pastebin](https://himanshu-mamgain.github.io/structura/topic/pastebin/) | Beginner | ✓ | Goldman Sachs |  |  |  |
+| [Role-Based Access Control (RBAC)](https://himanshu-mamgain.github.io/structura/topic/rbac/) | Beginner | ✓ | Meta, Apple, Uber +2 | ✓ | ✓ | ✓ |
+| [URL Shortener](https://himanshu-mamgain.github.io/structura/topic/url-shortener/) | Beginner | ✓ | Amazon, Microsoft, Uber +2 | ✓ | ✓ | ✓ |
+| [Amazon's Sales Rank by Category](https://himanshu-mamgain.github.io/structura/topic/sales-rank/) | Intermediate |  | Amazon, Meta, Microsoft +3 |  |  |  |
+| [API Gateway](https://himanshu-mamgain.github.io/structura/topic/api-gateway/) | Intermediate | ✓ | LinkedIn, Walmart, Illumio |  |  |  |
+| [Authentication: Sessions, JWT and OAuth](https://himanshu-mamgain.github.io/structura/topic/authentication/) | Intermediate | ✓ |  |  |  |  |
+| [Chat System (WhatsApp-style)](https://himanshu-mamgain.github.io/structura/topic/chat-system/) | Intermediate | ✓ | Amazon, Meta, Uber +4 |  |  |  |
+| [Circuit Breaker and Resilience Patterns](https://himanshu-mamgain.github.io/structura/topic/circuit-breaker/) | Intermediate | ✓ | Databricks, General Motors |  |  |  |
+| [Distributed Job Scheduler (Cron at Scale)](https://himanshu-mamgain.github.io/structura/topic/job-scheduler/) | Intermediate | ✓ |  |  |  |  |
+| [Distributed Message Queue](https://himanshu-mamgain.github.io/structura/topic/message-queue/) | Intermediate | ✓ | Google, Databricks |  |  |  |
+| [Email Service (Gmail)](https://himanshu-mamgain.github.io/structura/topic/email-service/) | Intermediate | ✓ | Confluent |  |  |  |
+| [File Sync (Dropbox-style)](https://himanshu-mamgain.github.io/structura/topic/file-sync/) | Intermediate |  | Amazon, Google, Meta +3 |  |  |  |
+| [Idempotent Payments](https://himanshu-mamgain.github.io/structura/topic/payment-idempotency/) | Intermediate | ✓ | Netflix, Salesforce, Airbnb +4 | ✓ |  |  |
+| [Metrics & Monitoring System](https://himanshu-mamgain.github.io/structura/topic/metrics-monitoring/) | Intermediate |  | Amazon, Microsoft, LinkedIn +5 |  |  |  |
+| [Mint: Personal Finance Aggregator](https://himanshu-mamgain.github.io/structura/topic/mint/) | Intermediate |  | Amazon |  |  |  |
+| [Notification System](https://himanshu-mamgain.github.io/structura/topic/notification-system/) | Intermediate | ✓ | Google, Meta, Microsoft +6 |  |  |  |
+| [Proximity Service (Nearby Places)](https://himanshu-mamgain.github.io/structura/topic/proximity-service/) | Intermediate | ✓ | Google, Meta, Microsoft +1 |  |  |  |
+| [Rate Limiter](https://himanshu-mamgain.github.io/structura/topic/rate-limiter/) | Intermediate | ✓ | Google, Meta, Microsoft +5 |  |  |  |
+| [Real-time Leaderboard](https://himanshu-mamgain.github.io/structura/topic/leaderboard/) | Intermediate | ✓ | Meta |  |  |  |
+| [Retries: Backoff and Jitter](https://himanshu-mamgain.github.io/structura/topic/retry-backoff/) | Intermediate | ✓ | Airbnb, Sierra |  |  |  |
+| [Scaling WebSockets vs HTTP](https://himanshu-mamgain.github.io/structura/topic/websocket-scaling/) | Intermediate | ✓ | Coinbase, Rippling |  |  |  |
+| [Search Autocomplete (Typeahead)](https://himanshu-mamgain.github.io/structura/topic/search-autocomplete/) | Intermediate | ✓ | Amazon, Google, Meta +4 |  |  |  |
+| [Ticket Booking System (BookMyShow-style)](https://himanshu-mamgain.github.io/structura/topic/ticket-booking/) | Intermediate | ✓ | Amazon, Google, Meta +4 |  |  |  |
+| [Top-K Trending: Heavy Hitters in a Stream](https://himanshu-mamgain.github.io/structura/topic/top-k-trending/) | Intermediate | ✓ | Meta, eBay, LinkedIn |  |  |  |
+| [Twitter Timeline & Search](https://himanshu-mamgain.github.io/structura/topic/twitter-timeline/) | Intermediate | ✓ | Amazon, Google, Meta +1 | ✓ | ✓ |  |
+| [Types of Queues](https://himanshu-mamgain.github.io/structura/topic/queue-types/) | Intermediate | ✓ | Amazon, Google, Pinterest +1 |  |  |  |
+| [Unique ID Generator (Snowflake)](https://himanshu-mamgain.github.io/structura/topic/unique-id-generator/) | Intermediate | ✓ | Google |  |  |  |
+| [Video Streaming (YouTube-style)](https://himanshu-mamgain.github.io/structura/topic/video-streaming/) | Intermediate |  | Google, Meta |  |  |  |
+| [Web Crawler & Search](https://himanshu-mamgain.github.io/structura/topic/web-crawler/) | Intermediate | ✓ | Google, Meta, Microsoft +1 |  | ✓ |  |
+| [Web Push Notifications](https://himanshu-mamgain.github.io/structura/topic/web-push/) | Intermediate | ✓ | Adobe, PhonePe, Replit +1 |  |  |  |
+| [Ad Click Aggregator](https://himanshu-mamgain.github.io/structura/topic/ad-click-aggregator/) | Advanced | ✓ |  |  |  |  |
+| [Collaborative Editing (Google Docs-style)](https://himanshu-mamgain.github.io/structura/topic/collaborative-editing/) | Advanced |  |  |  |  |  |
+| [Distributed Transactions: 2PC vs Saga](https://himanshu-mamgain.github.io/structura/topic/distributed-transactions/) | Advanced | ✓ |  |  |  |  |
+| [Event Sourcing and CQRS](https://himanshu-mamgain.github.io/structura/topic/event-sourcing-cqrs/) | Advanced | ✓ |  |  |  |  |
+| [Food Delivery (Order, Dispatch and Live Tracking)](https://himanshu-mamgain.github.io/structura/topic/food-delivery/) | Advanced | ✓ | Uber |  |  |  |
+| [Google Maps: Routing, Tiles and ETA](https://himanshu-mamgain.github.io/structura/topic/google-maps/) | Advanced | ✓ | Google |  |  |  |
+| [Payment System (Checkout, PSP and Ledger)](https://himanshu-mamgain.github.io/structura/topic/payment-system/) | Advanced | ✓ |  |  |  |  |
+| [Saga Pattern and Transactional Outbox](https://himanshu-mamgain.github.io/structura/topic/saga-outbox/) | Advanced | ✓ | NetApp, Salesforce |  |  |  |
+| [Social Network Graph](https://himanshu-mamgain.github.io/structura/topic/social-graph/) | Advanced |  | Amazon, Meta |  |  |  |
+| [Stock Exchange (Order Matching)](https://himanshu-mamgain.github.io/structura/topic/stock-exchange/) | Advanced | ✓ |  |  |  |  |
+| [Uber Surge Pricing & Artificial Scarcity](https://himanshu-mamgain.github.io/structura/topic/uber-surge/) | Advanced |  | Amazon, Uber, Salesforce | ✓ | ✓ |  |
+
+### Infra (20)
+
+| Topic | Level | Deep note | Asked at | Video | Audio | Load test |
+| --- | --- | :---: | --- | :---: | :---: | :---: |
+| [AWS Basics: What the Cloud Is and Why](https://himanshu-mamgain.github.io/structura/topic/aws-basics/) | Beginner | ✓ |  |  |  |  |
+| [AWS IAM: Who Can Do What](https://himanshu-mamgain.github.io/structura/topic/aws-iam/) | Beginner | ✓ |  |  |  |  |
+| [Docker vs Virtual Machines](https://himanshu-mamgain.github.io/structura/topic/docker-vs-vm/) | Beginner | ✓ | D. E. Shaw | ✓ | ✓ |  |
+| [Kafka Basics: Topics, Partitions, Groups](https://himanshu-mamgain.github.io/structura/topic/kafka-basics/) | Beginner | ✓ | TikTok |  |  |  |
+| [Terraform Basics: Plan, Apply, State](https://himanshu-mamgain.github.io/structura/topic/terraform-basics/) | Beginner |  | Apple |  |  |  |
+| [Application Load Balancer](https://himanshu-mamgain.github.io/structura/topic/aws-alb/) | Intermediate | ✓ |  |  |  |  |
+| [AWS VPC Networking](https://himanshu-mamgain.github.io/structura/topic/aws-vpc/) | Intermediate | ✓ | Amazon, Mercor |  |  |  |
+| [CDN: Content Delivery Network](https://himanshu-mamgain.github.io/structura/topic/cdn/) | Intermediate | ✓ | Google, Tesla |  |  |  |
+| [ECS on Fargate](https://himanshu-mamgain.github.io/structura/topic/aws-ecs-fargate/) | Intermediate | ✓ |  |  |  |  |
+| [File Uploads to S3 (Presigned URLs)](https://himanshu-mamgain.github.io/structura/topic/s3-file-upload/) | Intermediate | ✓ | Microsoft, Legora, Harvey |  |  |  |
+| [Global vs Local Load Balancing](https://himanshu-mamgain.github.io/structura/topic/global-load-balancing/) | Intermediate | ✓ |  |  |  |  |
+| [Kafka: Event Streaming](https://himanshu-mamgain.github.io/structura/topic/kafka/) | Intermediate | ✓ | Amazon, Google |  |  |  |
+| [Load Balancer](https://himanshu-mamgain.github.io/structura/topic/load-balancer/) | Intermediate | ✓ | Amazon, DoorDash, Oracle |  |  |  |
+| [Scaling to Millions of Users on AWS](https://himanshu-mamgain.github.io/structura/topic/scaling-aws/) | Intermediate | ✓ | Amazon, Apple |  |  |  |
+| [Service Discovery](https://himanshu-mamgain.github.io/structura/topic/service-discovery/) | Intermediate | ✓ |  |  |  |  |
+| [Terraform Remote State and Locking](https://himanshu-mamgain.github.io/structura/topic/terraform-state/) | Intermediate |  |  |  |  |  |
+| [Disaster Recovery Across AWS Regions](https://himanshu-mamgain.github.io/structura/topic/aws-disaster-recovery/) | Advanced | ✓ |  |  |  |  |
+| [Full-stack App on ECS](https://himanshu-mamgain.github.io/structura/topic/aws-ecs-fullstack/) | Advanced | ✓ |  |  |  |  |
+| [Kafka Reliability: Durability, Exactly-Once](https://himanshu-mamgain.github.io/structura/topic/kafka-reliability/) | Advanced |  | TikTok |  |  |  |
+| [Terraform Modules and Environments](https://himanshu-mamgain.github.io/structura/topic/terraform-modules/) | Advanced |  |  |  |  |  |
+
+### Databases (14)
+
+| Topic | Level | Deep note | Asked at | Video | Audio | Load test |
+| --- | --- | :---: | --- | :---: | :---: | :---: |
+| [DBML: Database Markup Language](https://himanshu-mamgain.github.io/structura/topic/dbml/) | Beginner | ✓ |  |  |  |  |
+| [Redis Basics: Data Types](https://himanshu-mamgain.github.io/structura/topic/redis-basics/) | Beginner | ✓ | Meta |  |  |  |
+| [Bloom Filter: Skip Lookups for Things That Don't Exist](https://himanshu-mamgain.github.io/structura/topic/bloom-filter/) | Intermediate | ✓ |  |  |  |  |
+| [Consistent Hashing](https://himanshu-mamgain.github.io/structura/topic/consistent-hashing/) | Intermediate | ✓ | DoorDash |  |  |  |
+| [Database Sharding](https://himanshu-mamgain.github.io/structura/topic/database-sharding/) | Intermediate |  | LinkedIn |  |  |  |
+| [Distributed Cache](https://himanshu-mamgain.github.io/structura/topic/distributed-cache/) | Intermediate |  | Amazon, Google, Meta +2 |  |  |  |
+| [Locking: Redis & Database](https://himanshu-mamgain.github.io/structura/topic/locking/) | Intermediate | ✓ | Walmart, Discord |  |  |  |
+| [Pagination at Scale: Offset vs Cursor](https://himanshu-mamgain.github.io/structura/topic/pagination/) | Intermediate | ✓ | Wells Fargo, Zomato, Hex +1 |  |  |  |
+| [Query Cache for a Search Engine](https://himanshu-mamgain.github.io/structura/topic/query-cache/) | Intermediate |  | Google |  |  |  |
+| [Key-Value Store (Dynamo-style)](https://himanshu-mamgain.github.io/structura/topic/key-value-store/) | Advanced |  | Google, Meta, Microsoft +3 |  |  |  |
+| [Leader Election (Raft)](https://himanshu-mamgain.github.io/structura/topic/leader-election/) | Advanced |  | Uber, Discord |  |  |  |
+| [Object Storage (S3-style)](https://himanshu-mamgain.github.io/structura/topic/object-storage/) | Advanced |  |  |  |  |  |
+| [Redis Persistence and Replication](https://himanshu-mamgain.github.io/structura/topic/redis-persistence/) | Advanced |  | TikTok |  |  |  |
+| [Redis Replication, Sentinel and Cluster](https://himanshu-mamgain.github.io/structura/topic/redis-replication/) | Advanced | ✓ | TikTok |  |  |  |
+
+### AI (12)
+
+| Topic | Level | Deep note | Asked at | Video | Audio | Load test |
+| --- | --- | :---: | --- | :---: | :---: | :---: |
+| [LangChain: Building LLM Apps](https://himanshu-mamgain.github.io/structura/topic/langchain/) | Intermediate | ✓ |  |  |  |  |
+| [LLM Gateway](https://himanshu-mamgain.github.io/structura/topic/llm-gateway/) | Intermediate |  | Google, OpenAI |  |  |  |
+| [LLM vs Jev vs Constrained Decoding](https://himanshu-mamgain.github.io/structura/topic/llm-vs-jev-vs-cdm/) | Intermediate | ✓ | Intuit, Scale AI |  |  |  |
+| [RAG Pipeline](https://himanshu-mamgain.github.io/structura/topic/rag-pipeline/) | Intermediate |  | Google, Apple, Walmart |  |  |  |
+| [Tool Calling Under the Hood](https://himanshu-mamgain.github.io/structura/topic/tool-calling/) | Intermediate | ✓ |  |  |  |  |
+| [AI Agent with Tools](https://himanshu-mamgain.github.io/structura/topic/ai-agent/) | Advanced |  | Google, Walmart, UiPath |  |  |  |
+| [Context Engineering for Long-Running Agents](https://himanshu-mamgain.github.io/structura/topic/agent-context/) | Advanced | ✓ | Rogo, Snowflake, Microsoft |  |  |  |
+| [LangGraph: Stateful Agent Workflows](https://himanshu-mamgain.github.io/structura/topic/langgraph/) | Advanced | ✓ |  |  |  |  |
+| [LLM Guardrails: Hallucinations & Evals](https://himanshu-mamgain.github.io/structura/topic/llm-guardrails/) | Advanced | ✓ | Cresta, Databricks, Harvey |  |  |  |
+| [LoRA and QLoRA Fine-Tuning](https://himanshu-mamgain.github.io/structura/topic/lora-qlora/) | Advanced | ✓ | ByteDance, Siemens |  |  |  |
+| [Model Weights & LLM Inference](https://himanshu-mamgain.github.io/structura/topic/llm-inference/) | Advanced | ✓ | Anthropic, OpenAI, Baseten |  |  |  |
+| [Vector Database](https://himanshu-mamgain.github.io/structura/topic/vector-database/) | Advanced |  | Microsoft, ClickUp |  |  |  |
 
 ## Getting started
 
-Requires Node 20+. Rust is **not** needed: the compiled simulator is committed.
+Requires Node 20+ (CI uses Node 22). Rust is **not** needed: the compiled simulator is committed.
 
 ```sh
 npm install
@@ -116,7 +155,8 @@ npm workspaces, TypeScript, React 19, Vite, [Motion](https://motion.dev/) for an
 
 | Path | What it is |
 | --- | --- |
-| `apps/web` | The app (PWA): topics, hand-drawn diagrams, lessons, walkthroughs, voice assistant, Commute mode, progress, library |
+| `apps/web` | The app (PWA): topics, deep notes, hand-drawn diagrams, lessons, walkthroughs, voice assistant, Commute mode, progress, library |
+| `supabase/functions` | The Edge Functions for push reminders and Notion write-back |
 | `apps/video` | Remotion videos: hand-made ones and the automatic topic video template (`npm run studio -w @structura/video`) |
 | `packages/shared` | Schemas for diagrams, data models, traces and explanations |
 | `packages/sim` | Load simulator in Rust, compiled to WebAssembly (`pkg/` is committed) |
@@ -128,6 +168,12 @@ npm workspaces, TypeScript, React 19, Vite, [Motion](https://motion.dev/) for an
 | `npm run dev` | Runs the app with hot reload |
 | `npm run build` | Builds every workspace |
 | `npm run typecheck` | Type-checks every workspace |
+| `npm run test:notes` | Checks every deep note's structure, and that every abbreviation is explained |
+| `npm run test:links` | Checks every link between topics points at a real topic and section |
+| `npm run test:dbml` | Checks every topic's data model, and the DBML topic's real exporter output |
+| `npm run test:asked` | Checks every "Asked at" company, source, link and date |
+| `npm run test:sync` / `test:push` / `test:notion` | Progress sync, push reminders, and Notion write-back |
+| `npm run og -w @structura/web` | Draws link-preview cards for topics that have none (Playwright) |
 | `npm run lan` | Builds and serves the production app on your network |
 | `npm run library -w @structura/web` | Refreshes the library from its sources |
 | `npm run export:videos -w @structura/web` | Exports topics for the automatic videos |
@@ -140,11 +186,18 @@ Videos and audio lessons need the Kokoro voice set up once in `apps/video/.venv`
 
 ## Adding topics
 
-Topics are TypeScript files in `apps/web/src/topics/`. [CLAUDE.md](CLAUDE.md) is the authoring guide: the structure, the conventions that make the inspector and walkthrough work, the licensing rules, and how to make the topic's video and audio lesson. Claude Code (including [claude.ai/code](https://claude.ai/code)) reads it automatically, so a new topic can be requested in one sentence and arrives as a pull request with a Netlify preview.
+Topics are TypeScript files in `apps/web/src/topics/`. [CLAUDE.md](CLAUDE.md) is the authoring guide: the structure, the conventions that make the inspector and walkthrough work, the licensing rules, and how to make the topic's video and audio lesson. Every new topic ships with a deep note, a lesson, a roadmap step, links to related topics, and the interview reports found for it. Claude Code (including [claude.ai/code](https://claude.ai/code)) reads it automatically, so a new topic can be requested in one sentence: it arrives as a pull request, the **Check** workflow runs the tests and the build, and it is merged once green.
 
 ## Deployment
 
-Netlify builds `main` with `netlify.toml` (`npm run build -w @structura/web`, publishing `apps/web/dist`). The site is fully static.
+**GitHub Pages**, in a sub-folder: https://himanshu-mamgain.github.io/structura/. Schemata, DSA Atlas and Studia live next to it on the same address.
+
+- `.github/workflows/pages.yml` builds and publishes `main` on every push, with `BASE_PATH=/structura/` (every root path goes through `withBase()` in `apps/web/src/base.ts`).
+- `.github/workflows/ci.yml` (**Check**) runs the type check, the content tests and the same build on every pull request.
+- The site is static. The only server code is three small Supabase Edge Functions in `supabase/functions/`: storing push subscriptions, sending due reminders, and appending a note to Notion. `.github/workflows/supabase-functions.yml` deploys them.
+- Build settings are GitHub Actions variables (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_STUDIA_URL`, `VITE_REQUIRE_SIGN_IN`, `VITE_PUSH_URL`, `VITE_NOTE_URL`) and secrets (`NOTION_TOKEN`, `NOTION_PASSPHRASE`). [CLAUDE.md](CLAUDE.md) explains each.
+
+Netlify, the old host, went down for good in December 2026.
 
 ## Credits and licences
 
@@ -155,5 +208,6 @@ Structura's code is MIT licensed ([LICENSE](LICENSE)). Content and tools from ot
 - **[Awesome Scalability](https://github.com/binhnguyennus/awesome-scalability)** by Binh Nguyen, MIT. Its reading list, in the library.
 - **[ByteByteGo System Design 101](https://github.com/ByteByteGoHq/system-design-101)**, CC BY-NC-ND 4.0. Titles and links only, in the library.
 - **[System design diagrams](https://github.com/Chaki34/system-design-diagrams)** by Chaki34. Linked only.
+- **[dbml-erd-viewer](https://github.com/usingsky/dbml-erd-viewer)** by usingsky, MIT. Draws the Data model view.
 - **[Kokoro](https://github.com/hexgrad/kokoro)** speech model (Apache 2.0), via [kokoro-js](https://www.npmjs.com/package/kokoro-js) in the browser and the Python package for videos and lessons.
 - Linked references: [Apache Kafka](https://kafka.apache.org/documentation/) (Apache 2.0), [docker-curriculum](https://docker-curriculum.com/) (MIT), [kafka-nodejs-tutorial](https://github.com/billonline33/kafka-nodejs-tutorial), [awesome-system-design-resources](https://github.com/ashishps1/awesome-system-design-resources) (GPL-3.0, link only).
