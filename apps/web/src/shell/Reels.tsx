@@ -250,7 +250,7 @@ function Feed({ start, onOpen }: { start: string | null; onOpen: (topic: TopicMe
           const Icon = topicIcon(t.id)
           const saved = progress.topics[t.id]?.bookmarked
           return (
-            <section key={item.id} className="reel" data-index={i} aria-label={item.title}>
+            <section key={item.id} className={`reel${here && !paused && !ended ? ' is-playing' : ''}`} data-index={i} aria-label={item.title}>
               <div className="reel-stage" onClick={() => here && togglePlay()}>
                 <img className="reel-backdrop" src={cover(item)} alt="" aria-hidden />
                 {near ? (
