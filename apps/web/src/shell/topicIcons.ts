@@ -1,4 +1,4 @@
-import { Activity, Bell, BellRing, Bike, Blocks, BookOpenCheck, Bot, Boxes, BrainCircuit, Bug, CalendarClock, Car, ChartCandlestick, ChartScatter, Clapperboard, ClipboardPaste, Cloud, CloudUpload, Container, Copy, CopyCheck, Cpu, CreditCard, Crown, DatabaseBackup, DatabaseZap, DoorOpen, Earth, FileCode2, FileLock, FilePenLine, FingerprintPattern, Flame, FolderSync, Gauge, Globe, Handshake, History, IdCard, Inbox, IndianRupee, KeyRound, Layers, LifeBuoy, Link, Link2, ListChecks, ListEnd, ListOrdered, LockKeyhole, type LucideIcon, Mail, MapPin, MemoryStick, MessageSquareText, MessagesSquare, MousePointerClick, Network, Orbit, PiggyBank, Podium, Puzzle, Radio, RefreshCw, Route, Router, Rows3, Scale, ScanSearch, ServerCog, Shapes, Share2, ShieldAlert, ShieldCheck, Ship, SlidersHorizontal, Split, TextSearch, Ticket, Trophy, Undo2, Unplug, Warehouse, Waypoints, Workflow, Wrench } from 'lucide-react'
+import { Activity, BookUser, Bell, BellRing, Bike, Blocks, BookOpenCheck, Bot, Boxes, BrainCircuit, Bug, CalendarClock, Car, ChartCandlestick, ChartScatter, Clapperboard, ClipboardPaste, Cloud, CloudUpload, Container, Copy, CopyCheck, Cpu, CreditCard, Crown, DatabaseBackup, DatabaseZap, DoorOpen, Earth, FileCode2, FileLock, FilePenLine, FingerprintPattern, Flame, FolderSync, Gauge, Globe, Handshake, History, IdCard, Inbox, IndianRupee, KeyRound, Layers, LifeBuoy, Link, Link2, ListChecks, ListEnd, ListOrdered, LockKeyhole, type LucideIcon, Mail, MapPin, MemoryStick, MessageSquareText, MessagesSquare, MousePointerClick, Network, Orbit, PiggyBank, Podium, Puzzle, Radio, RefreshCw, Route, Router, Rows3, Scale, ScanSearch, ServerCog, Shapes, Share2, ShieldAlert, ShieldCheck, Ship, SlidersHorizontal, Split, TextSearch, Ticket, Trophy, Undo2, Unplug, Warehouse, Waypoints, Workflow, Wrench } from 'lucide-react'
 
 const ICONS: Record<string, LucideIcon> = {
   'url-shortener': Link2,
@@ -43,6 +43,7 @@ const ICONS: Record<string, LucideIcon> = {
   'object-storage': Warehouse,
   'collaborative-editing': FilePenLine,
   'leader-election': Crown,
+  'service-discovery': BookUser,
   locking: LockKeyhole,
   'distributed-cache': MemoryStick,
   'database-sharding': Blocks,

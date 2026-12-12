@@ -86,6 +86,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'query-cache', terms: ['LRU', 'least recently used'] },
   { topic: 'object-storage', terms: ['erasure coding', 'erasure code', 'erasure codes', 'Reed-Solomon', 'object storage', 'object store'] },
   { topic: 'key-value-store', terms: ['read repair', 'hinted handoff', 'sloppy quorum', 'LSM tree', 'LSM-tree', 'LSM trees', 'SSTable', 'SSTables', 'memtable', 'quorum reads', 'quorum writes'] },
+  { topic: 'service-discovery', terms: ['service discovery', 'service registry', 'Eureka', 'client-side discovery', 'server-side discovery'] },
   { topic: 'leader-election', terms: ['Raft'], exact: true },
   { topic: 'leader-election', terms: ['leader election', 'election timeout'] },
   { topic: 'leader-election', terms: ['consensus'], far: /\bSentinel/ },

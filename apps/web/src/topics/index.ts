@@ -37,6 +37,7 @@ import { fileSync } from './file-sync'
 import { jobScheduler } from './job-scheduler'
 import { leaderboard } from './leaderboard'
 import { leaderElection } from './leader-election'
+import { serviceDiscovery } from './service-discovery'
 import { loadBalancer } from './load-balancer'
 import { llmGateway } from './llm-gateway'
 import { llmGuardrails } from './llm-guardrails'
@@ -130,6 +131,7 @@ const BASE_TOPICS: StaticTopic[] = [
   fileSync,
   collaborativeEditing,
   leaderElection,
+  serviceDiscovery,
   messageQueue,
   queueTypes,
   locking,
