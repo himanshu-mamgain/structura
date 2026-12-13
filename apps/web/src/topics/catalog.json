@@ -3119,6 +3119,43 @@
   "simulator": true
  },
  {
+  "id": "clean-architecture",
+  "title": "Layered, Clean and Hexagonal Architecture",
+  "blurb": "Where code goes inside one service: layers, ports and adapters, the dependency rule, and domain-driven design",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "explanation": {
+   "summary": "These are ways to arrange the code inside one application or service. Layered architecture stacks presentation, business and data layers, each calling the one below. Clean and hexagonal architecture turn that around: business rules sit in the middle and know nothing about the web framework, the database or the payment provider; those are adapters plugged into interfaces (ports) the core defines. The result: you can change the database, add an entry point or test the rules in memory without touching the core. Domain-driven design (DDD) is about what goes in that core: the business's own words, aggregates that guard their rules, and bounded contexts.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "distributed-transactions",
   "title": "Distributed Transactions: 2PC vs Saga",
   "blurb": "How three services with three databases agree on one checkout: two-phase commit, sagas and undo steps",
