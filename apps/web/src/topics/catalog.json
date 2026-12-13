@@ -3082,6 +3082,43 @@
   "simulator": true
  },
  {
+  "id": "monolith-microservices",
+  "title": "Monolith vs Microservices",
+  "blurb": "One app or many services: monoliths, modular monoliths, SOA, microservices and backends for frontends, and when each one pays off",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "explanation": {
+   "summary": "A monolith is one program: one codebase, one build, one deploy, usually one database. It is the simplest way to start, and parts call each other as plain functions inside one transaction. Microservices split the system into small programs, each owning one business area and its own data, deployed and scaled on its own. That buys team independence, separate scaling and crash isolation, and costs network calls, partial failures, consistency across databases and a lot of operations work. A modular monolith sits in between: one deployable with strict modules inside. Service-oriented architecture (SOA) is the older, enterprise version of services, often joined by a central bus.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "distributed-transactions",
   "title": "Distributed Transactions: 2PC vs Saga",
   "blurb": "How three services with three databases agree on one checkout: two-phase commit, sagas and undo steps",
