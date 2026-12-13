@@ -47,6 +47,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'ticket-booking': 'development',
   'stock-exchange': 'development',
   'job-scheduler': 'development',
+  'webhook-delivery': 'development',
   'twitter-timeline': 'development',
   'search-autocomplete': 'development',
   'web-crawler': 'development',
