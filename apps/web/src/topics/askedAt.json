@@ -1721,6 +1721,21 @@
         "source": "prachub",
         "date": "2026-09-04"
       }
+    ],
+    "webhook-delivery": [
+      {
+        "company": "openai",
+        "question": "Design webhook, POI, chat, CI/CD, payments",
+        "url": "https://prachub.com/interview-questions/design-webhook-poi-chat-ci-cd-payments",
+        "source": "prachub"
+      },
+      {
+        "company": "google",
+        "question": "Design high-throughput event subscription system",
+        "url": "https://prachub.com/interview-questions/design-high-throughput-event-subscription-system",
+        "source": "prachub",
+        "similar": true
+      }
     ]
   }
 }

@@ -1658,6 +1658,49 @@
   "simulator": true
  },
  {
+  "id": "webhook-delivery",
+  "title": "Webhook Delivery System",
+  "blurb": "How to send events to customers' URLs reliably: retries, signatures, dead letters and one bad endpoint",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "polling-vs-webhooks",
+   "primer-asynchronism",
+   "scale-api-best-practices-webhooks-deprecation-and-design",
+   "primer-availability-patterns"
+  ],
+  "explanation": {
+   "summary": "A webhook is a call your system makes to a URL the customer gave you, to tell them something happened. Sending one is easy; sending millions without losing any is hard, because customers' servers are slow, down or wrong. A good system writes each event safely, delivers it from a queue, signs it, retries with growing waits, parks what still fails, and stops one broken endpoint from slowing everyone else.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "search-autocomplete",
   "title": "Search Autocomplete (Typeahead)",
   "blurb": "Prefix trie with precomputed top-k, layered caches, and a pipeline that learns from searches",

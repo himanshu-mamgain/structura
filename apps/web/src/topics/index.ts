@@ -35,6 +35,7 @@ import { dockerVsVm } from './docker-vs-vm'
 import { globalLoadBalancing } from './global-load-balancing'
 import { fileSync } from './file-sync'
 import { jobScheduler } from './job-scheduler'
+import { webhookDelivery } from './webhook-delivery'
 import { leaderboard } from './leaderboard'
 import { leaderElection } from './leader-election'
 import { serviceDiscovery } from './service-discovery'
@@ -123,6 +124,7 @@ const BASE_TOPICS: StaticTopic[] = [
   ticketBooking,
   stockExchange,
   jobScheduler,
+  webhookDelivery,
   searchAutocomplete,
   proximityService,
   videoStreaming,
