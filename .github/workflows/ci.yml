@@ -38,6 +38,7 @@ jobs:
           npm run test:sync
           npm run test:push
           npm run test:notion
+          npm run test:backend
       # Only the build gets the base path: the content tests check plain paths.
       - name: Build (as GitHub Pages will)
         run: npm run build -w @structura/web

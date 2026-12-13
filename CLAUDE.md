@@ -63,7 +63,7 @@ npm workspaces, TypeScript 7, React 19, Vite 8.
     `?topic=<id>&learn`: swipeable cards that light up the diagram, then a quick check; the
     diagram sits above the card on phones and beside it from 768px), `Practice.tsx`, `Roadmap.tsx` (where to start: each area's track in four
     stages, Foundations → Intermediate → Advanced → Expert, of small module cards from
-    `src/learn/roadmap.ts`; a card opens its steps at `?page=roadmap&part=<id>`), `topicIcons.ts`. There's no sidebar: anything fixed
+    `src/learn/roadmap.ts`; a card opens its steps at `?page=roadmap&part=<id>`), `BackendRoadmap.tsx` (the 150-item Backend System Design interview checklist at `?page=roadmap&part=backend`, from the owner's PDF: item names only, each mapped in `src/learn/backendRoadmap.ts` to the Structura topics or Schemata lesson that teach it, with `covered`, `partial` or `missing`; ticks live in `progress.roadmap`. When a new topic covers an item, update its mapping; `npm run test:backend` checks every link), `topicIcons.ts`. There's no sidebar: anything fixed
     to the bottom of the screen sits above the tab bar (`bottom: calc(… + var(--tabbar))`).
   - **Ready-made pages** (`scripts/prerender.tsx`, the step after `vite build`): every topic gets
     `dist/topic/<id>/index.html` with its own title, description, canonical link, Open Graph and

@@ -1,4 +1,5 @@
 import { CopyLink } from './Share'
+import { BackendRoadmap, BackendRoadmapCard } from './BackendRoadmap'
 import { ArrowLeft, ArrowRight, BookOpen, BookOpenText, CheckCircle2, ChevronRight, Circle, Database, ExternalLink, GraduationCap, Hammer, Sparkles } from 'lucide-react'
 import { ECOSYSTEM } from '../ecosystem'
 import { readiness, toggleRoadmapStep, updateTopic, useProgress } from '../learn/progress'
@@ -62,6 +63,7 @@ export function Roadmap({
   onRead: (topic: TopicMeta) => void
   onLearn: (topic: TopicMeta) => void
 }) {
+  if (partId === 'backend') return <BackendRoadmap onBack={() => onArea(area)} onOpen={onOpen} />
   const part = partById(partId)
   if (part) return <Module part={part} onArea={onArea} onPart={onPart} onOpen={onOpen} onRead={onRead} onLearn={onLearn} />
   return <Overview area={area} onArea={onArea} onPart={onPart} onOpen={onOpen} onRead={onRead} onLearn={onLearn} />
@@ -128,6 +130,8 @@ function Overview({
           <Sparkles size={16} aria-hidden /> You've finished {a ? `the ${a.title} track` : 'the whole roadmap'}.
         </p>
       )}
+
+      {!area && <BackendRoadmapCard onOpen={() => onPart('backend')} />}
 
       {tracks.map((id) => (
         <Track key={id} area={id} titled={!area} nextId={next?.part.id} onPart={onPart} onArea={onArea} />
