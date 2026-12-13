@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { stripBase, withBase } from './base'
-import { BookA, Boxes, Briefcase, Clapperboard, GraduationCap, Headphones, House, Loader2, Search, type LucideIcon } from 'lucide-react'
+import { BookA, Boxes, Briefcase, Clapperboard, GraduationCap, Headphones, House, Loader2, Map as MapIcon, Search, type LucideIcon } from 'lucide-react'
 import { InstallButton } from './pwa/InstallButton'
 import { reloadForNewVersion, updateReady } from './pwa/updates'
 import { AppSwitcher } from './shell/AppSwitcher'
@@ -277,7 +277,9 @@ export default function App() {
       ? 'practice'
       : route.page === 'explore' || route.page === 'reels' || route.page === 'listen'
         ? route.page
-        : 'home'
+        : route.page === 'roadmap'
+          ? null // the app bar's Roadmap button shows it instead
+          : 'home'
 
   function onTab(next: Tab) {
     // Tapping the tab you're on goes back to its top, as on Instagram.
@@ -300,6 +302,17 @@ export default function App() {
             <span className="brand-name">Structura</span>
           </button>
           <Tabs current={tab} onTab={onTab} className="appbar-tabs" />
+          <button
+            type="button"
+            className={`icon-btn appbar-roadmap${route.page === 'roadmap' ? ' is-active' : ''}`}
+            onClick={() => openPage('roadmap')}
+            aria-current={route.page === 'roadmap' ? 'page' : undefined}
+            aria-label="Roadmap"
+            title="Roadmap: where to start and what's next"
+          >
+            <MapIcon size={19} aria-hidden />
+            <span>Roadmap</span>
+          </button>
           {/* Explore has its own, bigger search. */}
           {route.page !== 'explore' && <SearchBox onOpen={open} onRead={openRead} onNote={openNote} onPart={openPart} className="appbar-search" />}
           {/* Narrower screens have no room for the field: this opens Explore's, ready to type. */}
@@ -396,7 +409,7 @@ export default function App() {
             ) : reels ? (
               <Reels start={route.reel} onOpen={open} />
             ) : (
-              <Home onOpen={open} onPage={openPage} onReel={openReel} onArea={(area) => openArea(area)} />
+              <Home onOpen={open} onPage={openPage} onReel={openReel} onArea={(area) => openArea(area)} onPart={openPart} />
             )}
           </Suspense>
         </main>

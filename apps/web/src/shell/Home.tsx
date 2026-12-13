@@ -7,7 +7,7 @@ import { fullCoverOnError, smallCover, TOPICS, type TopicMeta } from '../topics/
 import { AreaCards, AreaChips } from './Areas'
 import { NotifyPrompt } from './Notifications'
 import { ReelsRow } from './Reels'
-import { RoadmapCard } from './RoadmapCard'
+import { RoadmapBanner } from './RoadmapCard'
 import { topicIcon } from './topicIcons'
 import { TodayCard } from './VoiceGuide'
 import { LESSONS, lessonTopics, useCommute } from '../learn/commute'
@@ -24,7 +24,9 @@ export function Home({
   onPage,
   onReel,
   onArea,
+  onPart,
 }: {
+  onPart: (id: string) => void
   onOpen: (topic: TopicMeta) => void
   onPage: (page: 'quiz' | 'glossary' | 'listen' | 'reels' | 'explore' | 'roadmap') => void
   onReel: (id: string) => void
@@ -51,6 +53,8 @@ export function Home({
 
   return (
     <div className="home">
+      <RoadmapBanner onRoadmap={() => onPage('roadmap')} onChecklist={() => onPart('backend')} />
+
       <ReelsRow onPlay={onReel} onAll={() => onPage('reels')} />
 
       <section className="hero">
@@ -91,7 +95,6 @@ export function Home({
         </dl>
       </section>
 
-      <RoadmapCard onRoadmap={() => onPage('roadmap')} />
       <AreaCards onArea={onArea} />
       <TodayCard onOpen={onOpen} />
       <NotifyPrompt />
