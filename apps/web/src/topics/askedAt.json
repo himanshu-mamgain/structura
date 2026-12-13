@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-11",
+  "checked": "2026-12-13",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -76,7 +76,10 @@
     "ebay": "eBay",
     "intuit": "Intuit",
     "bytedance": "ByteDance",
-    "siemens": "Siemens"
+    "siemens": "Siemens",
+    "xai": "xAI",
+    "optiver": "Optiver",
+    "hudson-river-trading": "Hudson River Trading"
   },
   "topics": {
     "ai-agent": [
@@ -1735,6 +1738,50 @@
         "url": "https://prachub.com/interview-questions/design-high-throughput-event-subscription-system",
         "source": "prachub",
         "similar": true
+      }
+    ],
+    "processes-threads": [
+      {
+        "company": "mercor",
+        "question": "Explain the difference between a process and a thread, and say when you would use several processes and when several threads.",
+        "url": "https://prachub.com/interview-questions/processes-vs-threads-memory-switching-cost-communication-and-isolation",
+        "source": "prachub",
+        "date": "2026-11-24"
+      },
+      {
+        "company": "xai",
+        "question": "Contrast processes and threads",
+        "url": "https://prachub.com/interview-questions/contrast-processes-and-threads",
+        "source": "prachub",
+        "date": "2025-08-12"
+      },
+      {
+        "company": "linkedin",
+        "question": "Heap vs Stack Memory, Threads vs Processes, and Semaphores vs Mutexes",
+        "url": "https://prachub.com/interview-questions/heap-vs-stack-memory-threads-vs-processes-and-semaphores-vs-mutexes",
+        "source": "prachub",
+        "date": "2026-09-18"
+      },
+      {
+        "company": "netapp",
+        "question": "Reason About Deadlocks, Synchronization, False Sharing, and Privilege Transitions",
+        "url": "https://prachub.com/interview-questions/reason-about-deadlocks-synchronization-false-sharing-and-privilege-transitions",
+        "source": "prachub",
+        "date": "2026-08-09"
+      },
+      {
+        "company": "optiver",
+        "question": "Explain OS processes, threads, and memory",
+        "url": "https://prachub.com/interview-questions/explain-os-processes-threads-and-memory",
+        "source": "prachub",
+        "date": "2025-07-17"
+      },
+      {
+        "company": "hudson-river-trading",
+        "question": "Explain Virtual Memory, MMUs, and TLBs",
+        "url": "https://prachub.com/interview-questions/explain-virtual-memory-mmus-and-tlbs",
+        "source": "prachub",
+        "date": "2025-05-05"
       }
     ]
   }

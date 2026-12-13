@@ -3045,6 +3045,43 @@
   "simulator": true
  },
  {
+  "id": "processes-threads",
+  "title": "Processes, Threads and the OS",
+  "blurb": "What the operating system does with your server: processes, threads, the scheduler, virtual memory, locks and deadlocks",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "explanation": {
+   "summary": "Your server is a process: a running program the operating system gives its own memory. Inside it, threads run your code; they share the process's memory but each has its own stack. The scheduler shares the CPU cores between threads, switching between them many times a second. Sharing memory is fast but risky: two threads changing one value need a lock, and two locks taken in opposite orders can deadlock. Whether you want one event loop, a thread pool or several processes depends on whether your requests wait (I/O-bound) or compute (CPU-bound).",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "distributed-transactions",
   "title": "Distributed Transactions: 2PC vs Saga",
   "blurb": "How three services with three databases agree on one checkout: two-phase commit, sagas and undo steps",
