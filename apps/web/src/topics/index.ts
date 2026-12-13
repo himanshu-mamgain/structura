@@ -18,6 +18,7 @@ import { llmVsJevVsCdm } from './llm-vs-jev-vs-cdm'
 import { dbml } from './dbml'
 import { loraQlora } from './lora-qlora'
 import { processesThreads } from './processes-threads'
+import { monolithMicroservices } from './monolith-microservices'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
@@ -158,6 +159,7 @@ const BASE_TOPICS: StaticTopic[] = [
   dbml,
   loraQlora,
   processesThreads,
+  monolithMicroservices,
   distributedTransactions,
   googleMaps,
   bloomFilter,

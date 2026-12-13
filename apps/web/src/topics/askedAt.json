@@ -79,7 +79,9 @@
     "siemens": "Siemens",
     "xai": "xAI",
     "optiver": "Optiver",
-    "hudson-river-trading": "Hudson River Trading"
+    "hudson-river-trading": "Hudson River Trading",
+    "jpmorgan": "J.P. Morgan",
+    "visa": "Visa"
   },
   "topics": {
     "ai-agent": [
@@ -1782,6 +1784,22 @@
         "url": "https://prachub.com/interview-questions/explain-virtual-memory-mmus-and-tlbs",
         "source": "prachub",
         "date": "2025-05-05"
+      }
+    ],
+    "monolith-microservices": [
+      {
+        "company": "jpmorgan",
+        "question": "Architecture and Data-Scaling Trade-offs (microservices versus monolithic design, sharding versus replication)",
+        "url": "https://prachub.com/interview-questions/architecture-and-data-scaling-trade-offs",
+        "source": "prachub",
+        "date": "2026-06-09"
+      },
+      {
+        "company": "visa",
+        "question": "How do you create microservices from a single monolith, what approach will you use.",
+        "url": "https://leetcode.com/discuss/post/8286961/visa-staff-swe-bangalore-interview-exper-j1lc/",
+        "source": "leetcode",
+        "date": "2026-05-22"
       }
     ]
   }

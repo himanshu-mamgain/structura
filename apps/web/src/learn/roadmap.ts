@@ -125,6 +125,7 @@ export const ROADMAP: RoadmapPart[] = [
     title: 'Microservices patterns',
     why: 'Once each service owns its data, one order spans several databases. These patterns keep it consistent.',
     steps: [
+      { id: 'ms-split', title: 'Monolith vs microservices', detail: 'Monolith, modular monolith, SOA, microservices and backends for frontends: what each costs, and splitting safely with a strangler fig.', topic: 'monolith-microservices' },
       { id: 'ms-saga', title: 'Saga and transactional outbox', detail: 'Local transactions with compensations, orchestration vs choreography, publishing events safely, and idempotent consumers.', topic: 'saga-outbox', guides: ['orchestration-vs-choreography-microservices', 'scale-life-beyond-distributed-transactions'] },
       { id: 'ms-eventsourcing', title: 'Event sourcing and CQRS', detail: 'Save every change as an event, rebuild state from them, split writes from reads, and check versions so two writers can\'t clash.', topic: 'event-sourcing-cqrs', guides: ['how-do-we-incorporate-event-sourcing-into-the-systems'] },
       { id: 'ms-saga-practice', title: 'Draw a checkout saga', detail: 'For order, stock, payment and shipping: write each step, its compensation, and what the customer sees while it runs. Then make each step fail in turn.', practice: true },
