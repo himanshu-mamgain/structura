@@ -6909,3 +6909,167 @@ a.topic-link:focus-visible {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ─── Backend System Design checklist (?page=roadmap&part=backend) ─── */
+
+.backend-card {
+  margin-top: 4px;
+}
+
+.backend-card .roadmap-continue-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.backend-credit {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.backend-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 6px;
+}
+
+.backend-filter {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.backend-filter.is-on {
+  border-color: var(--brand);
+  background: var(--primary-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.backend-section {
+  padding: 0;
+  overflow: hidden;
+}
+
+.backend-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.backend-section-head strong {
+  flex: 1;
+  font-size: 16px;
+}
+
+.backend-section-head small {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.backend-section-head svg {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+
+.backend-section-head svg.is-open {
+  transform: rotate(180deg);
+}
+
+.backend-section-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.backend-items {
+  margin: 0;
+  padding: 0 12px 6px;
+  list-style: none;
+}
+
+.backend-item {
+  display: flex;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.backend-item.is-done .roadmap-check {
+  color: var(--ok);
+}
+
+.backend-item.is-done strong {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.backend-item-body {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 7px;
+}
+
+.backend-item-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.backend-item-n {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.backend-item-title strong {
+  font-size: 15px;
+}
+
+.backend-coverage {
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.backend-coverage.is-covered {
+  background: rgba(85, 124, 114, 0.14);
+  color: var(--brand);
+}
+
+.backend-coverage.is-partial {
+  background: rgba(196, 140, 40, 0.15);
+  color: #8a5a10;
+}
+
+.backend-coverage.is-missing {
+  background: rgba(67, 52, 34, 0.08);
+  color: var(--muted);
+}

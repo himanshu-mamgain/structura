@@ -18,7 +18,8 @@
     "test:asked": "tsx --test apps/web/src/learn/askedAt.test.ts",
     "test:prep": "tsx --test apps/web/src/learn/agenticQuestions.test.ts",
     "test:notes": "tsx --test apps/web/src/learn/noteRules.test.ts",
-    "test:sync": "tsx --test apps/web/src/account/merge.test.ts"
+    "test:sync": "tsx --test apps/web/src/account/merge.test.ts",
+    "test:backend": "tsx --test apps/web/src/learn/backendRoadmap.test.ts"
   },
   "engines": {
     "node": ">=20"
