@@ -19,6 +19,7 @@ import { dbml } from './dbml'
 import { loraQlora } from './lora-qlora'
 import { processesThreads } from './processes-threads'
 import { monolithMicroservices } from './monolith-microservices'
+import { cleanArchitecture } from './clean-architecture'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
@@ -160,6 +161,7 @@ const BASE_TOPICS: StaticTopic[] = [
   loraQlora,
   processesThreads,
   monolithMicroservices,
+  cleanArchitecture,
   distributedTransactions,
   googleMaps,
   bloomFilter,

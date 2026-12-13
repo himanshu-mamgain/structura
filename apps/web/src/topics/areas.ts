@@ -115,6 +115,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'lora-qlora': 'ai',
   'processes-threads': 'development',
   'monolith-microservices': 'development',
+  'clean-architecture': 'development',
   'distributed-transactions': 'development',
   'google-maps': 'development',
   'bloom-filter': 'databases',
