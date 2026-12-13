@@ -59,6 +59,16 @@ export const ROADMAP: RoadmapPart[] = [
     ],
   },
   {
+    id: 'dev-os',
+    area: 'development',
+    stage: 'Foundations',
+    title: 'How a server runs your code',
+    why: 'Processes, threads, the scheduler and memory: what your server is doing between a request and its reply.',
+    steps: [
+      { id: 'os-processes-threads', title: 'Processes, threads and the OS', detail: 'Process vs thread, context switches, event loop vs thread pool vs processes, virtual memory, race conditions, mutexes, semaphores and deadlocks.', topic: 'processes-threads' },
+    ],
+  },
+  {
     id: 'building-blocks',
     area: 'development',
     stage: 'Intermediate',

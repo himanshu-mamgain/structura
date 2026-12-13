@@ -113,6 +113,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'llm-vs-jev-vs-cdm': 'ai',
   dbml: 'databases',
   'lora-qlora': 'ai',
+  'processes-threads': 'development',
   'distributed-transactions': 'development',
   'google-maps': 'development',
   'bloom-filter': 'databases',
