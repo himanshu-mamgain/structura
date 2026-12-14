@@ -1701,6 +1701,49 @@
   "simulator": true
  },
  {
+  "id": "video-conferencing",
+  "title": "Video Conferencing (Zoom-style)",
+  "blurb": "How live video calls work: WebRTC, signaling, SFU vs MCU vs mesh, simulcast and TURN relays",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "shortlong-polling-sse-websocket",
+   "top-4-most-popular-use-cases-for-udp",
+   "primer-latency-vs-throughput",
+   "live-streaming-explained"
+  ],
+  "explanation": {
+   "summary": "A video call lets many people see and hear each other with a delay under half a second. It uses two paths: a small control path (signaling) to set the call up, and a fast media path over UDP that carries the video. The main design choice is who sends video to whom: everyone to everyone (mesh), through a server that forwards packets (SFU), or through a server that mixes one picture (MCU). Most services use an SFU, with simulcast to give each viewer a quality that fits their network.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "search-autocomplete",
   "title": "Search Autocomplete (Typeahead)",
   "blurb": "Prefix trie with precomputed top-k, layered caches, and a pipeline that learns from searches",
