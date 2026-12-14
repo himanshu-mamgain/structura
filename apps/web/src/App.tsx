@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { stripBase, withBase } from './base'
-import { BookA, Boxes, Briefcase, Clapperboard, GraduationCap, Headphones, House, Loader2, Map as MapIcon, Search, type LucideIcon } from 'lucide-react'
+import { BookA, Boxes, Briefcase, Clapperboard, GraduationCap, Headphones, House, Map as MapIcon, Search, type LucideIcon } from 'lucide-react'
 import { InstallButton } from './pwa/InstallButton'
 import { reloadForNewVersion, updateReady } from './pwa/updates'
 import { AppSwitcher } from './shell/AppSwitcher'
@@ -14,6 +14,7 @@ import { VoiceAssistant } from './shell/VoiceAssistant'
 import { type AreaId, isArea } from './topics/areas'
 import { loadTopic, topicMeta, type TopicMeta } from './topics/catalog'
 import type { StaticTopic } from './topics/types'
+import { OrigamiCrane } from './shell/Origami'
 
 // The topic page and every topic's content load together, the first time a topic opens.
 const TopicView = lazy(() => import('./shell/TopicView').then((m) => ({ default: m.TopicView })))
@@ -135,7 +136,7 @@ function Tabs({ current, onTab, className }: { current: Tab | null; onTab: (tab:
 function PageLoading() {
   return (
     <div className="page-loading" aria-busy="true">
-      <Loader2 size={26} className="spin" aria-label="Loading" />
+      <OrigamiCrane size={84} label="Loading" />
     </div>
   )
 }
@@ -146,7 +147,7 @@ function TopicLoading({ meta }: { meta: TopicMeta }) {
     <div className="topic-loading" aria-busy="true">
       <h1>{meta.title}</h1>
       <p>{meta.blurb}</p>
-      <Loader2 size={28} className="spin" aria-label="Loading" />
+      <OrigamiCrane size={96} label="Loading" />
     </div>
   )
 }

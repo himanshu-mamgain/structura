@@ -7260,3 +7260,25 @@ a.topic-link:focus-visible {
     background: var(--primary-soft);
   }
 }
+
+/* Origami crane (shell/Origami.tsx): loading, and the end of a lesson */
+.origami {
+  display: block;
+  overflow: visible;
+}
+.origami-facet {
+  stroke: rgba(59, 44, 28, 0.16);
+  stroke-width: 0.45;
+  stroke-linejoin: round;
+}
+.origami-shadow {
+  fill: rgba(59, 44, 28, 0.1);
+}
+.lesson-end .origami {
+  margin: 0 auto 4px;
+}
+.origami-wait {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
