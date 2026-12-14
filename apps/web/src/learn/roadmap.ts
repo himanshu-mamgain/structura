@@ -86,6 +86,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'sd-email', title: 'An email service', detail: 'SMTP, MX records, retries and bounces, spam checks, and storing and searching mail.', topic: 'email-service', guides: ['how-is-email-delivered'] },
       { id: 'sd-websockets', title: 'Scaling WebSockets vs HTTP', detail: 'Connections not requests, pub/sub between servers, pings, reconnect storms and Socket.IO.', topic: 'websocket-scaling', guides: ['shortlong-polling-sse-websocket'] },
       { id: 'sd-scheduler', title: 'A distributed job scheduler', detail: 'Cron at scale: due-time polling, leased runs, retries and dead letters.', topic: 'job-scheduler', guides: ['scale-distributed-task-scheduling-3-parts-at-pagerduty'] },
+      { id: 'sd-video-calls', title: 'Video conferencing', detail: 'Live video calls: signaling, WebRTC, STUN and TURN, SFU vs MCU vs mesh, and simulcast.', topic: 'video-conferencing', guides: ['top-4-most-popular-use-cases-for-udp'] },
       { id: 'sd-webhooks', title: 'Webhook delivery', detail: 'Sending events to customer URLs: signed calls, retries with backoff, dead letters and one bad endpoint.', topic: 'webhook-delivery', guides: ['polling-vs-webhooks'] },
       { id: 'sd-payments', title: 'A payment system', detail: 'Hosted card page, signed webhooks, a double-entry ledger and daily reconciliation.', topic: 'payment-system', guides: ['payment-system'] },
       { id: 'sd-tickets', title: 'A ticket booking system', detail: 'Waiting rooms, timed seat holds and never selling a seat twice.', topic: 'ticket-booking' },

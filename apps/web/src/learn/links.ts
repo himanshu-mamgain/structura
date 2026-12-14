@@ -106,6 +106,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'object-storage', terms: ['erasure coding', 'erasure code', 'erasure codes', 'Reed-Solomon', 'object storage', 'object store'] },
   { topic: 'key-value-store', terms: ['read repair', 'hinted handoff', 'sloppy quorum', 'LSM tree', 'LSM-tree', 'LSM trees', 'SSTable', 'SSTables', 'memtable', 'quorum reads', 'quorum writes'] },
   { topic: 'service-discovery', terms: ['service discovery', 'service registry', 'Eureka', 'client-side discovery', 'server-side discovery'] },
+  { topic: 'video-conferencing', terms: ['video conferencing', 'video call', 'video calls', 'WebRTC', 'simulcast'] },
   { topic: 'webhook-delivery', terms: ['webhook', 'webhooks', 'webhook delivery'], far: /Web Push|push notification|service worker/i },
   { topic: 'leader-election', terms: ['Raft'], exact: true },
   { topic: 'leader-election', terms: ['leader election', 'election timeout'] },
