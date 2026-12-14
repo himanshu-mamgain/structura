@@ -1,6 +1,7 @@
 import { CopyLink } from './Share'
+import { OrigamiCrane } from './Origami'
 import { type TouchEvent, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpenText, Check, CheckCircle2, Lightbulb, RotateCcw, Shapes, Trophy, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpenText, Check, CheckCircle2, Lightbulb, RotateCcw, Shapes, X } from 'lucide-react'
 import { Diagram2D } from '../diagram/Diagram2D'
 import { responsibility, subtitleOf } from '../diagram/inspect'
 import { updateTopic, useProgress } from '../learn/progress'
@@ -59,7 +60,13 @@ export function Lesson({
         <button type="button" className="btn btn-primary" onClick={() => location.reload()}>Reload</button>
       </div>
     )
-  if (!lesson) return <p className="practice-empty">Loading the lesson…</p>
+  if (!lesson)
+    return (
+      <div className="practice-empty origami-wait">
+        <OrigamiCrane size={72} />
+        <p>Loading the lesson…</p>
+      </div>
+    )
   return <Player topic={topic} lesson={lesson} start={saved?.lessonDone ? 0 : Math.min(saved?.lessonStep ?? 0, lesson.cards.length - 1)} onExit={onExit} onRead={onRead} onLearn={onLearn} />
 }
 
@@ -271,7 +278,7 @@ function End({
   const next = nextId ? TOPICS.find((t) => t.id === nextId) : undefined
   return (
     <div className="lesson-card lesson-end">
-      <Trophy size={34} className="lesson-trophy" aria-hidden />
+      <OrigamiCrane mode="once" size={104} label={score === out ? 'A paper crane: all answers right' : 'A paper crane: lesson finished'} />
       <h2>Lesson done</h2>
       <p className="lesson-words">
         You got {score} of {out} right. {score === out ? 'Well done.' : 'Look at the cards again any time, or read the full article.'}
