@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -81,7 +81,10 @@
     "optiver": "Optiver",
     "hudson-river-trading": "Hudson River Trading",
     "jpmorgan": "J.P. Morgan",
-    "visa": "Visa"
+    "visa": "Visa",
+    "roblox": "Roblox",
+    "nvidia": "NVIDIA",
+    "stripe": "Stripe"
   },
   "topics": {
     "ai-agent": [
@@ -1800,6 +1803,47 @@
         "url": "https://leetcode.com/discuss/post/8286961/visa-staff-swe-bangalore-interview-exper-j1lc/",
         "source": "leetcode",
         "date": "2026-05-22"
+      }
+    ],
+    "distributed-counter": [
+      {
+        "company": "roblox",
+        "question": "Design a scalable like counter",
+        "url": "https://prachub.com/interview-questions/design-a-scalable-like-counter",
+        "source": "prachub"
+      },
+      {
+        "company": "oracle",
+        "question": "Design a like-count system for a large video platform with viral-video bursts",
+        "url": "https://prachub.com/interview-questions/design-a-like-count-system-for-a-large-video-platform-with-viral-video-bursts",
+        "source": "prachub"
+      },
+      {
+        "company": "nvidia",
+        "question": "Design a distributed multi-user counter",
+        "url": "https://prachub.com/interview-questions/design-a-distributed-multi-user-counter",
+        "source": "prachub"
+      },
+      {
+        "company": "stripe",
+        "question": "Design a distributed metrics counter",
+        "url": "https://prachub.com/interview-questions/design-a-distributed-metrics-counter",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "roblox",
+        "question": "Design a real-time favorites service at scale",
+        "url": "https://prachub.com/interview-questions/design-a-real-time-favorites-service-at-scale",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "uber",
+        "question": "Design product page view tracking",
+        "url": "https://prachub.com/interview-questions/design-product-page-view-tracking",
+        "source": "prachub",
+        "similar": true
       }
     ]
   }

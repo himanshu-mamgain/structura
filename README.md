@@ -43,6 +43,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Authentication: Sessions, JWT and OAuth](https://himanshu-mamgain.github.io/structura/topic/authentication/) | Intermediate | ✓ |  |  |  |  |
 | [Chat System (WhatsApp-style)](https://himanshu-mamgain.github.io/structura/topic/chat-system/) | Intermediate | ✓ | Amazon, Meta, Uber +4 |  |  |  |
 | [Circuit Breaker and Resilience Patterns](https://himanshu-mamgain.github.io/structura/topic/circuit-breaker/) | Intermediate | ✓ | Databricks, General Motors |  |  |  |
+| [Distributed Counter: Likes and Views at Scale](https://himanshu-mamgain.github.io/structura/topic/distributed-counter/) | Intermediate | ✓ | Roblox, Oracle, Nvidia +3 |  |  |  |
 | [Distributed Job Scheduler (Cron at Scale)](https://himanshu-mamgain.github.io/structura/topic/job-scheduler/) | Intermediate | ✓ |  |  |  |  |
 | [Webhook Delivery System](https://himanshu-mamgain.github.io/structura/topic/webhook-delivery/) | Intermediate | ✓ | OpenAI, Google |  |  |  |
 | [Video Conferencing (Zoom-style)](https://himanshu-mamgain.github.io/structura/topic/video-conferencing/) | Advanced | ✓ |  |  |  |  |
