@@ -3366,6 +3366,47 @@
   "simulator": true
  },
  {
+  "id": "distributed-counter",
+  "title": "Distributed Counter: Likes and Views at Scale",
+  "blurb": "Count likes on a viral post without melting one database row: sharded counters, a Redis buffer, HyperLogLog for unique views",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "db-bloom-filter",
+   "primer-design-the-twitter-timeline-and-search-or-facebook-feed-and-search"
+  ],
+  "explanation": {
+   "summary": "A like button looks like count = count + 1. At scale that one row becomes a bottleneck: a database row takes about 500 updates a second. A distributed counter spreads the count over many rows (shards) or batches it in Redis, shows a count that is allowed to be a second old, keeps a table with one row per (post, user) as the truth, and counts unique viewers with a HyperLogLog.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "food-delivery",
   "title": "Food Delivery (Order, Dispatch and Live Tracking)",
   "blurb": "A three-sided marketplace: the order state machine, finding a courier near a kitchen, timing pickup to the food, and live tracking",

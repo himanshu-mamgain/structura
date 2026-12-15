@@ -75,6 +75,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'pagination', terms: ['pagination', 'paginate', 'paginated'] },
   { topic: 'bloom-filter', terms: ['bloom filter', 'bloom filters', 'bloom-filter'] },
   { topic: 'food-delivery', terms: ['food delivery', 'courier dispatch', 'order dispatch', 'DoorDash', 'Swiggy'] },
+  { topic: 'distributed-counter', terms: ['sharded counter', 'sharded counters', 'distributed counter', 'like counter', 'hot row', 'hot key'] },
   { topic: 'top-k-trending', terms: ['count-min sketch', 'heavy hitters', 'heavy hitter', 'top-k', 'trending hashtags'] },
   { topic: 'locking', section: 'Database locks: let the data guard itself', terms: ['FOR NO KEY UPDATE', 'FOR KEY SHARE', 'row-lock levels', 'row lock levels'], exact: true, inTopic: true },
   { topic: 'locking', section: 'Table locks in Postgres: locking the whole table', terms: ['table lock', 'table locks', 'table-level lock', 'table-level locks', 'ACCESS EXCLUSIVE', 'lock_timeout'], inTopic: true },

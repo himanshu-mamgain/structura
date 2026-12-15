@@ -23,6 +23,7 @@ import { cleanArchitecture } from './clean-architecture'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
+import { distributedCounter } from './distributed-counter'
 import { foodDelivery } from './food-delivery'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
@@ -168,6 +169,7 @@ const BASE_TOPICS: StaticTopic[] = [
   googleMaps,
   bloomFilter,
   topKTrending,
+  distributedCounter,
   foodDelivery,
   langchain,
   langgraph,
