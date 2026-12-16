@@ -24,6 +24,7 @@ import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
 import { distributedCounter } from './distributed-counter'
+import { timeSeriesDatabase } from './time-series-database'
 import { foodDelivery } from './food-delivery'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
@@ -170,6 +171,7 @@ const BASE_TOPICS: StaticTopic[] = [
   bloomFilter,
   topKTrending,
   distributedCounter,
+  timeSeriesDatabase,
   foodDelivery,
   langchain,
   langgraph,

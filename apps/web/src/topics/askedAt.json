@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -84,7 +84,10 @@
     "visa": "Visa",
     "roblox": "Roblox",
     "nvidia": "NVIDIA",
-    "stripe": "Stripe"
+    "stripe": "Stripe",
+    "okta": "Okta",
+    "whatnot": "Whatnot",
+    "current": "Current"
   },
   "topics": {
     "ai-agent": [
@@ -1842,6 +1845,49 @@
         "company": "uber",
         "question": "Design product page view tracking",
         "url": "https://prachub.com/interview-questions/design-product-page-view-tracking",
+        "source": "prachub",
+        "similar": true
+      }
+    ],
+    "time-series-database": [
+      {
+        "company": "illumio",
+        "question": "Design a Time-Series Database",
+        "url": "https://prachub.com/interview-questions/design-a-time-series-database",
+        "source": "prachub"
+      },
+      {
+        "company": "okta",
+        "question": "Design a Metrics Storage Platform",
+        "url": "https://prachub.com/interview-questions/design-a-metrics-storage-platform",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "amazon",
+        "question": "Design a Scalable Metrics Monitoring System",
+        "url": "https://prachub.com/interview-questions/design-a-scalable-metrics-monitoring-system-2",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "whatnot",
+        "question": "Design a Metrics and Alerting System, Focusing on How Metrics Are Stored",
+        "url": "https://prachub.com/interview-questions/design-a-metrics-and-alerting-system-focusing-on-how-metrics-are-stored",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "microsoft",
+        "question": "Design a Metrics Ingestion Pipeline",
+        "url": "https://prachub.com/interview-questions/design-a-metrics-ingestion-pipeline",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "current",
+        "question": "Design a metrics monitoring system",
+        "url": "https://prachub.com/interview-questions/design-a-metrics-monitoring-system",
         "source": "prachub",
         "similar": true
       }

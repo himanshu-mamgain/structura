@@ -3407,6 +3407,48 @@
   "simulator": true
  },
  {
+  "id": "time-series-database",
+  "title": "Time Series Database (Metrics Storage)",
+  "blurb": "How a database stores millions of metrics a second: series and labels, a write-ahead log, Gorilla compression, 2-hour blocks, rollups and the cardinality trap",
+  "difficulty": "Advanced",
+  "area": "databases",
+  "guides": [
+   "time-series-db-tsdb-in-20-lines",
+   "scale-time-series-databases",
+   "b-tree-vs"
+  ],
+  "explanation": {
+   "summary": "A time series database stores numbers that arrive with a time stamp: CPU use, request counts, temperatures. It keeps one list of (time, value) pairs for each series, writes to a log and to memory first, packs the pairs very tightly with delta and XOR tricks, writes immutable 2-hour blocks, and shrinks old data into rollups. Its main limit is cardinality: the number of different series.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "food-delivery",
   "title": "Food Delivery (Order, Dispatch and Live Tracking)",
   "blurb": "A three-sided marketplace: the order state machine, finding a courier near a kitchen, timing pickup to the food, and live tracking",

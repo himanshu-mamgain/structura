@@ -75,6 +75,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'pagination', terms: ['pagination', 'paginate', 'paginated'] },
   { topic: 'bloom-filter', terms: ['bloom filter', 'bloom filters', 'bloom-filter'] },
   { topic: 'food-delivery', terms: ['food delivery', 'courier dispatch', 'order dispatch', 'DoorDash', 'Swiggy'] },
+  { topic: 'time-series-database', terms: ['time series database', 'time-series database', 'TSDB', 'Gorilla compression', 'high-cardinality', 'high cardinality', 'delta of delta'] },
   { topic: 'distributed-counter', terms: ['sharded counter', 'sharded counters', 'distributed counter', 'like counter', 'hot row', 'hot key'] },
   { topic: 'top-k-trending', terms: ['count-min sketch', 'heavy hitters', 'heavy hitter', 'top-k', 'trending hashtags'] },
   { topic: 'locking', section: 'Database locks: let the data guard itself', terms: ['FOR NO KEY UPDATE', 'FOR KEY SHARE', 'row-lock levels', 'row lock levels'], exact: true, inTopic: true },
