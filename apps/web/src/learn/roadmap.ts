@@ -147,6 +147,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-food-delivery', title: 'Food delivery', detail: 'The order state machine, matching a courier to a kitchen, sending them just in time and live tracking.', topic: 'food-delivery', guides: ['proximity-service'] },
       { id: 'cl-top-k', title: 'Top-K trending', detail: 'Finding the most-used hashtags in a stream with a count-min sketch, a small heap, merging workers and an exact recount.', topic: 'top-k-trending' },
       { id: 'cl-dist-counter', title: 'Distributed counter', detail: 'Likes and views on a viral post: one hot row, sharded counters, a Redis buffer, unique viewers with HyperLogLog and a nightly recount.', topic: 'distributed-counter' },
+      { id: 'cl-tsdb', title: 'Time series database', detail: 'How metrics are stored: series and labels, a write-ahead log, Gorilla compression, 2-hour blocks, rollups and the cardinality trap.', topic: 'time-series-database', guides: ['time-series-db-tsdb-in-20-lines'] },
     ],
   },
   {

@@ -122,6 +122,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'bloom-filter': 'databases',
   'top-k-trending': 'development',
   'distributed-counter': 'development',
+  'time-series-database': 'databases',
   'food-delivery': 'development',
   langchain: 'ai',
   langgraph: 'ai',
