@@ -3449,6 +3449,50 @@
   "simulator": true
  },
  {
+  "id": "storage-engines",
+  "title": "Storage Engines: B-Tree vs LSM-Tree",
+  "blurb": "How a database keeps rows on disk: B-trees update pages in place, LSM-trees append and compact. Write, read and space amplification, measured",
+  "difficulty": "Advanced",
+  "area": "databases",
+  "guides": [
+   "b-tree-vs",
+   "db-b-tree",
+   "db-lsm-tree",
+   "db-bloom-filter",
+   "db-storage"
+  ],
+  "explanation": {
+   "summary": "A storage engine is the part of a database that puts rows on disk and reads them back. A B-tree keeps rows in sorted 8 KB pages and changes a page in place. An LSM-tree keeps new writes in memory, writes them out as sorted files and merges the files in the background. Both log every write first. B-trees read fast and predictably; LSM-trees write fast and in order, and pay with compaction. The cost is measured as read, write and space amplification.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "food-delivery",
   "title": "Food Delivery (Order, Dispatch and Live Tracking)",
   "blurb": "A three-sided marketplace: the order state machine, finding a courier near a kitchen, timing pickup to the food, and live tracking",

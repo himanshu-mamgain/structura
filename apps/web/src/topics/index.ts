@@ -25,6 +25,7 @@ import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
 import { distributedCounter } from './distributed-counter'
 import { timeSeriesDatabase } from './time-series-database'
+import { storageEngines } from './storage-engines'
 import { foodDelivery } from './food-delivery'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
@@ -172,6 +173,7 @@ const BASE_TOPICS: StaticTopic[] = [
   topKTrending,
   distributedCounter,
   timeSeriesDatabase,
+  storageEngines,
   foodDelivery,
   langchain,
   langgraph,
