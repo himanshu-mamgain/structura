@@ -123,6 +123,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'top-k-trending': 'development',
   'distributed-counter': 'development',
   'time-series-database': 'databases',
+  'storage-engines': 'databases',
   'food-delivery': 'development',
   langchain: 'ai',
   langgraph: 'ai',

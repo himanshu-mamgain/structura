@@ -306,6 +306,7 @@ export const ROADMAP: RoadmapPart[] = [
     title: 'How databases work inside',
     why: 'B-trees, LSM-trees, transactions and query plans: the reading behind every choice.',
     steps: [
+      { id: 'cl-storage-engines', title: 'Storage engines: B-tree vs LSM-tree', detail: 'How rows sit on disk: in-place pages or sorted files merged later, and the read, write and space amplification each one costs.', topic: 'storage-engines' },
       { id: 'sd-db-internals', title: 'How a database works inside', detail: 'B-trees and LSM-trees, transactions and isolation levels, and how a query is planned: the reading list behind every database choice.', guides: ['ref-awesome-database-learning', 'db-b-tree', 'db-lsm-tree', 'db-isolation-levels', 'db-query-optimizer'] },
     ],
   },

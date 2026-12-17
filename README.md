@@ -44,6 +44,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Chat System (WhatsApp-style)](https://himanshu-mamgain.github.io/structura/topic/chat-system/) | Intermediate | ✓ | Amazon, Meta, Uber +4 |  |  |  |
 | [Circuit Breaker and Resilience Patterns](https://himanshu-mamgain.github.io/structura/topic/circuit-breaker/) | Intermediate | ✓ | Databricks, General Motors |  |  |  |
 | [Time Series Database (Metrics Storage)](https://himanshu-mamgain.github.io/structura/topic/time-series-database/) | Advanced |  | Illumio, Okta, Amazon +3 |  |  |  |
+| [Storage Engines: B-Tree vs LSM-Tree](https://himanshu-mamgain.github.io/structura/topic/storage-engines/) | Advanced |  |  |  |  |  |
 | [Distributed Counter: Likes and Views at Scale](https://himanshu-mamgain.github.io/structura/topic/distributed-counter/) | Intermediate | ✓ | Roblox, Oracle, Nvidia +3 |  |  |  |
 | [Distributed Job Scheduler (Cron at Scale)](https://himanshu-mamgain.github.io/structura/topic/job-scheduler/) | Intermediate | ✓ |  |  |  |  |
 | [Webhook Delivery System](https://himanshu-mamgain.github.io/structura/topic/webhook-delivery/) | Intermediate | ✓ | OpenAI, Google |  |  |  |
