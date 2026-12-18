@@ -64,6 +64,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Scaling WebSockets vs HTTP](https://himanshu-mamgain.github.io/structura/topic/websocket-scaling/) | Intermediate | ✓ | Coinbase, Rippling |  |  |  |
 | [Search Autocomplete (Typeahead)](https://himanshu-mamgain.github.io/structura/topic/search-autocomplete/) | Intermediate | ✓ | Amazon, Google, Meta +4 |  |  |  |
 | [Ticket Booking System (BookMyShow-style)](https://himanshu-mamgain.github.io/structura/topic/ticket-booking/) | Intermediate | ✓ | Amazon, Google, Meta +4 |  |  |  |
+| [Hotel Reservation System (Booking.com-style)](https://himanshu-mamgain.github.io/structura/topic/hotel-reservation/) | Intermediate | ✓ | Meta, Rippling, TikTok |  |  |  |
 | [Top-K Trending: Heavy Hitters in a Stream](https://himanshu-mamgain.github.io/structura/topic/top-k-trending/) | Intermediate | ✓ | Meta, eBay, LinkedIn |  |  |  |
 | [Twitter Timeline & Search](https://himanshu-mamgain.github.io/structura/topic/twitter-timeline/) | Intermediate | ✓ | Amazon, Google, Meta +1 | ✓ | ✓ |  |
 | [Types of Queues](https://himanshu-mamgain.github.io/structura/topic/queue-types/) | Intermediate | ✓ | Amazon, Google, Pinterest +1 |  |  |  |

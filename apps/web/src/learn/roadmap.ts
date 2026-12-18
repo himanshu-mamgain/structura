@@ -89,6 +89,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'sd-video-calls', title: 'Video conferencing', detail: 'Live video calls: signaling, WebRTC, STUN and TURN, SFU vs MCU vs mesh, and simulcast.', topic: 'video-conferencing', guides: ['top-4-most-popular-use-cases-for-udp'] },
       { id: 'sd-webhooks', title: 'Webhook delivery', detail: 'Sending events to customer URLs: signed calls, retries with backoff, dead letters and one bad endpoint.', topic: 'webhook-delivery', guides: ['polling-vs-webhooks'] },
       { id: 'sd-payments', title: 'A payment system', detail: 'Hosted card page, signed webhooks, a double-entry ledger and daily reconciliation.', topic: 'payment-system', guides: ['payment-system'] },
+      { id: 'sd-hotel', title: 'A hotel reservation system', detail: 'Room counts per night, one atomic update for the last room, timed holds, idempotent retries, async payments and overbooking.', topic: 'hotel-reservation' },
       { id: 'sd-tickets', title: 'A ticket booking system', detail: 'Waiting rooms, timed seat holds and never selling a seat twice.', topic: 'ticket-booking' },
       { id: 'sd-leaderboard', title: 'A real-time leaderboard', detail: 'Redis sorted sets: top N and "my rank" without scanning every player.', topic: 'leaderboard', guides: ['how-can-redis-be-used'] },
       { id: 'sd-timeline', title: 'A timeline with fan-out', detail: 'Push vs pull, and the celebrity problem.', topic: 'twitter-timeline' },

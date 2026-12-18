@@ -1892,6 +1892,27 @@
         "similar": true
       }
     ],
+    "hotel-reservation": [
+      {
+        "company": "meta",
+        "question": "Design a ticket or hotel reservation system",
+        "url": "https://prachub.com/interview-questions/design-a-ticket-or-hotel-reservation-system",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "rippling",
+        "question": "design a hotel search and reservation system",
+        "url": "https://prachub.com/interview-questions/design-a-hotel-search-and-reservation-system",
+        "source": "prachub"
+      },
+      {
+        "company": "tiktok",
+        "question": "design low latency large scale hotel booking system",
+        "url": "https://prachub.com/interview-questions/design-low-latency-large-scale-hotel-booking-system",
+        "source": "prachub"
+      }
+    ],
     "isolation-levels": [
       {
         "company": "meta",
