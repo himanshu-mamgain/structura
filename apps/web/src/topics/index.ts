@@ -26,6 +26,7 @@ import { topKTrending } from './top-k-trending'
 import { distributedCounter } from './distributed-counter'
 import { timeSeriesDatabase } from './time-series-database'
 import { storageEngines } from './storage-engines'
+import { isolationLevels } from './isolation-levels'
 import { foodDelivery } from './food-delivery'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
@@ -174,6 +175,7 @@ const BASE_TOPICS: StaticTopic[] = [
   distributedCounter,
   timeSeriesDatabase,
   storageEngines,
+  isolationLevels,
   foodDelivery,
   langchain,
   langgraph,

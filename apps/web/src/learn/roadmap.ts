@@ -307,6 +307,7 @@ export const ROADMAP: RoadmapPart[] = [
     why: 'B-trees, LSM-trees, transactions and query plans: the reading behind every choice.',
     steps: [
       { id: 'cl-storage-engines', title: 'Storage engines: B-tree vs LSM-tree', detail: 'How rows sit on disk: in-place pages or sorted files merged later, and the read, write and space amplification each one costs.', topic: 'storage-engines' },
+      { id: 'db-isolation', title: 'Transaction isolation levels', detail: 'Dirty reads, non-repeatable reads, phantoms, lost updates and write skew: what each level stops in PostgreSQL and MySQL, and the targeted fixes.', topic: 'isolation-levels', guides: ['db-isolation-levels'] },
       { id: 'sd-db-internals', title: 'How a database works inside', detail: 'B-trees and LSM-trees, transactions and isolation levels, and how a query is planned: the reading list behind every database choice.', guides: ['ref-awesome-database-learning', 'db-b-tree', 'db-lsm-tree', 'db-isolation-levels', 'db-query-optimizer'] },
     ],
   },

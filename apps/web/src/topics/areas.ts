@@ -124,6 +124,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'distributed-counter': 'development',
   'time-series-database': 'databases',
   'storage-engines': 'databases',
+  'isolation-levels': 'databases',
   'food-delivery': 'development',
   langchain: 'ai',
   langgraph: 'ai',
