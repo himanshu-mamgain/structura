@@ -45,6 +45,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Circuit Breaker and Resilience Patterns](https://himanshu-mamgain.github.io/structura/topic/circuit-breaker/) | Intermediate | ✓ | Databricks, General Motors |  |  |  |
 | [Time Series Database (Metrics Storage)](https://himanshu-mamgain.github.io/structura/topic/time-series-database/) | Advanced |  | Illumio, Okta, Amazon +3 |  |  |  |
 | [Storage Engines: B-Tree vs LSM-Tree](https://himanshu-mamgain.github.io/structura/topic/storage-engines/) | Advanced |  |  |  |  |  |
+| [Transaction Isolation Levels](https://himanshu-mamgain.github.io/structura/topic/isolation-levels/) | Intermediate | ✓ | Meta, LinkedIn |  |  |  |
 | [Distributed Counter: Likes and Views at Scale](https://himanshu-mamgain.github.io/structura/topic/distributed-counter/) | Intermediate | ✓ | Roblox, Oracle, Nvidia +3 |  |  |  |
 | [Distributed Job Scheduler (Cron at Scale)](https://himanshu-mamgain.github.io/structura/topic/job-scheduler/) | Intermediate | ✓ |  |  |  |  |
 | [Webhook Delivery System](https://himanshu-mamgain.github.io/structura/topic/webhook-delivery/) | Intermediate | ✓ | OpenAI, Google |  |  |  |

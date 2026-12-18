@@ -3535,6 +3535,46 @@
   "simulator": true
  },
  {
+  "id": "isolation-levels",
+  "title": "Transaction Isolation Levels",
+  "blurb": "Dirty reads, non-repeatable reads, phantoms, lost updates and write skew: what each isolation level stops, in PostgreSQL and MySQL",
+  "difficulty": "Intermediate",
+  "area": "databases",
+  "guides": [
+   "db-isolation-levels"
+  ],
+  "explanation": {
+   "summary": "Databases run many transactions at the same time. The isolation level decides how much one transaction sees of the others' unfinished and newly finished work. The SQL standard names four levels, Read Uncommitted, Read Committed, Repeatable Read and Serializable, by the anomalies they stop: dirty reads, non-repeatable reads and phantoms. Real databases add two more anomalies, the lost update and write skew, and implement the same names differently. PostgreSQL and MySQL both use MVCC (keeping several versions of a row) so readers don't block writers, but they behave differently at the same level.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "food-delivery",
   "title": "Food Delivery (Order, Dispatch and Live Tracking)",
   "blurb": "A three-sided marketplace: the order state machine, finding a courier near a kitchen, timing pickup to the food, and live tracking",

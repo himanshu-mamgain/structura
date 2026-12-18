@@ -1912,6 +1912,22 @@
         "url": "https://prachub.com/interview-questions/design-low-latency-large-scale-hotel-booking-system",
         "source": "prachub"
       }
+    ],
+    "isolation-levels": [
+      {
+        "company": "meta",
+        "question": "Explain ACID and isolation levels",
+        "url": "https://prachub.com/interview-questions/explain-acid-and-isolation-levels",
+        "source": "prachub",
+        "date": "2026-03-29"
+      },
+      {
+        "company": "linkedin",
+        "question": "Explain database transactions and ACID. Define atomicity, consistency, isolation, and durability; compare common isolation levels (read uncommitted, read committed, repeatable read, serializable) and the anomalies they prevent (dirty reads, non-repeatable reads, phantom reads).",
+        "url": "https://prachub.com/interview-questions/explain-database-transactions-and-acid",
+        "source": "prachub",
+        "date": "2026-03-29"
+      }
     ]
   }
 }
