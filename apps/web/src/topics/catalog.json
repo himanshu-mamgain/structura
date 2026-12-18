@@ -1570,6 +1570,48 @@
   "simulator": true
  },
  {
+  "id": "hotel-reservation",
+  "title": "Hotel Reservation System (Booking.com-style)",
+  "blurb": "Search many hotels fast, then sell the last room once: inventory per night, atomic updates, timed holds, idempotent payments and overbooking",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "proximity-service",
+   "key-concepts-to-understand-database-sharding",
+   "concurrency-is-not-parallelism"
+  ],
+  "explanation": {
+   "summary": "A hotel reservation system lets guests search thousands of hotels for given dates and book a room. The search side is read-heavy and can use a cached copy. The booking side must never sell a room twice, so it keeps a count of rooms left for every room type and night, changes it with one atomic conditional update, holds the room while the guest pays, and makes retries and payments safe.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "stock-exchange",
   "title": "Stock Exchange (Order Matching)",
   "blurb": "How an exchange pairs buyers and sellers fairly in microseconds: one thread, an in-memory order book and a journal",

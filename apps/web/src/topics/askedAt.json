@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-16",
+  "checked": "2026-12-18",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -1890,6 +1890,27 @@
         "url": "https://prachub.com/interview-questions/design-a-metrics-monitoring-system",
         "source": "prachub",
         "similar": true
+      }
+    ],
+    "hotel-reservation": [
+      {
+        "company": "meta",
+        "question": "Design a ticket or hotel reservation system",
+        "url": "https://prachub.com/interview-questions/design-a-ticket-or-hotel-reservation-system",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "rippling",
+        "question": "design a hotel search and reservation system",
+        "url": "https://prachub.com/interview-questions/design-a-hotel-search-and-reservation-system",
+        "source": "prachub"
+      },
+      {
+        "company": "tiktok",
+        "question": "design low latency large scale hotel booking system",
+        "url": "https://prachub.com/interview-questions/design-low-latency-large-scale-hotel-booking-system",
+        "source": "prachub"
       }
     ]
   }

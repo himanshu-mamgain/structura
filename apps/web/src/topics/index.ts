@@ -87,6 +87,7 @@ import { searchAutocomplete } from './search-autocomplete'
 import { socialGraph } from './social-graph'
 import { stockExchange } from './stock-exchange'
 import { ticketBooking } from './ticket-booking'
+import { hotelReservation } from './hotel-reservation'
 import { twitterTimeline } from './twitter-timeline'
 import type { StaticTopic } from './types'
 import { uberSurge } from './uber-surge'
@@ -129,6 +130,7 @@ const BASE_TOPICS: StaticTopic[] = [
   leaderboard,
   authentication,
   ticketBooking,
+  hotelReservation,
   stockExchange,
   jobScheduler,
   webhookDelivery,
