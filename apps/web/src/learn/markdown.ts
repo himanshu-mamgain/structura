@@ -13,6 +13,7 @@ import type { Block, ListItem, Rich } from './notesFormat'
 //   | a | b |               a table (the first row is the header)
 //   ```lang … ```           code
 //   ---                     a rule
+//   ![caption](/figures/x.svg)  a figure, on its own line (files in public/figures)
 //   **bold**, *italic*, `code`, [text](url)
 //
 // A link to /?topic=<id> (add &read for its article) stays inside the app.
@@ -153,6 +154,13 @@ export function parseMarkdown(source: string): Markdown {
       const level = heading[1].length
       if (level === 1 && !title && !blocks.length) title = heading[2]
       else blocks.push({ t: level <= 2 ? 'h1' : level === 3 ? 'h2' : 'h3', r: inline(heading[2]) })
+      i++
+      continue
+    }
+
+    const figure = trimmed.match(/^!\[([^\]]*)\]\((\S+)\)$/)
+    if (figure) {
+      blocks.push({ t: 'img', src: figure[2], caption: figure[1] ? inline(figure[1]) : undefined })
       i++
       continue
     }
