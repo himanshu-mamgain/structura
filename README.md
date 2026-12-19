@@ -107,6 +107,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Terraform Remote State and Locking](https://himanshu-mamgain.github.io/structura/topic/terraform-state/) | Intermediate |  |  |  |  |  |
 | [Disaster Recovery Across AWS Regions](https://himanshu-mamgain.github.io/structura/topic/aws-disaster-recovery/) | Advanced | ✓ |  |  |  |  |
 | [Full-stack App on ECS](https://himanshu-mamgain.github.io/structura/topic/aws-ecs-fullstack/) | Advanced | ✓ |  |  |  |  |
+| [Deploy an App on ECS, Step by Step](https://himanshu-mamgain.github.io/structura/topic/ecs-deploy/) | Intermediate | ✓ | Amazon, Microsoft, NVIDIA +2 |  |  |  |
 | [Kafka Reliability: Durability, Exactly-Once](https://himanshu-mamgain.github.io/structura/topic/kafka-reliability/) | Advanced |  | TikTok |  |  |  |
 | [Terraform Modules and Environments](https://himanshu-mamgain.github.io/structura/topic/terraform-modules/) | Advanced |  |  |  |  |  |
 

@@ -77,6 +77,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'aws-alb': 'infra',
   'aws-ecs-fargate': 'infra',
   'aws-ecs-fullstack': 'infra',
+  'ecs-deploy': 'infra',
   'aws-disaster-recovery': 'infra',
   'terraform-basics': 'infra',
   'terraform-state': 'infra',
