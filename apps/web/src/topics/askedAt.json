@@ -87,7 +87,8 @@
     "stripe": "Stripe",
     "okta": "Okta",
     "whatnot": "Whatnot",
-    "current": "Current"
+    "current": "Current",
+    "fluidstack": "Fluidstack"
   },
   "topics": {
     "ai-agent": [
@@ -1941,6 +1942,54 @@
         "question": "design a hierarchical file system",
         "url": "https://prachub.com/interview-questions/design-a-hierarchical-file-system",
         "source": "prachub",
+        "similar": true
+      }
+    ],
+    "ecs-deploy": [
+      {
+        "company": "nvidia",
+        "question": "Explain container image flow in CI/CD",
+        "url": "https://prachub.com/interview-questions/explain-container-image-flow-in-ci-cd",
+        "source": "prachub",
+        "date": "2026-01-06"
+      },
+      {
+        "company": "amazon",
+        "question": "Design secure multi-tier cloud infrastructure",
+        "url": "https://prachub.com/interview-questions/design-secure-multi-tier-cloud-infrastructure",
+        "source": "prachub",
+        "date": "2025-09-06",
+        "similar": true
+      },
+      {
+        "company": "mercor",
+        "question": "Explain VPCs and private/public network connectivity",
+        "url": "https://prachub.com/interview-questions/explain-vpcs-and-private-public-network-connectivity",
+        "source": "prachub",
+        "date": "2026-01-17"
+      },
+      {
+        "company": "mercor",
+        "question": "Explain Kubernetes autoscaling and traffic routing",
+        "url": "https://prachub.com/interview-questions/explain-kubernetes-autoscaling-and-traffic-routing",
+        "source": "prachub",
+        "date": "2026-01-17",
+        "similar": true
+      },
+      {
+        "company": "microsoft",
+        "question": "Zero-downtime playbook for changing or moving a live production database",
+        "url": "https://prachub.com/interview-questions/zero-downtime-playbook-for-changing-or-moving-a-live-production-database",
+        "source": "prachub",
+        "date": "2026-07-02",
+        "similar": true
+      },
+      {
+        "company": "fluidstack",
+        "question": "Design a Distributed Job Scheduler for One-Off and Recurring Jobs",
+        "url": "https://prachub.com/interview-questions/design-a-distributed-job-scheduler-for-one-off-and-recurring-jobs",
+        "source": "prachub",
+        "date": "2026-09-26",
         "similar": true
       }
     ]

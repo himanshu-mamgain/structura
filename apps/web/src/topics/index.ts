@@ -31,6 +31,7 @@ import { foodDelivery } from './food-delivery'
 import { awsAlb } from './aws-alb'
 import { awsEcsFargate } from './aws-ecs-fargate'
 import { awsEcsFullstack } from './aws-ecs-fullstack'
+import { ecsDeploy } from './ecs-deploy'
 import { awsVpc } from './aws-vpc'
 import { cdn } from './cdn'
 import { circuitBreaker } from './circuit-breaker'
@@ -188,6 +189,7 @@ const BASE_TOPICS: StaticTopic[] = [
   globalLoadBalancing,
   awsEcsFargate,
   awsEcsFullstack,
+  ecsDeploy,
   loadBalancer,
   redisBasics,
   redisPersistence,

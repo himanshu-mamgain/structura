@@ -197,10 +197,10 @@ export const BACKEND_ROADMAP: BackendSection[] = [
     id: '09',
     title: 'DevOps, Deployment & Observability',
     items: [
-      p('CI/CD Pipelines', ['aws-ecs-fullstack']),
+      p('CI/CD Pipelines', ['aws-ecs-fullstack', 'ecs-deploy']),
       c('Docker & Containerization', ['docker-vs-vm']),
       p('Kubernetes', ['docker-vs-vm']),
-      c('Container Orchestration', ['aws-ecs-fargate']),
+      c('Container Orchestration', ['aws-ecs-fargate', 'ecs-deploy']),
       p('Blue-Green Deployment', ['aws-alb', 'aws-ecs-fullstack']),
       p('Canary Deployment', ['aws-alb']),
       c('Rolling Deployments', ['aws-ecs-fargate']),

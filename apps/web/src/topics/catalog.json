@@ -3969,6 +3969,51 @@
   "story": true
  },
  {
+  "id": "ecs-deploy",
+  "title": "Deploy an App on ECS, Step by Step",
+  "blurb": "The whole course: VPC, subnets, NAT, security groups, ALB, task definitions, services, Auto Scaling groups and one-off tasks",
+  "difficulty": "Intermediate",
+  "area": "infra",
+  "guides": [
+   "tf-aws-vpc-simple",
+   "tf-aws-alb",
+   "tf-aws-ecs",
+   "tf-aws-ecs-ec2-autoscaling",
+   "tf-aws-ecs-fargate",
+   "aws-ecs-fullstack-sample"
+  ],
+  "explanation": {
+   "summary": "This is the whole path from an empty AWS account to a live app: a VPC (virtual private cloud) with public and private subnets, a NAT gateway for outbound calls, security groups chained from the load balancer to the app to the database, an image in ECR, a task definition, capacity on Fargate or on EC2 through an Auto Scaling group, a service behind an Application Load Balancer, scaling, and one-off tasks for migrations and scheduled jobs.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "load-balancer",
   "title": "Load Balancer",
   "blurb": "Sharing requests across servers: how it picks one, health checks, and what happens when something fails",
