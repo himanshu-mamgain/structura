@@ -94,6 +94,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'key-value-store': 'databases',
   'leader-election': 'databases',
   'object-storage': 'databases',
+  'distributed-file-system': 'databases',
 
   // AI: systems built around language models
   'rag-pipeline': 'ai',
