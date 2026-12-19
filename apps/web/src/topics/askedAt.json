@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -1927,6 +1927,21 @@
         "url": "https://prachub.com/interview-questions/explain-database-transactions-and-acid",
         "source": "prachub",
         "date": "2026-03-29"
+      }
+    ],
+    "distributed-file-system": [
+      {
+        "company": "databricks",
+        "question": "Design a Distributed File System, Scoping the Requirements Yourself",
+        "url": "https://prachub.com/interview-questions/design-a-distributed-file-system-scoping-the-requirements-yourself",
+        "source": "prachub"
+      },
+      {
+        "company": "databricks",
+        "question": "design a hierarchical file system",
+        "url": "https://prachub.com/interview-questions/design-a-hierarchical-file-system",
+        "source": "prachub",
+        "similar": true
       }
     ]
   }

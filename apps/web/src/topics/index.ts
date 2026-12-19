@@ -89,6 +89,7 @@ import { socialGraph } from './social-graph'
 import { stockExchange } from './stock-exchange'
 import { ticketBooking } from './ticket-booking'
 import { hotelReservation } from './hotel-reservation'
+import { distributedFileSystem } from './distributed-file-system'
 import { twitterTimeline } from './twitter-timeline'
 import type { StaticTopic } from './types'
 import { uberSurge } from './uber-surge'
@@ -132,6 +133,7 @@ const BASE_TOPICS: StaticTopic[] = [
   authentication,
   ticketBooking,
   hotelReservation,
+  distributedFileSystem,
   stockExchange,
   jobScheduler,
   webhookDelivery,

@@ -1612,6 +1612,49 @@
   "simulator": true
  },
  {
+  "id": "distributed-file-system",
+  "title": "Distributed File System (HDFS and GFS)",
+  "blurb": "Store files too big for one disk: a NameNode keeps the map, DataNodes keep the blocks, copies spread over racks, and lost blocks are copied again",
+  "difficulty": "Intermediate",
+  "area": "databases",
+  "guides": [
+   "erasure-coding",
+   "scale-distributed-storage",
+   "scale-object-storage",
+   "db-consensus"
+  ],
+  "explanation": {
+   "summary": "A distributed file system stores files that are too big, or too many, for one machine. It cuts each file into big blocks, spreads copies of every block over many cheap machines in different racks, and keeps the map from file to blocks on one small metadata server. Machines fail all the time, so it notices dead machines and copies their blocks again.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "stock-exchange",
   "title": "Stock Exchange (Order Matching)",
   "blurb": "How an exchange pairs buyers and sellers fairly in microseconds: one thread, an in-memory order book and a journal",
