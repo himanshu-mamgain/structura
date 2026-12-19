@@ -39,6 +39,12 @@ A **zone** here means an **AZ** (Availability Zone): one or more data centres in
 - A **service** keeps a **desired count** of tasks running. It replaces tasks that die, registers them with the load balancer, and rolls out new revisions.
 - A **cluster** is a named group that services and tasks run in. On Fargate it is little more than a name; on EC2 it also holds the instances.
 
+Here is what lives inside what. Many diagrams draw the task definition as a box *inside* the service, with the container inside that. That is not how it works. The task definition is a recipe that sits outside everything that runs. The service starts tasks from it and keeps 3 of them running; `run-task` starts one more copy, once, with no service at all. Each **task** holds the containers, and gets its CPU and memory from Fargate or from EC2 instances.
+
+![What lives inside what in ECS: the cluster holds a service with three tasks, and a one-off task; each task holds a container. The task definition is a recipe outside, which the service and run-task both start tasks from.](/figures/ecs-nesting.svg)
+
+So the nesting is **cluster → service → tasks → containers**, with the task definition beside it. A good test: delete the service, and the task definition is still there; register a new revision, and nothing changes until a service or `run-task` uses it.
+
 **Two scaling words.** An **Auto Scaling group** keeps a number of EC2 instances running between a minimum and a maximum, replaces unhealthy ones, and adds or removes instances when a rule says so. A **capacity provider** is the link that lets ECS ask for more capacity. `FARGATE` and `FARGATE_SPOT` are built-in capacity providers. For EC2, you create one that points at your Auto Scaling group, and ECS then grows and shrinks that group to fit your tasks.
 
 ## Step 1: The network

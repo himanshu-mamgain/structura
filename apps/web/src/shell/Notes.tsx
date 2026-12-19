@@ -354,7 +354,8 @@ function NoteImage({ src, caption, index, onNote }: { src: string; caption?: Ric
   const [url, setUrl] = useState<string | null>(null)
   useEffect(() => {
     let live = true
-    imageSrc(src).then(
+    // A deep note's figure is a site path; a Notion image is a sealed .bin file.
+    imageSrc(src.startsWith('/') && !src.endsWith('.bin') ? withBase(src) : src).then(
       (u) => live && setUrl(u),
       () => undefined,
     )
