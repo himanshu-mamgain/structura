@@ -116,6 +116,22 @@ npm workspaces, TypeScript 7, React 19, Vite 8.
 - `packages/sim`: Rust load simulator compiled to WASM. `pkg/` is committed, so
   **Rust is not needed** unless you change `packages/sim/src`.
 
+## Study guides
+
+A **study guide** (`src/guides/<id>.md`, listed in `GUIDES` in `src/guides/index.ts`) is a long, hands-on study note
+built from the owner's own practical work, such as a lab on a local AWS emulator. It lives at `?guide=<id>`; the list is
+`?page=guides`, Explore shows a shelf of them, and Read mode links to a guide from each topic in its `topics`
+(`shell/Guides.tsx`). Unlike deep notes, guides don't go through `noteRules`; they follow the owner's brief instead:
+
+- Chapters are `##`, subchapters `###`; each chapter ends with `### Interview questions` (`**Q: …**` then `A: …`), and the
+  guide ends with a revision cheat sheet.
+- **Keep every command and its output exactly as recorded.** Never invent an output; when the source only says what
+  was expected or confirmed, say so. Never change a configuration silently: flag problems in a note beside it.
+- Mark unfinished exercises **⏳ Pending**, and keep a status table near the top.
+- Separate the real service from an emulator with **☁️ Real AWS** and **🧪 Floci only** (or the emulator's name).
+- Diagrams are ```` ```mermaid ```` blocks (`shell/Mermaid.tsx` draws them, loading Mermaid only when one is on the page;
+  they work in deep notes too). Check a new diagram renders: a diagram Mermaid can't draw shows its source instead.
+
 ## Deploying (GitHub Pages)
 
 Netlify went down for good in December 2026, so the site moved to GitHub Pages, in a sub-folder:

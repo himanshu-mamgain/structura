@@ -1,6 +1,6 @@
 import { type CSSProperties, type MouseEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { stripBase } from '../base'
-import { ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, Circle, ExternalLink, Footprints, GraduationCap, Headphones, Lightbulb, Move, Network, Pause, Play, Square, Volume2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookMarked, BookOpenText, CheckCircle2, Circle, ExternalLink, Footprints, GraduationCap, Headphones, Lightbulb, Move, Network, Pause, Play, Square, Volume2 } from 'lucide-react'
 import { Diagram2D } from '../diagram/Diagram2D'
 import { responsibility, subtitleOf } from '../diagram/inspect'
 import { LESSONS, playTopic, toggle, useCommute } from '../learn/commute'
@@ -26,6 +26,7 @@ import { AreaTag } from './Areas'
 import { Blocks } from './Notes'
 import { CopyLink, ShareWhatsApp } from './Share'
 import { AskedAt } from './AskedAt'
+import { studyGuidesFor } from '../guides'
 import { topicIcon } from './topicIcons'
 
 // Read mode: a topic as one article, top to bottom, like a guide or a newsletter
@@ -80,6 +81,7 @@ export function Reader({
   onOpen,
   onArea,
   onLearn,
+  onGuide,
 }: {
   topic: StaticTopic
   onExit: () => void
@@ -87,6 +89,7 @@ export function Reader({
   onOpen: (next: TopicMeta) => void
   onArea?: (area: AreaId) => void
   onLearn?: () => void
+  onGuide?: (id: string) => void
 }) {
   const progress = useProgress().topics[topic.id]
   const commute = useCommute()
@@ -290,6 +293,12 @@ export function Reader({
         <h1>{note?.title ?? topic.title}</h1>
         <p className="reader-dek">{topic.blurb}</p>
         <AskedAt topicId={topic.id} />
+        {onGuide &&
+          studyGuidesFor(topic.id).map((g) => (
+            <button key={g.id} type="button" className="reader-guide-link" onClick={() => onGuide(g.id)}>
+              <BookMarked size={16} aria-hidden /> <span>Study guide: {g.title}</span> <ArrowRight size={15} aria-hidden />
+            </button>
+          ))}
         {deep ? (
           note ? (
             <div className="note-body reader-intro">

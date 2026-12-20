@@ -1,3 +1,4 @@
+import { Mermaid } from './Mermaid'
 import { CopyLink } from './Share'
 import { withBase } from '../base'
 import { type FormEvent, Fragment, type ReactNode, useEffect, useState } from 'react'
@@ -467,6 +468,7 @@ export function Blocks({ blocks, index, onNote = () => {} }: { blocks: Block[]; 
               </div>
             )
           case 'code':
+            if (b.lang === 'mermaid') return <Mermaid key={i} source={b.text} />
             return (
               <figure key={i} className="note-code">
                 <pre data-lang={b.lang}>

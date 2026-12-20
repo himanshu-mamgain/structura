@@ -1,0 +1,42 @@
+import { type Markdown, parseMarkdown } from '../learn/markdown'
+import type { AreaId } from '../topics/areas'
+
+// Study guides: long, hands-on study notes built from practical work, organised in chapters
+// (##) and subchapters (###), with every command and its real output, Mermaid diagrams, a
+// "what real AWS does vs the emulator" split, interview Q&As after each chapter and a
+// revision cheat sheet at the end. Each guide is src/guides/<id>.md, listed in GUIDES below.
+// A guide is its own chunk, loaded when it opens.
+
+export interface GuideMeta {
+  id: string
+  title: string
+  blurb: string
+  area: AreaId
+  /** Topics the guide goes deeper on; their Read mode links to it. */
+  topics: string[]
+  /** YYYY-MM-DD the guide was last changed. */
+  updated: string
+}
+
+/** Newest first. */
+export const GUIDES: GuideMeta[] = [
+  {
+    id: 'ecs-floci-lab',
+    title: 'AWS ECS Hands-On Lab: From a Docker Image to a Self-Healing Fargate Service',
+    blurb: 'A real lab on a local AWS emulator: ECR, clusters, task definitions, run-task, services, self-healing, scaling and the awsvpc port lesson, with every command and output.',
+    area: 'infra',
+    topics: ['aws-ecs-fargate', 'ecs-deploy', 'aws-vpc', 'aws-alb', 'docker-vs-vm'],
+    updated: '2026-12-20',
+  },
+]
+
+const files = import.meta.glob<string>('./*.md', { query: '?raw', import: 'default' })
+
+export const guideMeta = (id: string | null | undefined) => GUIDES.find((g) => g.id === id)
+
+export const studyGuidesFor = (topicId: string) => GUIDES.filter((g) => g.topics.includes(topicId))
+
+export async function loadGuide(id: string): Promise<Markdown | null> {
+  const load = files[`./${id}.md`]
+  return load ? parseMarkdown(await load()) : null
+}

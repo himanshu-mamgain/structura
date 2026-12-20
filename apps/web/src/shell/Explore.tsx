@@ -9,6 +9,8 @@ import { fullCoverOnError, smallCover, TOPICS, type TopicMeta } from '../topics/
 import { useLibrary } from '../topics/useLibrary'
 import { AREA_ICON, AreaChips, topicsIn } from './Areas'
 import { NotesShelf } from './Notes'
+import { GUIDES } from '../guides'
+import { GuideCard } from './Guides'
 import { RoadmapCard } from './RoadmapCard'
 import { SearchBox } from './Search'
 import { topicIcon } from './topicIcons'
@@ -28,6 +30,7 @@ export function Explore({
   onCategory,
   onRoadmap,
   onPart,
+  onGuide,
 }: {
   onOpen: (topic: TopicMeta) => void
   onRead: (topic: TopicMeta) => void
@@ -38,8 +41,10 @@ export function Explore({
   onCategory: (id: string | null) => void
   onRoadmap: (area?: AreaId) => void
   onPart: (id: string) => void
+  onGuide: (id: string | null) => void
 }) {
   const [query, setQuery] = useState('')
+  const guides = area ? GUIDES.filter((g) => g.area === area) : GUIDES
 
   return (
     <div className="explore">
@@ -54,6 +59,21 @@ export function Explore({
               <RoadmapCard onRoadmap={() => onRoadmap()} />
               <NotesShelf onNote={onNote} />
             </>
+          )}
+          {guides.length > 0 && (
+            <section className="home-section guides-shelf" aria-label="Study guides">
+              <div className="section-head">
+                <h2>Study guides</h2>
+                <button type="button" className="link-btn" onClick={() => onGuide(null)}>
+                  All guides
+                </button>
+              </div>
+              <div className="guide-list">
+                {guides.slice(0, 3).map((g) => (
+                  <GuideCard key={g.id} guide={g} onGuide={onGuide} />
+                ))}
+              </div>
+            </section>
           )}
           {(area ? [areaById(area)] : AREAS).map((a) => (
             <AreaTopics key={a.id} area={a.id} only={Boolean(area)} onOpen={onOpen} onArea={onArea} />
