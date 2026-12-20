@@ -30,9 +30,12 @@ const Glossary = lazy(() => import('./shell/Practice').then((m) => ({ default: m
 const Commute = lazy(() => import('./shell/Commute').then((m) => ({ default: m.Commute })))
 const Roadmap = lazy(() => import('./shell/Roadmap').then((m) => ({ default: m.Roadmap })))
 const Prep = lazy(() => import('./shell/Prep').then((m) => ({ default: m.Prep })))
+// Study guides (?page=guides, ?guide=<id>): long hands-on notes, in chapters.
+const GuideList = lazy(() => import('./shell/Guides').then((m) => ({ default: m.GuideList })))
+const GuideView = lazy(() => import('./shell/Guides').then((m) => ({ default: m.GuideView })))
 
-type Page = 'quiz' | 'glossary' | 'prep' | 'listen' | 'explore' | 'reels' | 'roadmap'
-const PAGES: Page[] = ['quiz', 'glossary', 'prep', 'listen', 'explore', 'reels', 'roadmap']
+type Page = 'quiz' | 'glossary' | 'prep' | 'listen' | 'explore' | 'reels' | 'roadmap' | 'guides'
+const PAGES: Page[] = ['quiz', 'glossary', 'prep', 'listen', 'explore', 'reels', 'roadmap', 'guides']
 
 // A topic has its own address, /topic/<id>/, which the build also writes as a ready-made page
 // (scripts/prerender.tsx) for search engines and link previews. Older ?topic=<id> links still work.
@@ -71,6 +74,7 @@ function readRoute() {
     page: page && PAGES.includes(page) ? page : category ? 'explore' : null,
     reel: query.get('reel'),
     noteId: query.get('note'),
+    guideId: query.get('guide'),
     read: query.has('read'),
     learn: query.has('learn'),
   }
@@ -253,6 +257,11 @@ export default function App() {
     navigate(`?page=reels&reel=${id}`)
   }
 
+  function openGuide(id: string | null) {
+    navigate(id ? `?guide=${id}` : '?page=guides')
+    window.scrollTo({ top: 0 })
+  }
+
   function openNote(id: string) {
     navigate(`?note=${id}`)
     window.scrollTo({ top: 0 })
@@ -272,7 +281,7 @@ export default function App() {
 
   const tab: Tab | null = meta
     ? null
-    : route.noteId
+    : route.noteId || route.guideId || route.page === 'guides'
       ? 'explore'
       : route.page === 'quiz' || route.page === 'glossary' || route.page === 'prep'
       ? 'practice'
@@ -349,7 +358,7 @@ export default function App() {
                   {route.learn ? (
                     <Lesson key={topic.id} topic={topic} onExit={() => open(meta)} onRead={() => openRead(meta)} onLearn={openLearn} />
                   ) : route.read ? (
-                    <Reader key={topic.id} topic={topic} onExit={() => open(meta)} onRead={openRead} onOpen={open} onArea={openArea} onLearn={() => openLearn(meta)} />
+                    <Reader key={topic.id} topic={topic} onExit={() => open(meta)} onRead={openRead} onOpen={open} onArea={openArea} onLearn={() => openLearn(meta)} onGuide={openGuide} />
                   ) : (
                     <TopicView
                       key={topic.id}
@@ -366,6 +375,10 @@ export default function App() {
               ) : (
                 <TopicLoading meta={meta} />
               )
+            ) : route.guideId ? (
+              <GuideView key={route.guideId} id={route.guideId} onExit={() => openGuide(null)} onOpen={open} />
+            ) : route.page === 'guides' ? (
+              <GuideList onGuide={openGuide} />
             ) : route.noteId ? (
               <NoteView id={route.noteId} onNote={openNote} onOpen={open} />
             ) : route.page === 'quiz' || route.page === 'glossary' || route.page === 'prep' ? (
@@ -406,6 +419,7 @@ export default function App() {
                 onCategory={openCategory}
                 onRoadmap={(area) => openArea(area ?? null, 'roadmap')}
                 onPart={openPart}
+                onGuide={openGuide}
               />
             ) : reels ? (
               <Reels start={route.reel} onOpen={open} />
