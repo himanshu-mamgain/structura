@@ -63,6 +63,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Retries: Backoff and Jitter](https://himanshu-mamgain.github.io/structura/topic/retry-backoff/) | Intermediate | ✓ | Airbnb, Sierra |  |  |  |
 | [Scaling WebSockets vs HTTP](https://himanshu-mamgain.github.io/structura/topic/websocket-scaling/) | Intermediate | ✓ | Coinbase, Rippling |  |  |  |
 | [Search Autocomplete (Typeahead)](https://himanshu-mamgain.github.io/structura/topic/search-autocomplete/) | Intermediate | ✓ | Amazon, Google, Meta +4 |  |  |  |
+| [Instagram Photo Sharing](https://himanshu-mamgain.github.io/structura/topic/photo-sharing/) | Intermediate | ✓ | DoorDash, Meta, OpenAI +1 |  |  |  |
 | [Ticket Booking System (BookMyShow-style)](https://himanshu-mamgain.github.io/structura/topic/ticket-booking/) | Intermediate | ✓ | Amazon, Google, Meta +4 |  |  |  |
 | [Distributed File System (HDFS and GFS)](https://himanshu-mamgain.github.io/structura/topic/distributed-file-system/) | Intermediate |  | Databricks |  |  |  |
 | [Hotel Reservation System (Booking.com-style)](https://himanshu-mamgain.github.io/structura/topic/hotel-reservation/) | Intermediate | ✓ | Meta, Rippling, TikTok |  |  |  |

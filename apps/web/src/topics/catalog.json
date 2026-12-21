@@ -1570,6 +1570,48 @@
   "simulator": true
  },
  {
+  "id": "photo-sharing",
+  "title": "Instagram Photo Sharing",
+  "blurb": "Direct-to-storage uploads, resize queue, hybrid feed fan-out, CDN and hot like counters",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "primer-design-the-twitter-timeline-and-search-or-facebook-feed-and-search",
+   "primer-cache",
+   "primer-asynchronism"
+  ],
+  "explanation": {
+   "summary": "Users upload photos, follow people and scroll a feed of their posts. Photos go straight from the phone to object storage, a queue of workers makes smaller copies, a CDN serves them, and the feed is precomputed for most accounts and merged at read time for celebrities.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "hotel-reservation",
   "title": "Hotel Reservation System (Booking.com-style)",
   "blurb": "Search many hotels fast, then sell the last room once: inventory per night, atomic updates, timed holds, idempotent payments and overbooking",

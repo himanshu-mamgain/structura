@@ -1,4 +1,4 @@
-import { HardDrive, Hotel, GitCompareArrows, FileStack, ChartSpline, ThumbsUp, Activity, BookUser, Bell, BellRing, Bike, Blocks, BookOpenCheck, Bot, Boxes, BrainCircuit, Bug, CalendarClock, Car, ChartCandlestick, ChartScatter, Clapperboard, Component, ClipboardPaste, Cloud, CloudUpload, Container, Copy, CopyCheck, Cpu, CreditCard, Crown, DatabaseBackup, DatabaseZap, DoorOpen, Earth, FileCode2, FileLock, FilePenLine, FingerprintPattern, Flame, FolderSync, Gauge, Globe, Handshake, Hexagon, History, IdCard, Inbox, IndianRupee, KeyRound, Layers, LifeBuoy, Link, Link2, ListChecks, ListEnd, ListOrdered, LockKeyhole, type LucideIcon, Mail, MapPin, MemoryStick, MessageSquareText, MessagesSquare, Microchip, MousePointerClick, Network, Orbit, PiggyBank, Podium, Puzzle, Radio, RefreshCw, Rocket, Route, Router, Rows3, Scale, ScanSearch, ServerCog, Shapes, Share2, ShieldAlert, ShieldCheck, Ship, SlidersHorizontal, Split, TextSearch, Ticket, Trophy, Undo2, Unplug, Video, Warehouse, Waypoints, Webhook, Workflow, Wrench } from 'lucide-react'
+import { Camera, HardDrive, Hotel, GitCompareArrows, FileStack, ChartSpline, ThumbsUp, Activity, BookUser, Bell, BellRing, Bike, Blocks, BookOpenCheck, Bot, Boxes, BrainCircuit, Bug, CalendarClock, Car, ChartCandlestick, ChartScatter, Clapperboard, Component, ClipboardPaste, Cloud, CloudUpload, Container, Copy, CopyCheck, Cpu, CreditCard, Crown, DatabaseBackup, DatabaseZap, DoorOpen, Earth, FileCode2, FileLock, FilePenLine, FingerprintPattern, Flame, FolderSync, Gauge, Globe, Handshake, Hexagon, History, IdCard, Inbox, IndianRupee, KeyRound, Layers, LifeBuoy, Link, Link2, ListChecks, ListEnd, ListOrdered, LockKeyhole, type LucideIcon, Mail, MapPin, MemoryStick, MessageSquareText, MessagesSquare, Microchip, MousePointerClick, Network, Orbit, PiggyBank, Podium, Puzzle, Radio, RefreshCw, Rocket, Route, Router, Rows3, Scale, ScanSearch, ServerCog, Shapes, Share2, ShieldAlert, ShieldCheck, Ship, SlidersHorizontal, Split, TextSearch, Ticket, Trophy, Undo2, Unplug, Video, Warehouse, Waypoints, Webhook, Workflow, Wrench } from 'lucide-react'
 
 const ICONS: Record<string, LucideIcon> = {
   'url-shortener': Link2,
@@ -30,6 +30,7 @@ const ICONS: Record<string, LucideIcon> = {
   'chat-system': MessagesSquare,
   'email-service': Mail,
   'ticket-booking': Ticket,
+  'photo-sharing': Camera,
   'hotel-reservation': Hotel,
   'stock-exchange': ChartCandlestick,
   'job-scheduler': CalendarClock,
