@@ -91,6 +91,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'sd-payments', title: 'A payment system', detail: 'Hosted card page, signed webhooks, a double-entry ledger and daily reconciliation.', topic: 'payment-system', guides: ['payment-system'] },
       { id: 'sd-hotel', title: 'A hotel reservation system', detail: 'Room counts per night, one atomic update for the last room, timed holds, idempotent retries, async payments and overbooking.', topic: 'hotel-reservation' },
       { id: 'sd-tickets', title: 'A ticket booking system', detail: 'Waiting rooms, timed seat holds and never selling a seat twice.', topic: 'ticket-booking' },
+      { id: 'sd-photos', title: 'A photo sharing app', detail: 'Pre-signed uploads, a resize queue, CDN images, a hybrid feed and hot like counters.', topic: 'photo-sharing' },
       { id: 'sd-leaderboard', title: 'A real-time leaderboard', detail: 'Redis sorted sets: top N and "my rank" without scanning every player.', topic: 'leaderboard', guides: ['how-can-redis-be-used'] },
       { id: 'sd-timeline', title: 'A timeline with fan-out', detail: 'Push vs pull, and the celebrity problem.', topic: 'twitter-timeline' },
     ],

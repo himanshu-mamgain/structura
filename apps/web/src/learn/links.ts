@@ -128,6 +128,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'distributed-file-system', terms: ['HDFS', 'GFS', 'Google File System', 'Hadoop Distributed File System', 'NameNode', 'DataNode', 'DataNodes', 'distributed file system'], exact: true },
   { topic: 'hotel-reservation', terms: ['hotel reservation', 'hotel booking', 'room inventory', 'overbooking', 'half-open range'] },
   { topic: 'ticket-booking', terms: ['ticket booking', 'seat hold', 'seat holds', 'waiting room', 'virtual waiting room', 'double booking'] },
+  { topic: 'photo-sharing', terms: ['photo sharing', 'pre-signed URL', 'pre-signed URLs', 'presigned URL', 'sharded counter', 'sharded like counter'] },
   { topic: 'payment-idempotency', terms: ['idempotency key', 'idempotency keys', 'Idempotency-Key'] },
   { topic: 'payment-system', terms: ['payment system', 'payment service provider', 'double-entry ledger', 'reconciliation job', 'settlement file'] },
   { topic: 'distributed-transactions', section: 'The blocking problem', terms: ['blocking protocol'], inTopic: true },

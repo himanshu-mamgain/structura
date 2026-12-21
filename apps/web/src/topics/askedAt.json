@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-19",
+  "checked": "2026-12-21",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -1991,6 +1991,32 @@
         "source": "prachub",
         "date": "2026-09-26",
         "similar": true
+      }
+    ],
+    "photo-sharing": [
+      {
+        "company": "meta",
+        "question": "design an instagram like photo sharing platform",
+        "url": "https://prachub.com/interview-questions/design-an-instagram-like-photo-sharing-platform",
+        "source": "prachub"
+      },
+      {
+        "company": "doordash",
+        "question": "Design Instagram: Feed Fan-Out, Celebrity Accounts and Photo Storage",
+        "url": "https://prachub.com/interview-questions/design-instagram-feed-fan-out-celebrity-accounts-and-photo-storage",
+        "source": "prachub"
+      },
+      {
+        "company": "oracle",
+        "question": "Design a photo-sharing social network with follows, media uploads and a home feed",
+        "url": "https://prachub.com/interview-questions/design-a-photo-sharing-social-network-with-follows-media-uploads-and-a-home-feed",
+        "source": "prachub"
+      },
+      {
+        "company": "openai",
+        "question": "design an instagram like feed system",
+        "url": "https://prachub.com/interview-questions/design-an-instagram-like-feed-system",
+        "source": "prachub"
       }
     ]
   }

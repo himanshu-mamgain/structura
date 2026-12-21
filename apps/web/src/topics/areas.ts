@@ -45,6 +45,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'chat-system': 'development',
   'email-service': 'development',
   'ticket-booking': 'development',
+  'photo-sharing': 'development',
   'hotel-reservation': 'development',
   'stock-exchange': 'development',
   'job-scheduler': 'development',

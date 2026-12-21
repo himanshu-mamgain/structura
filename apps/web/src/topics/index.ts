@@ -89,6 +89,7 @@ import { searchAutocomplete } from './search-autocomplete'
 import { socialGraph } from './social-graph'
 import { stockExchange } from './stock-exchange'
 import { ticketBooking } from './ticket-booking'
+import { photoSharing } from './photo-sharing'
 import { hotelReservation } from './hotel-reservation'
 import { distributedFileSystem } from './distributed-file-system'
 import { twitterTimeline } from './twitter-timeline'
@@ -133,6 +134,7 @@ const BASE_TOPICS: StaticTopic[] = [
   leaderboard,
   authentication,
   ticketBooking,
+  photoSharing,
   hotelReservation,
   distributedFileSystem,
   stockExchange,
