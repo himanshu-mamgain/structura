@@ -21,6 +21,14 @@ export interface GuideMeta {
 /** Newest first. */
 export const GUIDES: GuideMeta[] = [
   {
+    id: 'java-interview',
+    title: 'Java for Backend Interviews: From Node.js to Product-Company Ready',
+    blurb: 'An 8-week path for a Node.js developer: core Java, collections and HashMap internals, concurrency, the JVM, Spring Boot, JPA and microservices, with ⭐ interview questions after every chapter.',
+    area: 'development',
+    topics: ['processes-threads', 'isolation-levels', 'clean-architecture', 'monolith-microservices', 'circuit-breaker', 'distributed-cache'],
+    updated: '2026-12-22',
+  },
+  {
     id: 'ecs-floci-lab',
     title: 'AWS ECS Hands-On Lab: From a Docker Image to a Self-Healing Fargate Service',
     blurb: 'A real lab on a local AWS emulator: ECR, clusters, task definitions, run-task, services, self-healing, scaling and the awsvpc port lesson, with every command and output.',
