@@ -74,6 +74,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Video Streaming (YouTube-style)](https://himanshu-mamgain.github.io/structura/topic/video-streaming/) | Intermediate |  | Google, Meta |  |  |  |
 | [Web Crawler & Search](https://himanshu-mamgain.github.io/structura/topic/web-crawler/) | Intermediate | ✓ | Google, Meta, Microsoft +1 |  | ✓ |  |
 | [Web Push Notifications](https://himanshu-mamgain.github.io/structura/topic/web-push/) | Intermediate | ✓ | Adobe, PhonePe, Replit +1 |  |  |  |
+| [Flash Sale: Selling 100 Units to 500k Shoppers](https://himanshu-mamgain.github.io/structura/topic/flash-sale/) | Intermediate | ✓ |  |  |  |  |
 | [Ad Click Aggregator](https://himanshu-mamgain.github.io/structura/topic/ad-click-aggregator/) | Advanced | ✓ |  |  |  |  |
 | [Collaborative Editing (Google Docs-style)](https://himanshu-mamgain.github.io/structura/topic/collaborative-editing/) | Advanced |  |  |  |  |  |
 | [Distributed Transactions: 2PC vs Saga](https://himanshu-mamgain.github.io/structura/topic/distributed-transactions/) | Advanced | ✓ |  |  |  |  |

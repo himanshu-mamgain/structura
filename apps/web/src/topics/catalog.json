@@ -3493,6 +3493,48 @@
   "simulator": true
  },
  {
+  "id": "flash-sale",
+  "title": "Flash Sale: Selling 100 Units to 500k Shoppers",
+  "blurb": "Sell a tiny stock to a huge crowd without overselling: an atomic counter, a waiting room, a queue and holds that expire",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "primer-cache",
+   "primer-asynchronism",
+   "primer-availability-vs-consistency"
+  ],
+  "explanation": {
+   "summary": "A flash sale sells a very small stock to a very large crowd in a few seconds. The hard part is not speed, it is correctness: never sell a unit twice. The design is an atomic counter in Redis that answers \"yours\" or \"sold out\" in microseconds, a waiting room in front that shapes the crowd, a queue that carries winners to the database at a safe pace, and a timer that gives back units nobody paid for.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "distributed-counter",
   "title": "Distributed Counter: Likes and Views at Scale",
   "blurb": "Count likes on a viral post without melting one database row: sharded counters, a Redis buffer, HyperLogLog for unique views",
