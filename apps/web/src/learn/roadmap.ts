@@ -90,6 +90,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'sd-webhooks', title: 'Webhook delivery', detail: 'Sending events to customer URLs: signed calls, retries with backoff, dead letters and one bad endpoint.', topic: 'webhook-delivery', guides: ['polling-vs-webhooks'] },
       { id: 'sd-payments', title: 'A payment system', detail: 'Hosted card page, signed webhooks, a double-entry ledger and daily reconciliation.', topic: 'payment-system', guides: ['payment-system'] },
       { id: 'sd-hotel', title: 'A hotel reservation system', detail: 'Room counts per night, one atomic update for the last room, timed holds, idempotent retries, async payments and overbooking.', topic: 'hotel-reservation' },
+      { id: 'sd-flash-sale', title: 'A flash sale', detail: 'Selling 100 units to 500k shoppers: an atomic counter, a waiting room, a queue and holds that expire.', topic: 'flash-sale' },
       { id: 'sd-tickets', title: 'A ticket booking system', detail: 'Waiting rooms, timed seat holds and never selling a seat twice.', topic: 'ticket-booking' },
       { id: 'sd-photos', title: 'A photo sharing app', detail: 'Pre-signed uploads, a resize queue, CDN images, a hybrid feed and hot like counters.', topic: 'photo-sharing' },
       { id: 'sd-leaderboard', title: 'A real-time leaderboard', detail: 'Redis sorted sets: top N and "my rank" without scanning every player.', topic: 'leaderboard', guides: ['how-can-redis-be-used'] },
