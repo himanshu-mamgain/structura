@@ -1348,6 +1348,48 @@
   "simulator": true
  },
  {
+  "id": "edge-bot-protection",
+  "title": "Edge Security: Bot Challenges and CSRF Tokens",
+  "blurb": "Why a copied curl fails in Postman: edge bot checks, challenge cookies, TLS fingerprints, Turnstile and CSRF tokens, layer by layer",
+  "difficulty": "Intermediate",
+  "area": "infra",
+  "guides": [
+   "primer-content-delivery-network",
+   "primer-security",
+   "top-12-tips-for-api-security"
+  ],
+  "explanation": {
+   "summary": "Copy a request from your browser, paste it into Postman, and it often fails. Two layers are at work. At the edge, a CDN (content delivery network) checks whether the client is a real browser: its TLS handshake, its reputation, and a cf_clearance cookie earned by passing a challenge. Behind it, the app checks the session cookie and, for anything that changes data, a CSRF (cross-site request forgery) token that only its own pages can read.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "notification-system",
   "title": "Notification System",
   "blurb": "Push, email and SMS at scale: dedup, preferences, queues, retries and dead letters",

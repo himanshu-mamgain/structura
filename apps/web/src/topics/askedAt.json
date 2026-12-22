@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -88,7 +88,8 @@
     "okta": "Okta",
     "whatnot": "Whatnot",
     "current": "Current",
-    "fluidstack": "Fluidstack"
+    "fluidstack": "Fluidstack",
+    "razorpay": "Razorpay"
   },
   "topics": {
     "ai-agent": [
@@ -2017,6 +2018,30 @@
         "question": "design an instagram like feed system",
         "url": "https://prachub.com/interview-questions/design-an-instagram-like-feed-system",
         "source": "prachub"
+      }
+    ],
+    "edge-bot-protection": [
+      {
+        "company": "razorpay",
+        "question": "CSRF and CORS (frontend fundamentals, about the candidate's work)",
+        "url": "https://prachub.com/interview-experiences/razorpay-principal-software-engineer-interview-with-frontend-security-and-design-1987",
+        "source": "prachub"
+      },
+      {
+        "company": "meta",
+        "question": "Design bot detection and evaluate trade-offs",
+        "url": "https://prachub.com/interview-questions/design-bot-detection-and-evaluate-trade-offs",
+        "source": "prachub",
+        "date": "2025-10-13",
+        "similar": true
+      },
+      {
+        "company": "amazon",
+        "question": "Amazon | System Design | Web Crawler Detector",
+        "url": "https://leetcode.com/discuss/post/548816/Amazon-or-System-Design-or-Web-Crawler-Detector/",
+        "source": "leetcode",
+        "date": "2020-03-23",
+        "similar": true
       }
     ]
   }

@@ -203,6 +203,7 @@ export const ROADMAP: RoadmapPart[] = [
     steps: [
       { id: 'sd-load-balancer', title: 'Load balancing', detail: 'Spreading requests, health checks, and layer 4 vs layer 7.', topic: 'load-balancer' },
       { id: 'sd-cdn', title: 'CDNs', detail: 'Caching at the edge, close to users.', topic: 'cdn' },
+      { id: 'sd-edge-security', title: 'Edge security and CSRF', detail: 'Bot challenges, TLS fingerprints, Turnstile, and the CSRF tokens that stop other sites using your cookies.', topic: 'edge-bot-protection' },
       { id: 'sd-api-gateway', title: 'API gateway', detail: 'One front door: tokens, limits, routing and circuit breakers.', topic: 'api-gateway' },
       { id: 'sd-service-discovery', title: 'Service discovery', detail: 'How a caller finds a live instance: a registry, heartbeats, health checks and DNS.', topic: 'service-discovery', guides: ['primer-domain-name-system'] },
     ],

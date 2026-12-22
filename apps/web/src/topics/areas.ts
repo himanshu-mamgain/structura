@@ -68,6 +68,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'docker-vs-vm': 'infra',
   'load-balancer': 'infra',
   cdn: 'infra',
+  'edge-bot-protection': 'infra',
   'kafka-basics': 'infra',
   kafka: 'infra',
   'kafka-reliability': 'infra',
