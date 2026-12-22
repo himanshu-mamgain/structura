@@ -99,6 +99,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Application Load Balancer](https://himanshu-mamgain.github.io/structura/topic/aws-alb/) | Intermediate | ✓ |  |  |  |  |
 | [AWS VPC Networking](https://himanshu-mamgain.github.io/structura/topic/aws-vpc/) | Intermediate | ✓ | Amazon, Mercor |  |  |  |
 | [CDN: Content Delivery Network](https://himanshu-mamgain.github.io/structura/topic/cdn/) | Intermediate | ✓ | Google, Tesla |  |  |  |
+| [Edge Security: Bot Challenges and CSRF Tokens](https://himanshu-mamgain.github.io/structura/topic/edge-bot-protection/) | Intermediate | ✓ | Amazon, Meta, Razorpay |  |  |  |
 | [ECS on Fargate](https://himanshu-mamgain.github.io/structura/topic/aws-ecs-fargate/) | Intermediate | ✓ |  |  |  |  |
 | [File Uploads to S3 (Presigned URLs)](https://himanshu-mamgain.github.io/structura/topic/s3-file-upload/) | Intermediate | ✓ | Microsoft, Legora, Harvey |  |  |  |
 | [Global vs Local Load Balancing](https://himanshu-mamgain.github.io/structura/topic/global-load-balancing/) | Intermediate | ✓ |  |  |  |  |

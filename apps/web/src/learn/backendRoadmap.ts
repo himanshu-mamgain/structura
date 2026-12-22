@@ -168,7 +168,7 @@ export const BACKEND_ROADMAP: BackendSection[] = [
       m('Encryption at Rest & In Transit'),
       p('SQL Injection', undefined, '/topics/app-to-database'),
       p('Cross-Site Scripting (XSS)', ['authentication']),
-      p('CSRF Protection', ['authentication']),
+      c('CSRF Protection', ['authentication', 'edge-bot-protection']),
       p('Secrets Management', ['aws-ecs-fargate', 'aws-iam']),
     ],
   },

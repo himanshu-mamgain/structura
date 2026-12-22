@@ -35,6 +35,7 @@ import { awsEcsFullstack } from './aws-ecs-fullstack'
 import { ecsDeploy } from './ecs-deploy'
 import { awsVpc } from './aws-vpc'
 import { cdn } from './cdn'
+import { edgeBotProtection } from './edge-bot-protection'
 import { circuitBreaker } from './circuit-breaker'
 import { chatSystem } from './chat-system'
 import { collaborativeEditing } from './collaborative-editing'
@@ -130,6 +131,7 @@ const BASE_TOPICS: StaticTopic[] = [
   chatSystem,
   websocketScaling,
   cdn,
+  edgeBotProtection,
   notificationSystem,
   uniqueIdGenerator,
   leaderboard,
