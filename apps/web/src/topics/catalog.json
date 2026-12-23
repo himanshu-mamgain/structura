@@ -3577,6 +3577,50 @@
   "simulator": true
  },
  {
+  "id": "database-replication",
+  "title": "Database Replication: Primary, Followers and Lag",
+  "blurb": "Keep copies of a database on more than one machine: asynchronous vs synchronous commits, replication lag, read-your-writes and failover",
+  "difficulty": "Intermediate",
+  "area": "databases",
+  "guides": [
+   "primer-availability-vs-consistency",
+   "primer-consistency-patterns",
+   "read-replica-pattern",
+   "scale-replication",
+   "scale-read-consistency-with-database-replicas-at-shopify"
+  ],
+  "explanation": {
+   "summary": "Replication keeps copies of a database on several machines. One machine, the primary, takes every write and sends each change, in order, to the others, called followers. Followers serve reads and take over if the primary dies. The trade-offs are in the details: how long the primary waits for followers before saying \"saved\", how stale a follower can be, and what a failover can lose.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "distributed-counter",
   "title": "Distributed Counter: Likes and Views at Scale",
   "blurb": "Count likes on a viral post without melting one database row: sharded counters, a Redis buffer, HyperLogLog for unique views",

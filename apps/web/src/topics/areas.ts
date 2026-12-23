@@ -92,6 +92,7 @@ export const AREA_OF: Record<string, AreaId> = {
   locking: 'databases',
   'redis-persistence': 'databases',
   'redis-replication': 'databases',
+  'database-replication': 'databases',
   'consistent-hashing': 'databases',
   'database-sharding': 'databases',
   'key-value-store': 'databases',

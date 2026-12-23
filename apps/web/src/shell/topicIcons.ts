@@ -94,6 +94,7 @@ const ICONS: Record<string, LucideIcon> = {
   'isolation-levels': GitCompareArrows,
   'redis-persistence': DatabaseBackup,
   'redis-replication': Copy,
+  'database-replication': DatabaseBackup,
   'aws-basics': Cloud,
   'aws-iam': KeyRound,
   'aws-disaster-recovery': LifeBuoy,

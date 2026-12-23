@@ -31,6 +31,11 @@ const REDIS_TOPICS = ['redis-basics', 'redis-persistence', 'redis-replication', 
 // Earlier rules win when two match the same words, so the specific ones come first.
 export const LINK_RULES: LinkRule[] = [
   // Redis: replication, Sentinel, Cluster
+  { topic: 'database-replication', section: 'Replication lag and stale reads', terms: ['replication lag', 'read-your-writes', 'read your writes', 'read-after-write', 'stale read', 'stale reads', 'monotonic reads'] },
+  { topic: 'database-replication', section: 'Synchronous, semi-synchronous and asynchronous', terms: ['semi-synchronous', 'semisynchronous', 'synchronous replication', 'async replication', 'synchronous_commit'] },
+  { topic: 'database-replication', section: 'Failover and split brain', terms: ['split brain', 'split-brain', 'fencing token', 'fencing tokens', 'pg_rewind'] },
+  { topic: 'database-replication', section: 'How the log is shipped', terms: ['write-ahead log', 'WAL', 'binlog', 'binary log', 'log shipping', 'streaming replication'], exact: true },
+  { topic: 'database-replication', terms: ['primary-replica', 'primary-follower', 'leader-follower', 'master-slave', 'database replication', 'read replica lag'] },
   { topic: 'redis-replication', section: 'Sentinel: automatic failover', terms: ['Redis Sentinel', 'Sentinels', 'Sentinel'], exact: true },
   { topic: 'redis-replication', section: 'Redis Cluster: sharding with failover', terms: ['Redis Cluster', 'Redis clusters', 'cluster mode', 'hash slot', 'hash slots', 'hash tag', 'hash tags', 'CROSSSLOT'] },
   { topic: 'redis-replication', section: 'Redis Cluster: sharding with failover', terms: ['shards', 'shard', 'sharded', 'sharding'], near: REDIS, nearTopics: REDIS_TOPICS },
