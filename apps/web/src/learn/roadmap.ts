@@ -353,6 +353,16 @@ export const ROADMAP: RoadmapPart[] = [
     ],
   },
   {
+    id: 'db-replication',
+    area: 'databases',
+    stage: 'Intermediate',
+    title: 'Copies of a database',
+    why: 'Followers for reads and for survival: what the primary waits for, how stale a read can be, and what a failover loses.',
+    steps: [
+      { id: 'db-replication', title: 'Replication, lag and failover', detail: 'Asynchronous and synchronous commits, replication lag, read-your-writes, promoting a follower and avoiding two primaries.', topic: 'database-replication', guides: ['read-replica-pattern', 'scale-replication'] },
+    ],
+  },
+  {
     id: 'redis-durability',
     area: 'databases',
     stage: 'Advanced',
