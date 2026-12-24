@@ -1390,6 +1390,94 @@
   "simulator": true
  },
  {
+  "id": "osi-model",
+  "title": "OSI Model and TCP/IP: One Request Through the Layers",
+  "blurb": "The seven layers, what each one adds to a packet, TCP vs UDP, and what really happens when you type a URL",
+  "difficulty": "Beginner",
+  "area": "infra",
+  "guides": [
+   "what-is-osi-model",
+   "how-does-the-domain-name-system-dns-lookup-work",
+   "how-does-https-work",
+   "http1-http2-http3",
+   "top-4-most-popular-use-cases-for-udp"
+  ],
+  "explanation": {
+   "summary": "The OSI (Open Systems Interconnection) model is a way to split networking into seven layers, from the cable (layer 1) up to the app (layer 7). Each layer does one job and adds its own header to the data: TCP adds ports and sequence numbers, IP adds addresses, Ethernet adds hardware addresses. The internet really uses the simpler four-layer TCP/IP model, but engineers still say \"layer 4\" and \"layer 7\", so you need both.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "web-attacks",
+  "title": "Web Attacks and How to Stop Them",
+  "blurb": "SQL injection, XSS, CSRF, IDOR, SSRF, credential stuffing, clickjacking and path traversal: how each one works and the fix that stops it",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "top-12-tips-for-api-security",
+   "primer-security",
+   "how-to-store-passwords-in-the-database",
+   "top-network-security-cheatsheet",
+   "cybersecurity-101-in-one-picture"
+  ],
+  "explanation": {
+   "summary": "Most attacks on web apps come from one mistake: trusting what the user sends. Glue input into SQL and it becomes SQL injection; put it into a page as HTML and it becomes XSS (cross-site scripting); trust an id in the URL and anyone can read anyone's orders (IDOR, insecure direct object reference); fetch a URL a user gave you and they can reach your private network (SSRF, server-side request forgery). Each has a precise fix in your code, and a WAF (web application firewall) at the edge is a second layer, not the fix.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "notification-system",
   "title": "Notification System",
   "blurb": "Push, email and SMS at scale: dedup, preferences, queues, retries and dead letters",

@@ -37,6 +37,8 @@ import { ecsDeploy } from './ecs-deploy'
 import { awsVpc } from './aws-vpc'
 import { cdn } from './cdn'
 import { edgeBotProtection } from './edge-bot-protection'
+import { osiModel } from './osi-model'
+import { webAttacks } from './web-attacks'
 import { circuitBreaker } from './circuit-breaker'
 import { chatSystem } from './chat-system'
 import { collaborativeEditing } from './collaborative-editing'
@@ -133,6 +135,8 @@ const BASE_TOPICS: StaticTopic[] = [
   websocketScaling,
   cdn,
   edgeBotProtection,
+  osiModel,
+  webAttacks,
   notificationSystem,
   uniqueIdGenerator,
   leaderboard,

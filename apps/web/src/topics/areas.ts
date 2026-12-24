@@ -64,11 +64,14 @@ export const AREA_OF: Record<string, AreaId> = {
   'metrics-monitoring': 'development',
   'uber-surge': 'development',
 
+  'web-attacks': 'development',
+
   // Infra: where and how it runs
   'docker-vs-vm': 'infra',
   'load-balancer': 'infra',
   cdn: 'infra',
   'edge-bot-protection': 'infra',
+  'osi-model': 'infra',
   'kafka-basics': 'infra',
   kafka: 'infra',
   'kafka-reliability': 'infra',

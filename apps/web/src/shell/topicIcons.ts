@@ -37,6 +37,8 @@ const ICONS: Record<string, LucideIcon> = {
   'webhook-delivery': Webhook,
   'video-conferencing': Video,
   cdn: Earth,
+  'osi-model': Layers,
+  'web-attacks': ShieldAlert,
   'edge-bot-protection': ShieldBan,
   'notification-system': Bell,
   'unique-id-generator': FingerprintPattern,
