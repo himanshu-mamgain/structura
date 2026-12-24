@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-22",
+  "checked": "2026-12-24",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -89,7 +89,10 @@
     "whatnot": "Whatnot",
     "current": "Current",
     "fluidstack": "Fluidstack",
-    "razorpay": "Razorpay"
+    "razorpay": "Razorpay",
+    "workday": "Workday",
+    "halvik": "Halvik",
+    "lightspeed-systems": "Lightspeed Systems"
   },
   "topics": {
     "ai-agent": [
@@ -2042,6 +2045,64 @@
         "source": "leetcode",
         "date": "2020-03-23",
         "similar": true
+      }
+    ],
+    "osi-model": [
+      {
+        "company": "workday",
+        "question": "What Happens After You Type a URL Into the Browser, in Full Detail",
+        "url": "https://prachub.com/interview-questions/what-happens-after-you-type-a-url-into-the-browser-in-full-detail",
+        "source": "prachub",
+        "date": "2026-11-08"
+      },
+      {
+        "company": "mercor",
+        "question": "Networking Rapid Fire: TCP vs UDP, DNS, Ingress/Egress, Secure Links and API Gateways",
+        "url": "https://prachub.com/interview-questions/networking-rapid-fire-tcp-vs-udp-dns-ingress-egress-secure-links-and-api-gateways",
+        "source": "prachub"
+      },
+      {
+        "company": "paypal",
+        "question": "Contrast TCP vs UDP; detect loss",
+        "url": "https://prachub.com/interview-questions/contrast-tcp-vs-udp-detect-loss",
+        "source": "prachub",
+        "date": "2025-08-07"
+      },
+      {
+        "company": "bytedance",
+        "question": "TCP vs UDP: Key Differences and the Applications That Suit Each",
+        "url": "https://prachub.com/interview-questions/tcp-vs-udp-key-differences-and-the-applications-that-suit-each",
+        "source": "prachub",
+        "date": "2026-09-25"
+      },
+      {
+        "company": "tesla",
+        "question": "TCP versus UDP: delivery guarantees, overhead and which applications suit each",
+        "url": "https://prachub.com/interview-questions/tcp-versus-udp-delivery-guarantees-overhead-and-which-applications-suit-each",
+        "source": "prachub"
+      }
+    ],
+    "web-attacks": [
+      {
+        "company": "meta",
+        "question": "Meta Product Security Engineer Interview Experience: securing a new login page (SQL injection, XSS, brute force, cookies, HSTS)",
+        "url": "https://leetcode.com/discuss/interview-question/5493743/Meta-Product-Security-Engineer-Interview-Experience/",
+        "source": "leetcode",
+        "date": "2024-07-18"
+      },
+      {
+        "company": "halvik",
+        "question": "How do you secure a RESTful API against common vulnerabilities such as SQL injection and Cross-Site Scripting (XSS)?",
+        "url": "https://prachub.com/interview-guide/halvik-software-engineer-interview-questions-guide-2026",
+        "source": "prachub",
+        "date": "2026-10-02"
+      },
+      {
+        "company": "lightspeed-systems",
+        "question": "Explain how you would secure a Node.js application against common security vulnerabilities like injection or cross-site scripting.",
+        "url": "https://prachub.com/interview-guide/lightspeed-systems-software-engineer-interview-questions-guide-2026",
+        "source": "prachub",
+        "date": "2026-10-02"
       }
     ]
   }

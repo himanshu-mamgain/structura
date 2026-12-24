@@ -41,6 +41,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Amazon's Sales Rank by Category](https://himanshu-mamgain.github.io/structura/topic/sales-rank/) | Intermediate |  | Amazon, Meta, Microsoft +3 |  |  |  |
 | [API Gateway](https://himanshu-mamgain.github.io/structura/topic/api-gateway/) | Intermediate | ✓ | LinkedIn, Walmart, Illumio |  |  |  |
 | [Authentication: Sessions, JWT and OAuth](https://himanshu-mamgain.github.io/structura/topic/authentication/) | Intermediate | ✓ |  |  |  |  |
+| [Web Attacks and How to Stop Them](https://himanshu-mamgain.github.io/structura/topic/web-attacks/) | Intermediate | ✓ | Meta, Halvik, Lightspeed Systems |  |  |  |
 | [Chat System (WhatsApp-style)](https://himanshu-mamgain.github.io/structura/topic/chat-system/) | Intermediate | ✓ | Amazon, Meta, Uber +4 |  |  |  |
 | [Circuit Breaker and Resilience Patterns](https://himanshu-mamgain.github.io/structura/topic/circuit-breaker/) | Intermediate | ✓ | Databricks, General Motors |  |  |  |
 | [Time Series Database (Metrics Storage)](https://himanshu-mamgain.github.io/structura/topic/time-series-database/) | Advanced |  | Illumio, Okta, Amazon +3 |  |  |  |
@@ -101,6 +102,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [AWS VPC Networking](https://himanshu-mamgain.github.io/structura/topic/aws-vpc/) | Intermediate | ✓ | Amazon, Mercor |  |  |  |
 | [CDN: Content Delivery Network](https://himanshu-mamgain.github.io/structura/topic/cdn/) | Intermediate | ✓ | Google, Tesla |  |  |  |
 | [Edge Security: Bot Challenges and CSRF Tokens](https://himanshu-mamgain.github.io/structura/topic/edge-bot-protection/) | Intermediate | ✓ | Amazon, Meta, Razorpay |  |  |  |
+| [OSI Model and TCP/IP: One Request Through the Layers](https://himanshu-mamgain.github.io/structura/topic/osi-model/) | Beginner | ✓ | Workday, Mercor, PayPal, ByteDance, Tesla |  |  |  |
 | [ECS on Fargate](https://himanshu-mamgain.github.io/structura/topic/aws-ecs-fargate/) | Intermediate | ✓ |  |  |  |  |
 | [File Uploads to S3 (Presigned URLs)](https://himanshu-mamgain.github.io/structura/topic/s3-file-upload/) | Intermediate | ✓ | Microsoft, Legora, Harvey |  |  |  |
 | [Global vs Local Load Balancing](https://himanshu-mamgain.github.io/structura/topic/global-load-balancing/) | Intermediate | ✓ |  |  |  |  |

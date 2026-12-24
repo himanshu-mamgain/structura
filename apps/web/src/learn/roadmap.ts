@@ -56,6 +56,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-paste', title: 'Pastebin', detail: 'Object storage for content, metadata in a database.', topic: 'pastebin' },
       { id: 'cl-rbac', title: 'Role-based access control', detail: 'Users, roles and permissions, checked on every request.', topic: 'rbac' },
       { id: 'cl-auth', title: 'Sessions, JWT and OAuth', detail: 'How an app remembers who signed in: cookies, signed tokens and "Sign in with Google".', topic: 'authentication' },
+      { id: 'cl-web-attacks', title: 'Web attacks and how to stop them', detail: 'SQL injection, XSS, IDOR, SSRF, credential stuffing, clickjacking and path traversal, each with the fix in code.', topic: 'web-attacks', guides: ['top-12-tips-for-api-security'] },
     ],
   },
   {
@@ -201,6 +202,7 @@ export const ROADMAP: RoadmapPart[] = [
     title: 'Serving traffic',
     why: 'Load balancers spread requests; CDNs cache close to users; a gateway guards the front door.',
     steps: [
+      { id: 'sd-osi', title: 'The OSI model and TCP/IP', detail: 'The seven layers, TCP vs UDP, QUIC, and one request from the keyboard to the server with its round trips.', topic: 'osi-model', guides: ['what-is-osi-model', 'how-does-the-domain-name-system-dns-lookup-work'] },
       { id: 'sd-load-balancer', title: 'Load balancing', detail: 'Spreading requests, health checks, and layer 4 vs layer 7.', topic: 'load-balancer' },
       { id: 'sd-cdn', title: 'CDNs', detail: 'Caching at the edge, close to users.', topic: 'cdn' },
       { id: 'sd-edge-security', title: 'Edge security and CSRF', detail: 'Bot challenges, TLS fingerprints, Turnstile, and the CSRF tokens that stop other sites using your cookies.', topic: 'edge-bot-protection' },
