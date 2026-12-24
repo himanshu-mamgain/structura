@@ -1480,6 +1480,48 @@
   "simulator": true
  },
  {
+  "id": "gossip-protocol",
+  "title": "Gossip Protocol & Failure Detection (SWIM)",
+  "blurb": "How a big cluster learns who is alive, with no central server and constant work per node",
+  "difficulty": "Intermediate",
+  "area": "databases",
+  "guides": [
+   "db-consensus",
+   "primer-availability-vs-consistency",
+   "primer-consistency-patterns"
+  ],
+  "explanation": {
+   "summary": "In a cluster of hundreds of machines, each one must know who is alive. Asking a central server fails when it dies, and all-to-all heartbeats grow with the square of the cluster. Gossip fixes both: each node pings one peer per second and tells a few random peers what it knows, so news reaches everyone in a handful of rounds.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "leaderboard",
   "title": "Real-time Leaderboard",
   "blurb": "Redis sorted sets, a queue for scores, and top-N and \"my rank\" in milliseconds",

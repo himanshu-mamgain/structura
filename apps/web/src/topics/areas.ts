@@ -97,6 +97,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'database-sharding': 'databases',
   'key-value-store': 'databases',
   'leader-election': 'databases',
+  'gossip-protocol': 'databases',
   'object-storage': 'databases',
   'distributed-file-system': 'databases',
 

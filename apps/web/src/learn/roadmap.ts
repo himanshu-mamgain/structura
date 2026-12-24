@@ -396,6 +396,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'sd-object-store', title: 'Object storage (S3-style)', detail: 'Flat keys, a metadata index, erasure coding and checksums.', topic: 'object-storage', guides: ['scale-object-storage'] },
       { id: 'sd-kv', title: 'A key-value store, Dynamo-style', detail: 'Replication, quorums and what CAP means in practice.', topic: 'key-value-store', guides: ['db-replication-consistency'] },
       { id: 'sd-leader', title: 'Leader election', detail: 'How Raft picks one leader and keeps a log in agreement.', topic: 'leader-election', guides: ['db-consensus'] },
+      { id: 'sd-gossip', title: 'Gossip and failure detection', detail: 'SWIM: ping, ask helpers, suspect, then declare dead, and spread the news in log n rounds.', topic: 'gossip-protocol', guides: ['db-consensus'] },
     ],
   },
   // AI
