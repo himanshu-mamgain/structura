@@ -21,6 +21,14 @@ export interface GuideMeta {
 /** Newest first. */
 export const GUIDES: GuideMeta[] = [
   {
+    id: 'devops-foundations',
+    title: 'DevOps Foundations in Two Weeks: Linux, Bash, Networking, Git, Docker and a First Pipeline',
+    blurb: 'A day-by-day plan for a backend developer moving into DevOps: the Linux terminal, permissions, systemd and logs, networking commands, Bash with cron, Git, Docker layers and compose, and a GitHub Actions pipeline, with interview questions after every chapter.',
+    area: 'infra',
+    topics: ['docker-vs-vm', 'osi-model', 'aws-vpc', 'ecs-deploy', 'terraform-basics', 'metrics-monitoring'],
+    updated: '2026-12-25',
+  },
+  {
     id: 'java-interview',
     title: 'Java for Backend Interviews: From Node.js to Product-Company Ready',
     blurb: 'An 8-week path for a Node.js developer: core Java, collections and HashMap internals, concurrency, the JVM, Spring Boot, JPA and microservices, with ⭐ interview questions after every chapter.',
