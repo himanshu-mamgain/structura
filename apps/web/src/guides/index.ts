@@ -21,6 +21,14 @@ export interface GuideMeta {
 /** Newest first. */
 export const GUIDES: GuideMeta[] = [
   {
+    id: 'linux-os-fundamentals',
+    title: 'Linux and Operating System Fundamentals for DevOps',
+    blurb: 'From study notes: the kernel, Unix, GNU and distributions, terminal vs shell vs Bash, the file tree and permissions, processes, threads and scheduling, virtual memory and the OOM killer, systemd and Nginx, with interview questions after every chapter.',
+    area: 'infra',
+    topics: ['processes-threads', 'docker-vs-vm', 'load-balancer'],
+    updated: '2026-12-25',
+  },
+  {
     id: 'devops-foundations',
     title: 'DevOps Foundations in Two Weeks: Linux, Bash, Networking, Git, Docker and a First Pipeline',
     blurb: 'A day-by-day plan for a backend developer moving into DevOps: the Linux terminal, permissions, systemd and logs, networking commands, Bash with cron, Git, Docker layers and compose, and a GitHub Actions pipeline, with interview questions after every chapter.',

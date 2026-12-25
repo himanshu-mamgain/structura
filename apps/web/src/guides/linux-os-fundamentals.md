@@ -1,0 +1,845 @@
+# Linux and Operating System Fundamentals for DevOps
+
+This guide is built from study notes written on 25 December 2026, the first day of the [DevOps foundations plan](/?guide=devops-foundations). It covers what sits under every command a DevOps engineer types: the hardware, the operating system and its kernel, Unix, GNU and Linux distributions, the terminal and the shell, the file system and permissions, processes and threads, memory, and services. Every command is kept exactly as it was in the notes. Where this guide adds something that wasn't in the notes, such as a diagram, an explanation or a warning, it says so.
+
+> 💡 **How to read this guide**: Each chapter explains one idea, then lists its commands, then ends with interview questions and answers. The notes recorded commands and what they do, not their output, so no output is shown here: run the commands yourself and read your own. The practice exercise at the end is **⏳ Pending** until you have run it.
+
+## Study status at a glance
+
+| # | Chapter | Status |
+| --- | --- | --- |
+| 1 | Hardware, operating systems and the kernel | ✅ Studied (25 Dec 2026) |
+| 2 | Unix, GNU, Linux and distributions | ✅ Studied |
+| 3 | Terminal, shell and Bash | ✅ Studied |
+| 4 | The file system and moving around | ✅ Studied |
+| 5 | Files, users and permissions | ✅ Studied |
+| 6 | Processes, threads, CPU and scheduling | ✅ Studied |
+| 7 | Memory: virtual memory, paging, swap and OOM | ✅ Studied |
+| 8 | Services: systemd, systemctl and Nginx | ✅ Studied |
+| 9 | Command reference | ✅ Studied |
+| 10 | Practice exercise | ⏳ **Pending** |
+
+The whole picture, from your keyboard down to the hardware (a diagram added for this guide):
+
+```mermaid
+flowchart TD
+  U["You type: ls -la"] --> T["Terminal emulator<br/>(the window)"]
+  T --> S["Shell: Bash<br/>reads and interprets the command"]
+  S --> P["Program: ls<br/>(GNU Coreutils)"]
+  P -->|"system calls"| K["Linux kernel<br/>processes, memory, files, devices, network"]
+  K --> H["Hardware<br/>CPU, RAM, SSD/HDD, network card"]
+```
+
+## Chapter 1: Hardware, operating systems and the kernel
+
+### 1.1 The hardware
+
+A computer contains physical components such as:
+
+- **CPU (central processing unit, the processor)**: executes program instructions and performs calculations.
+- **RAM (random access memory)**: fast, temporary working memory used by running programs.
+- **SSD/HDD (solid-state drive / hard disk drive)**: persistent storage for the operating system, applications and files.
+- **Network interface**: sends and receives network data.
+- **Keyboard, mouse and monitor**: input/output devices.
+
+### 1.2 What an operating system is
+
+An **operating system (OS)** is system software that manages computer resources and provides an environment in which applications can run. It coordinates access to the CPU, memory, storage, devices, files and network.
+
+Example: when Chrome starts, the OS loads the program, creates a process, manages its memory and schedules its threads for CPU time. The browser uses OS services to access files and the network.
+
+Examples of operating systems include Windows, macOS, Linux distributions, Android and iOS.
+
+### 1.3 Hardware makers are not OS makers
+
+An important distinction from the notes:
+
+- Intel is a semiconductor company that makes processors.
+- Intel Core i5 is a family of Intel processors, not an operating system.
+- Microsoft makes Windows; Intel does not make Windows.
+- A CPU is hardware. Windows and Linux are software.
+
+A computer can use an Intel or AMD CPU with Windows or Linux. The processor manufacturer and operating system are separate choices. (Added example: an HP Pavilion with an AMD Ryzen 5 CPU can run Windows or Ubuntu; changing the OS doesn't change the processor.)
+
+### 1.4 The kernel
+
+The **kernel** is the core part of an operating system. It manages key resources and provides services to programs. Its responsibilities include:
+
+- Process and thread scheduling.
+- Memory management.
+- Device and hardware management.
+- Filesystem operations.
+- Networking.
+- Access control and other security mechanisms.
+
+Applications generally request OS services through **system calls**: fixed entry points into the kernel, such as "open this file" or "send this data". The kernel performs or coordinates the privileged operations. Programs can't touch the hardware directly; they ask the kernel.
+
+### Interview questions
+
+**Q: What is an operating system?**
+
+A: System software that manages the computer's resources (CPU, memory, storage, devices, files and network) and gives applications an environment to run in. When you start a program, the OS loads it, creates a process, gives it memory and schedules it on the CPU.
+
+**Q: What is the kernel, and how does a program use it?**
+
+A: The kernel is the core of the OS: it schedules processes and threads, manages memory, devices, files and networking, and enforces access control. Programs ask it for these services through system calls, because only the kernel may perform privileged operations on the hardware.
+
+**Q: Is Intel Core i5 an operating system?**
+
+A: No. It's a family of Intel processors: hardware. Windows and Linux are operating systems: software. The CPU maker and the OS are separate choices.
+
+## Chapter 2: Unix, GNU, Linux and distributions
+
+### 2.1 Unix
+
+**Unix** is an operating-system family that originated at AT&T Bell Labs in the 1970s. Unix popularised ideas such as multiuser operation, multitasking, hierarchical filesystems, permissions and powerful command-line tools.
+
+Linux follows many Unix design principles and is commonly described as **Unix-like**. Linux is not simply another name for Unix, and the Linux kernel is not the original Unix kernel.
+
+### 2.2 Linux
+
+Linux technically refers to the open-source kernel created by Linus Torvalds, first released in 1991. In everyday conversation, people often say "Linux" to mean a complete operating system built around the Linux kernel, such as Ubuntu.
+
+### 2.3 Windows
+
+Windows is an operating system developed by Microsoft. Modern Windows versions use the Windows NT kernel. Windows and Linux both manage hardware, processes, memory, files and networking, but they have different kernels, system architecture, tools and administration conventions.
+
+### 2.4 GNU
+
+**GNU** stands for "GNU's Not Unix." It is a free-software project started by Richard Stallman in 1983. The project developed many tools commonly used in Linux distributions. Examples include:
+
+- **Bash**: a command-line shell.
+- **GNU Coreutils**: utilities such as `ls`, `cp`, `mv`, `rm` and `cat`.
+- **GCC** (GNU Compiler Collection): a compiler collection.
+- **GDB** (GNU Debugger): a debugger.
+- **GNU Make**: a build automation tool.
+
+GNU is not the Linux kernel. It provides many user-space tools and utilities. (**User space** is everything that runs outside the kernel: your programs and these tools.)
+
+### 2.5 Linux distributions
+
+A **Linux distribution (distro)** is a packaged operating system built around the Linux kernel. A distribution combines the kernel with system tools, libraries, package management, services, configuration and often a desktop environment and applications.
+
+Ubuntu is a Linux distribution. Other examples include Debian, Fedora, Red Hat Enterprise Linux (RHEL) and Arch Linux.
+
+Some relationships:
+
+- Ubuntu is based on Debian.
+- Fedora is a community distribution sponsored by Red Hat; it is not simply another name for RHEL.
+- RHEL is an enterprise-focused distribution.
+- Different distributions can use different Linux kernel versions and configurations. They all use the Linux kernel family, but they do not necessarily run the same exact kernel version.
+
+A simplified picture of a complete distribution, for example Ubuntu:
+
+```mermaid
+flowchart TD
+  subgraph D["Complete distribution, for example Ubuntu"]
+    direction TB
+    G["Optional desktop environment and applications"]
+    P["Package manager (Ubuntu uses APT)"]
+    I["Init/service management and other system services (systemd)"]
+    L["System libraries and utilities (many GNU components)"]
+    K["Linux kernel"]
+    G ~~~ P ~~~ I ~~~ L ~~~ K
+  end
+```
+
+The components work together; this is a conceptual grouping, not a strict execution sequence.
+
+How the three distros you'll meet most compare (added from an earlier question on 25 Dec):
+
+| | Debian | Ubuntu | Fedora |
+| --- | --- | --- | --- |
+| Made by | A volunteer community | Canonical, based on Debian | A community sponsored by Red Hat |
+| Release pace | Slow, about every 2 years | Every 6 months; LTS (long-term support) every 2 years, 5 years of support | Every 6 months, about 13 months of support |
+| Package tool | `apt` (`.deb` packages) | `apt`, plus `snap` | `dnf` (`.rpm` packages) |
+| Family | Debian | Debian | Red Hat (RHEL, Rocky, close to Amazon Linux) |
+
+### 2.6 Ubuntu
+
+Ubuntu is a Linux distribution developed by Canonical. It includes the Linux kernel, system utilities, libraries, package management and other software. Desktop editions also include a graphical desktop environment.
+
+Ubuntu is not the Linux kernel itself. The kernel is one important component of Ubuntu.
+
+Useful commands to identify the distribution and kernel:
+
+```bash
+cat /etc/os-release   # Shows information about the Linux distribution.
+uname -r              # Shows the running Linux kernel release/version.
+uname -a              # Shows broader kernel and system information.
+```
+
+### Interview questions
+
+**Q: What is the difference between Linux and Ubuntu?**
+
+A: Linux is the kernel, created by Linus Torvalds in 1991. Ubuntu is a full distribution built around that kernel: GNU tools and libraries, systemd, the APT package manager and, on desktops, a graphical environment. `uname -r` shows the kernel version; `cat /etc/os-release` shows the distribution.
+
+**Q: Is Linux Unix?**
+
+A: No. Linux is Unix-like: it follows Unix ideas (multiple users, multitasking, one file tree, permissions, small command-line tools), but its kernel was written separately and isn't the original Unix code.
+
+**Q: What does GNU have to do with Linux?**
+
+A: GNU, started by Richard Stallman in 1983, wrote many of the tools a Linux system uses: Bash, Coreutils (`ls`, `cp`, `cat`), GCC, GDB and Make. Linux supplies the kernel; GNU supplies much of the user space.
+
+**Q: Why might two servers both "running Linux" behave differently?**
+
+A: They can be different distributions (Ubuntu vs RHEL) with different package managers, configuration paths and default tools, and different kernel versions and settings. Always check `cat /etc/os-release` and `uname -r` first.
+
+## Chapter 3: Terminal, shell and Bash
+
+### 3.1 Three different things
+
+- A **terminal emulator** is an application/window that lets you interact with a shell by typing commands and viewing text output. The terminal is the interface; it is not itself the shell.
+- A **shell** is a program that reads commands, interprets shell syntax and starts programs. Examples include Bash, Zsh, Fish and Dash.
+- **Bash** means "Bourne Again SHell." It is a shell developed by the GNU project. Bash supports command execution, variables, conditions, loops, functions, pipes, redirection and shell scripts.
+
+Example Bash script:
+
+```bash
+#!/bin/bash
+name="Himanshu"
+echo "Hello $name"
+```
+
+The first line, `#!/bin/bash`, is the **shebang**: it tells the system which program should run the file. `name="Himanshu"` sets a variable (no spaces around `=`), and `$name` reads it.
+
+### 3.2 What happens when you type a command
+
+1. The terminal passes the input to the shell.
+2. The shell interprets the command and its arguments.
+3. The shell runs a built-in command or starts an external program.
+4. The program may request services from the OS/kernel through system calls.
+5. Output is sent back to the terminal.
+
+Example: for `ls`, Bash typically finds and runs the `ls` executable (commonly provided by GNU Coreutils on Ubuntu). The `ls` program asks the OS for directory information and prints the result.
+
+### 3.3 Built-ins and external programs
+
+Not every command is an external program:
+
+- `cd` is usually a shell built-in because it must change the shell's own current directory.
+- `mkdir` and `touch` are normally external programs on Ubuntu.
+
+(Added: `type cd` and `type mkdir` show which is which. A separate program couldn't run `cd` for you, because a child process can't change its parent shell's directory.)
+
+### Interview questions
+
+**Q: What is the difference between a terminal and a shell?**
+
+A: The terminal is the window that shows text and takes your typing. The shell is the program inside it that interprets commands and starts programs. Bash, Zsh and Fish are shells; GNOME Terminal is a terminal.
+
+**Q: Why is `cd` a shell built-in?**
+
+A: It must change the shell's own current directory. An external program runs as a separate process and can only change its own directory, which would vanish as soon as it exited.
+
+**Q: What happens when you run `ls`?**
+
+A: The terminal hands the line to Bash; Bash parses it, finds the `ls` executable and starts it as a process; `ls` asks the kernel for the directory's contents through system calls; the output goes back to the terminal.
+
+## Chapter 4: The file system and moving around
+
+### 4.1 One tree
+
+Linux uses a hierarchical filesystem tree. `/` is the root directory, the top of the filesystem hierarchy. It is different from `/root`, which is normally the home directory of the root administrator account.
+
+Common directories:
+
+| Directory | What it holds |
+| --- | --- |
+| `/` | Top of the filesystem hierarchy |
+| `/home` | Home directories for regular users, for example `/home/himanshu` |
+| `/root` | Root user's home directory |
+| `/etc` | System-wide configuration files |
+| `/var` | Variable data such as logs, caches and spool data |
+| `/tmp` | Temporary files |
+| `/boot` | Files needed for booting |
+| `/usr` | Many user applications, libraries and shared resources |
+| `/bin` | Essential user commands; on many modern Ubuntu systems this is a link into `/usr/bin` |
+| `/dev` | Device files representing devices and kernel interfaces |
+| `/mnt` | A conventional mount point for temporarily mounted filesystems |
+| `/opt` | Optional/add-on application software |
+
+### 4.2 Path symbols
+
+| Symbol | Meaning |
+| --- | --- |
+| `/` | Filesystem root when used at the beginning of a path |
+| `.` | Current directory |
+| `..` | Parent directory (one level up) |
+| `~` | Current user's home directory |
+
+**Absolute path**: starts from `/`. Example:
+
+```bash
+cd /home/himanshu/devops/scripts
+```
+
+**Relative path**: interpreted from the current directory. If the current directory is `/home/himanshu/devops/linux`:
+
+```bash
+cd ../scripts
+```
+
+This goes up to `/home/himanshu/devops` and then enters `scripts`.
+
+### 4.3 Navigation commands
+
+```bash
+pwd       # Print the current working directory (usually as an absolute path).
+ls        # List directory contents.
+ls -la    # Show detailed listing, including hidden entries.
+cd DIR    # Change directory.
+cd ..     # Move to parent directory.
+cd ~      # Move to the current user's home directory.
+```
+
+### Interview questions
+
+**Q: What is the difference between `/` and `/root`?**
+
+A: `/` is the root of the whole file tree, the folder everything else is inside. `/root` is just the home folder of the root (administrator) user.
+
+**Q: Absolute vs relative path?**
+
+A: An absolute path starts at `/` and means the same thing from anywhere (`/home/himanshu/devops/scripts`). A relative path starts from where you are now (`../scripts`). Scripts and services should use absolute paths, because their current directory isn't always what you expect.
+
+**Q: Where would you look for a service's configuration and its logs?**
+
+A: Configuration usually lives under `/etc` (for example `/etc/nginx/`), and logs under `/var/log` or in the systemd journal (`journalctl -u <service>`).
+
+## Chapter 5: Files, users and permissions
+
+### 5.1 Reading `ls -l`
+
+A detailed listing such as:
+
+```text
+-rw-r--r-- 1 himanshu himanshu 0 Dec 25 secret.txt
+```
+
+can be read as:
+
+| Part | Meaning |
+| --- | --- |
+| `-` | Regular file (`d` would indicate a directory) |
+| `rw-` | Owner permissions |
+| `r--` | Group permissions |
+| `r--` | Permissions for others |
+| `1` | Hard-link count |
+| First `himanshu` | Owner user |
+| Second `himanshu` | Owner group |
+| `0` | File size in bytes |
+| `Dec 25` | Displayed modification date/time information |
+| `secret.txt` | Filename |
+
+### 5.2 Permission letters and numbers
+
+- `r` = read.
+- `w` = write.
+- `x` = execute (for directories, `x` means the ability to search/traverse the directory).
+- `-` = permission not granted.
+
+The three permission groups are owner, group and others. Numeric permissions use read (r) = 4, write (w) = 2, execute (x) = 1 and no permission = 0. So:
+
+- `rwx` = 4 + 2 + 1 = 7.
+- `rw-` = 4 + 2 = 6.
+- `r--` = 4.
+
+Therefore:
+
+```bash
+chmod 644 secret.txt
+```
+
+means owner has read/write (6), group has read (4), and others have read (4).
+
+> ⚠️ **Note added for this guide**: 644 lets every user on the machine read the file. For a file that really holds a secret (an `.env` file, an SSH key), use `chmod 600` so only the owner can read and write it. The notes' example is correct as an explanation of 644; it just isn't the setting to use for real secrets.
+
+To add execute permission:
+
+```bash
+chmod +x script.sh
+```
+
+Then run an executable script from the current directory with:
+
+```bash
+./script.sh
+```
+
+If the script is readable, you can also ask Bash to interpret it without making it executable:
+
+```bash
+bash script.sh
+```
+
+Why permissions matter: they control who can read, modify, execute or traverse files and directories. They help protect system files and application data.
+
+Other related commands:
+
+```bash
+chmod 755 script.sh
+sudo chown user:group file.txt
+ls -l file.txt
+```
+
+`chmod 755` gives the owner read, write and execute (7) and everyone else read and execute (5). `chown` changes the owner and group, and needs `sudo` because only root may give a file away.
+
+### Interview questions
+
+**Q: What does `chmod 644` mean, and when would you use 600 instead?**
+
+A: 644 is `rw-r--r--`: the owner can read and write, the group and others can only read. Use it for normal files. Use 600 (`rw-------`) for secrets such as `.env` files and private keys, so no other user can read them.
+
+**Q: What does `x` mean on a directory?**
+
+A: Permission to enter and pass through it (search/traverse). Without `x`, you can't `cd` into the directory or reach files inside it, even if you know their names.
+
+**Q: Why does `./script.sh` fail with "Permission denied", but `bash script.sh` works?**
+
+A: `./script.sh` asks the kernel to execute the file, which needs the `x` bit. `bash script.sh` runs Bash and only asks Bash to read the file, which needs only `r`. Fix it with `chmod +x script.sh`.
+
+## Chapter 6: Processes, threads, CPU and scheduling
+
+The [processes and threads topic](/topic/processes-threads/?read) goes deeper on this chapter, with diagrams and code.
+
+### 6.1 Program vs process
+
+A **program** is stored code, such as `app.js` or the Node.js executable. A **process** is an instance of a program that is currently running.
+
+When you run:
+
+```bash
+node app.js
+```
+
+Linux starts a process for the Node.js program. A process generally has its own virtual address space and OS-managed resources.
+
+### 6.2 PID
+
+**PID** means Process ID. The OS assigns a process identifier so it can identify and manage that process. PIDs are unique among currently existing processes in the relevant PID namespace, but a PID can be reused after a process exits. (A **namespace** is a Linux feature that gives a group of processes their own view of a resource; containers use a PID namespace, which is why the main process inside a container is often PID 1.)
+
+### 6.3 Threads
+
+A **thread** is an execution unit within a process and is schedulable by the OS. A process has at least one thread and can have multiple threads.
+
+```mermaid
+flowchart TB
+  subgraph P["One process (PID 4120)"]
+    SH["Shared by all its threads:<br/>virtual address space (heap, global data),<br/>open file descriptors"]
+    T1["Thread 1<br/>own stack, registers,<br/>program counter, TID"]
+    T2["Thread 2<br/>own stack, registers,<br/>program counter, TID"]
+    T1 --- SH
+    T2 --- SH
+  end
+```
+
+Threads belonging to the same process generally share:
+
+- The process's virtual address space, including heap and global data.
+- Many process resources, such as open file descriptors.
+
+Each thread has its own:
+
+- Stack.
+- CPU register state and instruction pointer/program counter.
+- Scheduling/execution state.
+- Thread identifier (TID).
+
+Threads are not necessarily permanently bound to CPU cores. The OS scheduler decides which eligible thread runs on which logical CPU, subject to affinity and other constraints.
+
+### 6.4 Process vs thread
+
+- A process is a running program with its own resource context and address space.
+- A thread is an execution path within a process.
+- Threads in one process can share memory, which supports efficient communication but requires synchronization to avoid data races.
+- A process generally provides stronger memory isolation from other processes.
+
+If a thread exits or fails in a recoverable way, other threads may continue. However, a fatal error such as certain segmentation faults can terminate the entire process and all its threads.
+
+**Node.js note**: Node.js `worker_threads` provide separate JavaScript execution environments (isolates). Ordinary JavaScript objects are not automatically shared between workers. Workers can communicate by messaging or use explicitly shared memory such as `SharedArrayBuffer`.
+
+### 6.5 CPU cores and hardware threads
+
+A **CPU core** is a physical execution core. Some processors support **simultaneous multithreading (SMT)**, which may expose more than one hardware thread (logical CPU) per physical core. Intel has used the name Hyper-Threading for its SMT implementation on supported processors. Not every CPU core supports two hardware threads.
+
+Do not confuse:
+
+- **Application/OS thread**: a thread created by a program and scheduled by the OS.
+- **Hardware thread/logical CPU**: an execution context exposed by a CPU core to the OS.
+
+An application thread is not the same thing as a hardware thread and is not permanently assigned to one core.
+
+The OS scheduler selects runnable threads and assigns them CPU time. If enough logical CPUs are available, multiple threads can execute at the same time. If there are more runnable threads than logical CPUs, they take turns.
+
+(Added example: the Ryzen 5 3550H has 4 cores with SMT, so `nproc` reports 8 logical CPUs.)
+
+### 6.6 CPU, RAM, CPU-bound and I/O-bound work
+
+The CPU executes instructions. A process/thread that performs many calculations can use a lot of CPU time.
+
+RAM is temporary working memory. Programs and their data use RAM while running. The OS manages memory allocation and mapping; it does not usually give every process a fixed CPU percentage or a fixed physical RAM amount automatically.
+
+A process showing 95% CPU usage is using substantial CPU execution capacity. The exact interpretation depends on the tool and its reporting convention. On systems with multiple cores, a process's percentage can be reported relative to one core or relative to the whole machine, depending on the tool. (Added: by default, Linux `top` counts 100% as one full logical CPU, so a busy process on 8 logical CPUs can show up to 800%.)
+
+High CPU usage may be caused by:
+
+- Heavy calculations or compilation.
+- A tight loop or inefficient code.
+- High request volume.
+- Large data processing.
+- Excessive retries or busy-waiting.
+
+An API request waiting for a network response is generally I/O-bound; while it waits, it usually does not need to continuously occupy a CPU core. A tight retry loop without suitable waiting/backoff can waste CPU. Processing a large response can also be CPU-intensive.
+
+| | CPU-bound | I/O-bound |
+| --- | --- | --- |
+| Limited by | The amount of computation and available CPU capacity | Waiting for input/output: network responses, disk reads, database calls |
+| Example | Calculating millions of values, compiling or minifying code | Sending an API request and waiting for the response |
+| Helped by | More or faster cores | Doing other work while waiting (async I/O, more concurrency) |
+
+A program can use high CPU while using relatively little RAM. CPU utilization and memory usage measure different resources. Artifact size on disk is also not the same as RAM usage.
+
+### 6.7 Concurrency, parallelism and context switching
+
+**Concurrency** means multiple tasks can make progress during overlapping periods. On a single CPU core, the OS can rapidly switch between runnable tasks so each makes progress, even though only one thread executes on that core at a given instant.
+
+**Parallelism** means tasks are actually executing at the same instant on different CPU cores/logical CPUs.
+
+A multicore system can support both concurrency and parallelism. Concurrency is about managing multiple tasks and their progress; parallelism is simultaneous execution.
+
+**Context switching**: when the OS switches a CPU from one thread/process to another, it saves the state of the previous execution context and restores the state of the next one.
+
+With one CPU core and two runnable processes, Linux can let both make progress by switching between them. It cannot execute both instruction streams at exactly the same instant on that one core.
+
+With four available logical CPUs, four runnable threads may execute simultaneously, but the scheduler, workload, affinity and system conditions determine actual placement and execution.
+
+### 6.8 Commands
+
+```bash
+ps aux       # Show a process listing.
+top          # Interactive, live process and resource monitor.
+pgrep node   # Find process IDs matching node.
+kill PID     # Send the default termination signal to a process.
+```
+
+(Added: the default signal is `SIGTERM`, a polite "please stop" the program can catch to clean up. `kill -9 PID` sends `SIGKILL`, which can't be caught: use it only when `SIGTERM` doesn't work.)
+
+### Interview questions
+
+**Q: What is the difference between a process and a thread?**
+
+A: A process is a running program with its own address space and resources; a thread is an execution path inside a process. Threads of one process share its memory and open files, but each has its own stack, registers and program counter. Processes are isolated from each other; threads share memory, so they are cheaper to communicate between but need synchronization to avoid data races.
+
+**Q: Concurrency vs parallelism?**
+
+A: Concurrency is tasks making progress in overlapping periods, possibly by taking turns on one core. Parallelism is tasks running at the same instant on different cores. One core can be concurrent but never parallel.
+
+**Q: What is a context switch, and why does it matter?**
+
+A: The OS saving one thread's state and restoring another's so the CPU can switch between them. It costs time, so thousands of busy threads on a few cores can spend real CPU on switching instead of work.
+
+**Q: A Node.js API shows 95% CPU. What could cause it?**
+
+A: Waiting on the network shouldn't use CPU, so look for CPU work: a tight loop or busy retry without backoff, heavy JSON parsing or processing of large responses, synchronous crypto or compression, or simply high request volume. Check with `top`, then profile the process.
+
+**Q: What is the difference between a CPU core and a hardware thread?**
+
+A: A core is a physical execution unit. With SMT (Hyper-Threading on Intel), one core exposes two hardware threads, or logical CPUs, to the OS. They share the core's resources, so two hardware threads are not as fast as two full cores.
+
+## Chapter 7: Memory: virtual memory, paging, swap and OOM
+
+### 7.1 Virtual memory
+
+Each process normally sees its own **virtual address space**. Programs use virtual addresses; the CPU's **memory-management unit (MMU)**, using **page tables** maintained by the OS, translates virtual addresses to physical memory addresses.
+
+```mermaid
+flowchart LR
+  A["Process A<br/>virtual addresses"] --> PT["Page tables<br/>(kept by the OS)"]
+  B["Process B<br/>virtual addresses"] --> PT
+  PT --> MMU["MMU in the CPU<br/>translates each address"]
+  MMU --> RAM["Physical RAM"]
+  MMU -.->|"page not in RAM"| SW["Swap on disk"]
+```
+
+Virtual address-space size is not the same as physical RAM usage. Three processes each having a 4 GB virtual address space do not necessarily require 12 GB of physical RAM. Some virtual pages may not be backed by physical RAM at that moment, may be shared, may be mapped from files, or may not have been touched.
+
+(Added: this is why `top` shows two memory numbers. `VIRT` is the size of the virtual address space; `RES`, resident memory, is what is really in RAM now. `RES` is the one to watch.)
+
+### 7.2 Paging and demand paging
+
+Memory is managed in fixed-size units called **pages** (4 KB each on most Linux systems). With **demand paging**, a page is brought into physical memory when it is needed, rather than requiring every possible page to be loaded immediately.
+
+### 7.3 Swap
+
+**Swap** is disk space that Linux can use to hold some memory pages when appropriate. Disk is much slower than RAM. Swap is one part of Linux memory management; it is not simply equivalent to extra physical RAM.
+
+### 7.4 Memory reclamation and the OOM killer
+
+When memory pressure increases, Linux may reclaim caches and other reclaimable memory. If swap is configured, it may move pages to swap. If the system cannot satisfy memory demands, the **Out-Of-Memory (OOM)** mechanism may select a process to terminate to recover memory.
+
+(Added: in containers this is the most common crash you'll debug. A container that goes over its memory limit is killed by the OOM killer, and ECS or Kubernetes reports it as `OOMKilled` or exit code 137.)
+
+Useful commands:
+
+```bash
+free -h       # Show memory and swap information in human-readable units.
+top           # Monitor memory and processes.
+ps aux        # Inspect processes.
+```
+
+### Interview questions
+
+**Q: What is virtual memory?**
+
+A: Each process gets its own private address space. The CPU's MMU translates those virtual addresses to physical RAM using page tables the OS keeps. It isolates processes from each other and lets the OS load pages only when needed, share them, or move them to swap.
+
+**Q: Three processes each have a 4 GB virtual address space. Do they need 12 GB of RAM?**
+
+A: No. Virtual size isn't physical use: many pages are never touched, some are shared (libraries), some are mapped from files and only loaded on demand. Look at resident memory (`RES` in `top`) for what is really in RAM.
+
+**Q: What is the OOM killer?**
+
+A: When Linux can't free enough memory by reclaiming caches or swapping, it picks a process and kills it to recover memory. In containers, going over the memory limit triggers it, shown as `OOMKilled` or exit code 137.
+
+**Q: Is swap just extra RAM?**
+
+A: No. It's disk space for pages the kernel moves out of RAM. Disk is far slower, so a server that swaps heavily slows down badly. Swap is a safety margin, not a replacement for enough RAM.
+
+## Chapter 8: Services: systemd, systemctl and Nginx
+
+### 8.1 Services and systemd
+
+A **service** is a program or background process that provides functionality, such as SSH, Nginx, Docker or PostgreSQL.
+
+Many Linux distributions, including Ubuntu, use **systemd** as the init system and service manager. It starts and manages system services and other units. (The **init system** is the first process the kernel starts at boot, PID 1, which starts everything else.)
+
+`systemctl` is the command-line tool used to inspect and manage systemd units.
+
+```bash
+sudo systemctl status nginx    # Show Nginx service status.
+sudo systemctl start nginx     # Start Nginx now.
+sudo systemctl stop nginx      # Stop Nginx.
+sudo systemctl restart nginx   # Restart Nginx.
+sudo systemctl enable nginx    # Configure Nginx to start automatically at boot (where supported/configured).
+sudo systemctl disable nginx   # Disable automatic startup at boot.
+```
+
+`active (running)` means systemd reports the service as active and running. It does not by itself prove that the application is healthy from a user's perspective; an HTTP check and logs may also be needed.
+
+### 8.2 Nginx
+
+**Nginx** is web server software commonly used to serve static files, act as a **reverse proxy** (receive requests from users and pass them to an app behind it), terminate TLS and load-balance traffic.
+
+Example request flow:
+
+```mermaid
+flowchart LR
+  B["Browser"] --> N["Nginx"] --> A["Node.js application"] --> D["Database"]
+```
+
+A DevOps engineer checks service status and logs when a website or service is unavailable. The [load balancer topic](/topic/load-balancer/?read) explains the load-balancing side.
+
+### Interview questions
+
+**Q: What is systemd, and what does `systemctl enable` do?**
+
+A: systemd is Ubuntu's init system and service manager, the first process started at boot, which starts and supervises services. `systemctl start` runs a service now; `systemctl enable` makes it start automatically on every boot. They are separate: a service can be running but not enabled, or enabled but stopped.
+
+**Q: `systemctl status nginx` says `active (running)`, but the website is down. What next?**
+
+A: "Running" only means the process is alive. Check that it answers: `curl -I http://localhost`. Then read the logs (`journalctl -u nginx`, `/var/log/nginx/error.log`), check it listens on the right port (`ss -tlnp`), and check what's behind it: is the Node.js app up, can it reach the database, and does the firewall or security group allow the traffic?
+
+**Q: What is a reverse proxy?**
+
+A: A server, such as Nginx, that sits in front of your application, receives the users' requests and forwards them to the app. It can serve static files, end TLS, add headers, cache, and balance load across several app instances.
+
+## Chapter 9: Command reference
+
+All the commands from the day, exactly as in the notes.
+
+### 9.1 Navigation and files
+
+```bash
+pwd                       # Print current working directory.
+ls                        # List directory contents.
+ls -la                    # Detailed listing, including hidden entries.
+cd DIR                    # Change directory.
+mkdir devops              # Create a directory.
+touch hello.txt           # Create an empty file if it does not exist; if it exists, update timestamps.
+cat file.txt              # Display file contents.
+less file.txt             # View a file page by page.
+head -n 5 file.txt        # Show the first five lines.
+tail -n 5 file.txt        # Show the last five lines.
+tail -f app.log           # Follow new log entries as they are appended.
+cp source dest            # Copy a file.
+mv old new                # Move or rename a file.
+rm file.txt               # Remove a file (use carefully).
+find /home -name '*.js'   # Find files matching a name pattern.
+grep 'error' app.log      # Search for matching text in a file.
+```
+
+### 9.2 Output, pipes and file redirection
+
+```bash
+echo "Hello"               # Print text.
+echo "Hello" > a.txt       # Write/overwrite a file using shell redirection.
+echo "More" >> a.txt       # Append to a file.
+command1 | command2        # Send command1's standard output to command2's standard input.
+echo "Hello" | tee a.txt   # Display the text and write it to a.txt.
+echo "More" | tee -a a.txt # Display the text and append it to a.txt.
+```
+
+`>` replaces the whole file; `>>` adds to the end. Mixing them up is a classic way to wipe a log or config file.
+
+### 9.3 sudo and tee
+
+```bash
+sudo COMMAND   # Run a command with elevated privileges (normally as root if permitted).
+```
+
+An important redirection detail:
+
+```bash
+sudo echo "Hello" > /etc/example.conf
+```
+
+may fail because the current shell opens the file for `>` redirection before running sudo. The shell itself is not elevated.
+
+Instead use:
+
+```bash
+echo "Hello" | sudo tee /etc/example.conf
+```
+
+For append:
+
+```bash
+echo "More" | sudo tee -a /etc/example.conf
+```
+
+Here `tee` itself runs as root, so it is allowed to write the file.
+
+### 9.4 curl, the HTTP and transfer tool
+
+```bash
+curl https://example.com           # Make an HTTP GET request by default and display the response.
+curl -I https://example.com        # Fetch response headers (HEAD request).
+curl -v https://example.com        # Show verbose connection/request details.
+curl -L https://example.com        # Follow redirects.
+curl -o page.html https://example.com   # Save response body to a file.
+curl -X POST https://api.example.com/users \
+     -H "Content-Type: application/json" \
+     -d '{"name":"Himanshu"}'      # Send a POST request with a JSON body.
+```
+
+### 9.5 Other useful commands
+
+```bash
+chmod +x script.sh       # Add execute permission.
+chmod 644 file.txt       # Owner read/write; group and others read.
+ps aux                   # List processes.
+top                      # Interactive process monitor.
+pgrep node               # Find PIDs matching node.
+df -h                    # Show filesystem disk capacity/usage.
+du -sh /var/log          # Show total size of a directory.
+free -h                  # Show RAM and swap usage.
+uname -r                 # Show Linux kernel version.
+cat /etc/os-release      # Identify the Linux distribution.
+sudo apt update          # Refresh APT package indexes on Ubuntu.
+sudo apt install nginx   # Install Nginx on Ubuntu (if repositories are configured).
+```
+
+### Interview questions
+
+**Q: Why does `sudo echo "x" > /etc/file` fail with "Permission denied"?**
+
+A: The redirection `>` is done by your own shell, which isn't root, before `sudo` runs. `sudo` only elevates `echo`. Use `echo "x" | sudo tee /etc/file` (or `tee -a` to append), so the program that writes the file runs as root.
+
+**Q: What is the difference between `>` and `>>`?**
+
+A: `>` creates or overwrites the file; `>>` appends to it. Use `>>` for logs, and double-check `>` on any file you care about.
+
+**Q: How do you see only the headers of a response, and follow redirects?**
+
+A: `curl -I` sends a HEAD request and prints the headers; `curl -L` follows redirects. `curl -v` shows the whole conversation: DNS, connection, TLS, request and response headers.
+
+**Q: `df -h` vs `du -sh`?**
+
+A: `df -h` shows how full each mounted filesystem is. `du -sh <folder>` shows how much space one folder uses. Use `df` to see that the disk is full, then `du` to find what is filling it.
+
+## Chapter 10: Practice exercise ⏳ Pending
+
+Run these commands in your Ubuntu terminal, one at a time:
+
+```bash
+mkdir linux-practice
+cd linux-practice
+touch app.log
+echo "Application started" > app.log
+echo "Database connected" >> app.log
+echo "Server running" >> app.log
+cat app.log
+tail -n 2 app.log
+echo "DevOps learning" | tee notes.txt
+ls -la
+pwd
+```
+
+What this exercise practises:
+
+- Creating and entering directories.
+- Creating files.
+- Writing and appending content.
+- Reading files.
+- Showing the last lines of a log.
+- Writing and displaying output with tee.
+- Listing files and checking the current path.
+
+When you've run it, paste what your terminal showed into your notes, and this chapter can record the real output.
+
+Stretch goals (added for this guide):
+
+1. Run `cat app.log` again after replacing one `>>` with `>`: what happened to the other lines?
+2. `chmod 600 notes.txt`, then check the permissions with `ls -l notes.txt`.
+3. Install Nginx (`sudo apt update`, `sudo apt install nginx`), check it with `sudo systemctl status nginx` and `curl -I http://localhost`, then follow its access log with `sudo tail -f /var/log/nginx/access.log` while you refresh the page.
+
+## Revision cheat sheet
+
+The notes' 15 key takeaways:
+
+1. Hardware includes the CPU, RAM and storage. The OS is software that manages those resources.
+2. The kernel is the core of an OS. Linux is the name of an open-source kernel.
+3. Ubuntu is a complete Linux distribution built around the Linux kernel.
+4. GNU provides many important free-software tools used by Linux distributions. Bash is a GNU shell.
+5. A terminal is the interface; a shell interprets commands; Bash is one kind of shell.
+6. `/` is the filesystem root. `/root` is a user's home directory for the root administrator.
+7. File permissions use read (r), write (w) and execute (x), with numeric values 4, 2 and 1.
+8. A process is a running program. A thread is an execution unit within a process.
+9. Threads in one process generally share the process's memory, but each thread has its own stack and execution state.
+10. The OS scheduler decides which runnable threads get CPU time.
+11. Concurrency means tasks make progress over overlapping periods; parallelism means actual simultaneous execution.
+12. Virtual memory gives processes virtual address spaces; it is not the same thing as physical RAM.
+13. Linux can reclaim memory, use swap and invoke the OOM mechanism under severe memory pressure.
+14. `systemctl` manages systemd services. Nginx is commonly used as a web server and reverse proxy.
+15. `sudo`, `echo`, `tee`, `curl` and `tail` are useful command-line tools for system administration and DevOps.
+
+Quick lookup:
+
+| I want to… | Command |
+| --- | --- |
+| Know which distro and kernel | `cat /etc/os-release`, `uname -r` |
+| Know where I am, see everything here | `pwd`, `ls -la` |
+| Read the end of a log, live | `tail -f app.log` |
+| Search a log | `grep 'error' app.log` |
+| Write, append, write as root | `>`, `>>`, `\| sudo tee -a file` |
+| Make a script runnable | `chmod +x script.sh` then `./script.sh` |
+| Lock a secret file | `chmod 600 file` |
+| See processes, find one, stop one | `ps aux`, `pgrep node`, `kill PID` |
+| See CPU and memory live | `top` |
+| See RAM and swap, disk, folder size | `free -h`, `df -h`, `du -sh dir` |
+| Manage a service | `sudo systemctl status/start/stop/restart/enable nginx` |
+| Test a website | `curl -I url`, `curl -v url` |
+| Install a package | `sudo apt update && sudo apt install nginx` |

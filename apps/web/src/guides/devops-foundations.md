@@ -39,6 +39,8 @@ Rule for the two weeks: do everything from the terminal, even things you could c
 
 ## Chapter 1: Files and permissions (days 1–2)
 
+> 📘 **Read alongside**: [Linux and operating system fundamentals](/?guide=linux-os-fundamentals), from your day-one notes: the kernel, distributions, the shell, permissions, processes, memory and systemd, explained in depth.
+
 ### 1.1 The file system
 
 Linux has one tree that starts at `/` (the root). There are no drive letters like `C:`. The folders you will meet most:
