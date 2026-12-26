@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-24",
+  "checked": "2026-12-26",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -92,7 +92,9 @@
     "razorpay": "Razorpay",
     "workday": "Workday",
     "halvik": "Halvik",
-    "lightspeed-systems": "Lightspeed Systems"
+    "lightspeed-systems": "Lightspeed Systems",
+    "cvs-health": "CVS Health",
+    "disney": "Disney"
   },
   "topics": {
     "ai-agent": [
@@ -2103,6 +2105,34 @@
         "url": "https://prachub.com/interview-guide/lightspeed-systems-software-engineer-interview-questions-guide-2026",
         "source": "prachub",
         "date": "2026-10-02"
+      }
+    ],
+    "feature-flags": [
+      {
+        "company": "stripe",
+        "question": "Design a Feature Flag Service with Percentage Rollouts and Allow/Block Lists",
+        "url": "https://prachub.com/interview-questions/design-a-feature-flag-service-with-percentage-rollouts-and-allow-block-lists",
+        "source": "prachub"
+      },
+      {
+        "company": "cvs-health",
+        "question": "Design a Feature-Flag Evaluation System",
+        "url": "https://prachub.com/interview-questions/design-a-feature-flag-evaluation-system",
+        "source": "prachub"
+      },
+      {
+        "company": "disney",
+        "question": "Design a frontend shopping cart and feature flags",
+        "url": "https://prachub.com/interview-questions/design-a-frontend-shopping-cart-and-feature-flags",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "amazon",
+        "question": "Design feedback and feature rollout platform",
+        "url": "https://prachub.com/interview-questions/design-feedback-and-feature-rollout-platform",
+        "source": "prachub",
+        "similar": true
       }
     ]
   }
