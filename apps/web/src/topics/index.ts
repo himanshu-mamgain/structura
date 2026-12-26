@@ -102,6 +102,7 @@ import type { StaticTopic } from './types'
 import { uberSurge } from './uber-surge'
 import { uniqueIdGenerator } from './unique-id-generator'
 import { gossipProtocol } from './gossip-protocol'
+import { featureFlags } from './feature-flags'
 import { urlShortener } from './url-shortener'
 import { vectorDatabase } from './vector-database'
 import { videoStreaming } from './video-streaming'
@@ -141,6 +142,7 @@ const BASE_TOPICS: StaticTopic[] = [
   notificationSystem,
   uniqueIdGenerator,
   gossipProtocol,
+  featureFlags,
   leaderboard,
   authentication,
   ticketBooking,

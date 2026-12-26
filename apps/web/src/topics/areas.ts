@@ -101,6 +101,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'key-value-store': 'databases',
   'leader-election': 'databases',
   'gossip-protocol': 'databases',
+  'feature-flags': 'development',
   'object-storage': 'databases',
   'distributed-file-system': 'databases',
 
