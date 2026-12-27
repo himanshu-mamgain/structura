@@ -2000,6 +2000,47 @@
   "simulator": true
  },
  {
+  "id": "distributed-tracing",
+  "title": "Distributed Tracing",
+  "blurb": "How to follow one request through many services: trace ids, spans, context headers, sampling and the waterfall",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "push-vs-pull-in-metrics-collecting-systems",
+   "primer-availability-patterns"
+  ],
+  "explanation": {
+   "summary": "A single click on \"Pay\" can touch a dozen services. When it is slow, which one is to blame? Distributed tracing gives every request a trace id, records each step as a timed span, and passes the id along every call so the spans can be joined into one tree. Because storing every span costs a lot, systems sample: they keep a small share, ideally all the slow and failing ones.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "video-conferencing",
   "title": "Video Conferencing (Zoom-style)",
   "blurb": "How live video calls work: WebRTC, signaling, SFU vs MCU vs mesh, simulcast and TURN relays",

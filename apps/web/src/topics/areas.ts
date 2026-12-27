@@ -62,6 +62,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'sales-rank': 'development',
   mint: 'development',
   'metrics-monitoring': 'development',
+  'distributed-tracing': 'development',
   'uber-surge': 'development',
 
   'web-attacks': 'development',

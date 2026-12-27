@@ -2104,6 +2104,15 @@
         "source": "prachub",
         "date": "2026-10-02"
       }
+    ],
+    "distributed-tracing": [
+      {
+        "company": "linkedin",
+        "question": "Design a company-wide monitoring system",
+        "url": "https://prachub.com/interview-questions/design-a-company-wide-monitoring-system",
+        "source": "prachub",
+        "similar": true
+      }
     ]
   }
 }
