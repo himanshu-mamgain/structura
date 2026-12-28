@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-24",
+  "checked": "2026-12-28",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -92,7 +92,8 @@
     "razorpay": "Razorpay",
     "workday": "Workday",
     "halvik": "Halvik",
-    "lightspeed-systems": "Lightspeed Systems"
+    "lightspeed-systems": "Lightspeed Systems",
+    "reuters": "Reuters"
   },
   "topics": {
     "ai-agent": [
@@ -2103,6 +2104,20 @@
         "url": "https://prachub.com/interview-guide/lightspeed-systems-software-engineer-interview-questions-guide-2026",
         "source": "prachub",
         "date": "2026-10-02"
+      }
+    ],
+    "search-engine": [
+      {
+        "company": "reuters",
+        "question": "design a web search engine pipeline",
+        "url": "https://prachub.com/interview-questions/design-a-web-search-engine-pipeline",
+        "source": "prachub"
+      },
+      {
+        "company": "clickup",
+        "question": "Design an AI-Powered Search System, Focusing on the Search Index",
+        "url": "https://prachub.com/interview-questions/design-an-ai-powered-search-system-focusing-on-the-search-index",
+        "source": "prachub"
       }
     ]
   }

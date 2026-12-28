@@ -88,6 +88,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'storage-engines', terms: ['storage engine', 'storage engines', 'write amplification', 'read amplification', 'space amplification', 'B-tree', 'B-trees', 'B-tree index'] },
   { topic: 'distributed-counter', terms: ['sharded counter', 'sharded counters', 'distributed counter', 'like counter', 'hot row', 'hot key'] },
   { topic: 'flash-sale', terms: ['flash sale', 'flash sales', 'overselling', 'oversell', 'oversold'] },
+  { topic: 'search-engine', terms: ['inverted index', 'inverted indexes', 'posting list', 'posting lists', 'BM25', 'TF-IDF', 'Elasticsearch', 'full-text search'] },
   { topic: 'top-k-trending', terms: ['count-min sketch', 'heavy hitters', 'heavy hitter', 'top-k', 'trending hashtags'] },
   { topic: 'locking', section: 'Database locks: let the data guard itself', terms: ['FOR NO KEY UPDATE', 'FOR KEY SHARE', 'row-lock levels', 'row lock levels'], exact: true, inTopic: true },
   { topic: 'locking', section: 'Table locks in Postgres: locking the whole table', terms: ['table lock', 'table locks', 'table-level lock', 'table-level locks', 'ACCESS EXCLUSIVE', 'lock_timeout'], inTopic: true },

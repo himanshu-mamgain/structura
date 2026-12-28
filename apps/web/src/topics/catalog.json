@@ -2087,6 +2087,48 @@
   "simulator": true
  },
  {
+  "id": "search-engine",
+  "title": "Search Engine: Inverted Index and Sharded Search",
+  "blurb": "How full-text search finds and ranks documents in milliseconds: the inverted index, BM25, shards and scatter-gather",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "how-do-search-engines-work",
+   "scale-distributed-searching",
+   "how-do-we-learn-elasticsearch"
+  ],
+  "explanation": {
+   "summary": "Full-text search finds documents that contain the words you typed and puts the best first. The core idea is the inverted index: a map from each word to the list of documents that contain it. A query reads a few of those lists instead of scanning every document. A ranking formula such as BM25 orders the matches. To grow past one machine, the index is split into shards, and a coordinator asks every shard for its best results and merges them.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "proximity-service",
   "title": "Proximity Service (Nearby Places)",
   "blurb": "Find places within a radius of you in milliseconds, using geohash cells instead of scanning every row",
