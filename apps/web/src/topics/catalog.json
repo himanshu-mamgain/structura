@@ -2000,6 +2000,49 @@
   "simulator": true
  },
  {
+  "id": "online-judge",
+  "title": "Online Judge (LeetCode)",
+  "blurb": "How to run strangers' code safely: a queue, locked-down sandboxes, hidden tests and a contest leaderboard",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "primer-asynchronism",
+   "scale-qmessage-distributed-asynchronous-task-queue-at-quora",
+   "how-does-docker-work",
+   "top-8-must-know-docker-concepts"
+  ],
+  "explanation": {
+   "summary": "An online judge lets people write code for a problem, runs it against hidden tests and answers Accepted, Wrong Answer, Time Limit Exceeded or another verdict. The hard part is that you run code written by strangers on your own machines. A good design saves the code and answers at once, runs it later from a queue, locks each run in a sandbox with strict limits, and keeps the hidden tests and the contest scores safe and fast.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "video-conferencing",
   "title": "Video Conferencing (Zoom-style)",
   "blurb": "How live video calls work: WebRTC, signaling, SFU vs MCU vs mesh, simulcast and TURN relays",

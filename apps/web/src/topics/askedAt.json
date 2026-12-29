@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-24",
+  "checked": "2026-12-29",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -2103,6 +2103,33 @@
         "url": "https://prachub.com/interview-guide/lightspeed-systems-software-engineer-interview-questions-guide-2026",
         "source": "prachub",
         "date": "2026-10-02"
+      }
+    ],
+    "online-judge": [
+      {
+        "company": "whatnot",
+        "question": "Design an Online Coding Judge",
+        "url": "https://prachub.com/interview-questions/design-an-online-coding-judge",
+        "source": "prachub"
+      },
+      {
+        "company": "meta",
+        "question": "Design an Online Judge and Live Comments",
+        "url": "https://prachub.com/interview-questions/design-an-online-judge-and-live-comments",
+        "source": "prachub"
+      },
+      {
+        "company": "meta",
+        "question": "Design coding platform leaderboard system",
+        "url": "https://prachub.com/interview-questions/design-coding-platform-leaderboard-system",
+        "source": "prachub"
+      },
+      {
+        "company": "meta",
+        "question": "Design an online coding platform",
+        "url": "https://prachub.com/interview-questions/design-an-online-coding-platform",
+        "source": "prachub",
+        "similar": true
       }
     ]
   }

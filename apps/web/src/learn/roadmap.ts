@@ -163,6 +163,7 @@ export const ROADMAP: RoadmapPart[] = [
     steps: [
       { id: 'cl-graph', title: 'Social graph', detail: 'Friends of friends across shards.', topic: 'social-graph' },
       { id: 'cl-exchange', title: 'A stock exchange', detail: 'Price-time priority, a single-threaded matching engine and a replayable journal.', topic: 'stock-exchange', guides: ['design-stock-exchange'] },
+      { id: 'cl-online-judge', title: 'An online judge (LeetCode)', detail: 'Running strangers\' code: a job queue, sandboxes with CPU, memory and system call limits, hidden tests and a contest leaderboard.', topic: 'online-judge', guides: ['primer-asynchronism'] },
       { id: 'cl-surge', title: 'Surge pricing', detail: 'Supply, demand and real-time pricing by area.', topic: 'uber-surge' },
       { id: 'cl-transactions', title: 'Distributed transactions', detail: 'One checkout across three services: two-phase commit, sagas, undo steps and idempotent retries.', topic: 'distributed-transactions', guides: ['orchestration-vs-choreography-microservices', 'scale-life-beyond-distributed-transactions'] },
     ],
