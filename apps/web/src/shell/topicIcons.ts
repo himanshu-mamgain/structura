@@ -52,6 +52,7 @@ const ICONS: Record<string, LucideIcon> = {
   'collaborative-editing': FilePenLine,
   'leader-election': Crown,
   'gossip-protocol': RadioTower,
+  'live-comments': MessageSquareText,
   'service-discovery': BookUser,
   locking: LockKeyhole,
   'distributed-cache': MemoryStick,

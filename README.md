@@ -73,6 +73,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Types of Queues](https://himanshu-mamgain.github.io/structura/topic/queue-types/) | Intermediate | ✓ | Amazon, Google, Pinterest +1 |  |  |  |
 | [Unique ID Generator (Snowflake)](https://himanshu-mamgain.github.io/structura/topic/unique-id-generator/) | Intermediate | ✓ | Google |  |  |  |
 | [Gossip Protocol & Failure Detection (SWIM)](https://himanshu-mamgain.github.io/structura/topic/gossip-protocol/) | Intermediate | ✓ |  |  |  |  |
+| [Live Comments (Live Video Chat)](https://himanshu-mamgain.github.io/structura/topic/live-comments/) | Intermediate | ✓ | Meta, ByteDance, Cohere |  |  |  |
 | [Video Streaming (YouTube-style)](https://himanshu-mamgain.github.io/structura/topic/video-streaming/) | Intermediate |  | Google, Meta |  |  |  |
 | [Web Crawler & Search](https://himanshu-mamgain.github.io/structura/topic/web-crawler/) | Intermediate | ✓ | Google, Meta, Microsoft +1 |  | ✓ |  |
 | [Web Push Notifications](https://himanshu-mamgain.github.io/structura/topic/web-push/) | Intermediate | ✓ | Adobe, PhonePe, Replit +1 |  |  |  |
