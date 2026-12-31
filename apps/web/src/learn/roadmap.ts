@@ -343,6 +343,17 @@ export const ROADMAP: RoadmapPart[] = [
     ],
   },
   {
+    id: 'db-cdc',
+    area: 'databases',
+    stage: 'Advanced',
+    title: 'Streaming changes out of a database',
+    why: 'Read the database log to feed search, caches and warehouses, without losing or double-counting a change.',
+    steps: [
+      { id: 'db-cdc-topic', title: 'Change data capture', detail: 'Log-based capture vs polling and triggers, replication slots, snapshots, at-least-once delivery and idempotent consumers.', topic: 'change-data-capture', guides: ['change-data-capture-key-to-leverage-real-time-data', 'delivery-semantics'] },
+      { id: 'db-cdc-practice', title: 'Stream a table into a search index', detail: 'Run Postgres, Debezium and Kafka in Docker Compose, then update, delete and replay a row and watch each event.', practice: true },
+    ],
+  },
+  {
     id: 'redis-coordination',
     area: 'databases',
     stage: 'Intermediate',

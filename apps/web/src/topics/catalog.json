@@ -3156,6 +3156,48 @@
   "simulator": true
  },
  {
+  "id": "change-data-capture",
+  "title": "Change Data Capture (CDC)",
+  "blurb": "Stream every row change from a database to search, cache and warehouse by reading its log",
+  "difficulty": "Advanced",
+  "area": "databases",
+  "guides": [
+   "change-data-capture-key-to-leverage-real-time-data",
+   "delivery-semantics",
+   "top-eventual-consistency-patterns-you-must-know"
+  ],
+  "explanation": {
+   "summary": "A shop keeps its orders in Postgres, but search, the cache and the analytics warehouse all need to know when an order changes. Change data capture reads the database's own log of changes and streams each one, in order, to everyone who needs it. The app writes only to its database. This topic compares reading the log, polling and triggers, and shows how a crash, a long outage and a lost position are handled.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "event-sourcing-cqrs",
   "title": "Event Sourcing and CQRS",
   "blurb": "Store every change as an event, and keep a separate model for reads",
