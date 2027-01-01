@@ -1,6 +1,6 @@
-# AWS EC2 Hands-On: Key Pairs, SSH, Security Groups, Purchase Options and Network Protocols
+# AWS EC2 Hands-On: Key Pairs, SSH, Security Groups, Purchase Options, Instance Types, EBS and Network Protocols
 
-This guide starts from a real first session on AWS, on 1 January 2027: create a **key pair**, launch an **EC2 instance**, and connect to it with **SSH**. It then goes deep into the three things that session raised: what a security group is, how you can pay for EC2 (On-Demand, Spot and the rest), and the network protocols underneath it all, down to reading `ss -tlnp`.
+This guide starts from a real first session on AWS, on 1 January 2027: create a **key pair**, launch an **EC2 instance**, and connect to it with **SSH**. It then goes deep into what that session raised: what a security group is, how you can pay for EC2 (On-Demand, Spot and the rest), which instance type to pick, where an instance keeps its data (EBS network storage vs the physical instance store), and the network protocols underneath it all, down to reading `ss -tlnp`.
 
 > 💡 **How to read this guide**: Everything here is about the real service, marked **☁️ Real AWS**. The session's own commands and their outputs were not recorded, so this guide shows the standard commands for each step and says so. It never invents an output and presents it as yours. Numbers that AWS can change (prices, quotas, warning times) were checked against AWS's documentation on 1 January 2027, and the pages are listed under Sources.
 
@@ -15,6 +15,8 @@ This guide starts from a real first session on AWS, on 1 January 2027: create a 
 | 4 | Read the instance's security group, then tighten SSH to your IP only | ⏳ **Pending** |
 | 5 | Run a web server, open port 80, and find it in `ss -tlnp` | ⏳ **Pending** |
 | 6 | Compare On-Demand and Spot prices for your instance type | ⏳ **Pending** |
+| 6b | Look up your instance's type, its vCPUs and memory, and its CPU credit balance in CloudWatch | ⏳ **Pending** |
+| 6c | Find the instance's EBS root volume, its type (gp3?) and DeleteOnTermination; take a snapshot | ⏳ **Pending** |
 | 7 | Stop or terminate the instance so it stops costing money | ⏳ **Pending** (do this after every practice session) |
 
 The whole path of an SSH connection, from your laptop to the instance:
@@ -35,7 +37,7 @@ flowchart LR
 **EC2 (Amazon Elastic Compute Cloud)** rents you virtual servers, called **instances**, by the second. You choose:
 
 - an **AMI (Amazon Machine Image)**: the disk image it starts from, such as Amazon Linux or Ubuntu;
-- an **instance type**: its size, such as `t3.micro` (2 vCPU, 1 GiB of memory). A **vCPU (virtual CPU)** is one thread of a real processor core;
+- an **instance type**: its size, such as `t3.micro` (2 vCPU, 1 GiB of memory; see Chapter 4). A **vCPU (virtual CPU)** is one thread of a real processor core;
 - a **VPC (Virtual Private Cloud)** and **subnet**: the private network it lives in, see the [AWS VPC topic](/?topic=aws-vpc&read);
 - a **security group**: its firewall (Chapter 2);
 - a **key pair**: how you log in (below);
@@ -218,7 +220,7 @@ Because NACLs are stateless, a reply from your server goes to the client's rando
 
 > ⚠️ **Database open to the world.** Never allow 3306 or 5432 from `0.0.0.0/0`. Use the app's security group as the source.
 
-> ⚠️ **"Timed out" after you changed the app's port.** If the app now listens on 8080, the security group must allow 8080, and the app must listen on `0.0.0.0`, not only `127.0.0.1` (check with `ss -tlnp`, Chapter 4).
+> ⚠️ **"Timed out" after you changed the app's port.** If the app now listens on 8080, the security group must allow 8080, and the app must listen on `0.0.0.0`, not only `127.0.0.1` (check with `ss -tlnp`, Chapter 6).
 
 > ⚠️ **Ping does not answer.** `ping` uses ICMP, not TCP. A security group that allows only TCP ports will drop it; add an ICMP rule if you want ping to work.
 
@@ -320,15 +322,216 @@ A: Both give up to 72% for a 1- or 3-year commitment. Reserved Instances commit 
 
 A: First, waste: idle or oversized instances (right-sizing), forgotten instances, disks and Elastic IPs. Then cover the steady base with Savings Plans, move interruptible work to Spot, and turn off dev and test environments at night.
 
-## Chapter 4: Network protocols
+## Chapter 4: EC2 instance types
 
-### 4.1 Layers, in one paragraph
+### 4.1 Reading an instance type's name
+
+An **instance type** is the size and kind of virtual machine: how many vCPUs, how much memory, what processor, and what extras. Every name follows one pattern, shown here with `m7g.xlarge`:
+
+| Part | In `m7g.xlarge` | Meaning |
+| --- | --- | --- |
+| Series (family) | `m` | What it is built for: `m` is general purpose |
+| Generation | `7` | Higher is newer, and usually better value |
+| Options | `g` | Extra letters: `g` means an AWS Graviton (Arm) processor |
+| Size | `xlarge` | After the dot: `nano`, `micro`, `small`, `medium`, `large`, `xlarge`, `2xlarge`… or `metal` for the whole physical server |
+
+In most families, each size up doubles the vCPUs and memory. In the M family, a `large` has 2 vCPU and 8 GiB, an `xlarge` 4 vCPU and 16 GiB, and a `2xlarge` 8 vCPU and 32 GiB. Price doubles the same way.
+
+The option letters you will see most (from AWS's naming page): `g` AWS Graviton, `a` AMD, `i` Intel, `d` local instance store disks, `n` extra network and EBS speed, `e` extra memory or storage, `z` high CPU frequency, `flex` a cheaper flexible variant. So `c7gn` is compute optimized, generation 7, Graviton, with extra networking.
+
+### 4.2 The families
+
+| Category | Series letters | Balance | Use it for |
+| --- | --- | --- | --- |
+| **General purpose** | `M`, `T` (burstable) | Balanced CPU and memory (M: 1 vCPU to 4 GiB) | Web and app servers, small databases, most things when unsure |
+| **Compute optimized** | `C` | More CPU per GiB (1 vCPU to 2 GiB) | Batch processing, video encoding, game servers, CPU-heavy APIs |
+| **Memory optimized** | `R`, `X`, `U`, `Z` | More memory per vCPU (R: 1 vCPU to 8 GiB; X and U much more) | Databases, in-memory caches such as Redis, big data in memory |
+| **Storage optimized** | `I`, `D`, `Im`, `Is` | Fast local disks (instance store) | High-speed databases, search indexes, data warehouses |
+| **Accelerated computing** | `P`, `G`, `Inf`, `Trn`, `F`, `VT` | GPUs or custom chips | `P` and `Trn` AI training, `G` graphics, `Inf` AI inference, `F` FPGAs, `VT` video transcoding |
+| **High performance computing** | `Hpc` | Many cores and fast networking between machines | Scientific simulations, weather models |
+
+The CPU-to-memory ratios are the usual ones for the current generations; check any exact type in the console's **Instance types** page or with `aws ec2 describe-instance-types --instance-types m7g.large`.
+
+### 4.3 Burstable instances: T and CPU credits
+
+**T instances** (`t3`, `t3a`, `t4g`, the older `t2`) are cheap because they don't give you the full CPU all the time. They give a **baseline** share and let you **burst** above it by spending **CPU credits**.
+
+- **One CPU credit** is one vCPU at 100% for one minute (or at 50% for two minutes).
+- Credits are **earned** every hour at the baseline rate, and spent whenever you use more than the baseline.
+- A `t3.micro` has 2 vCPU and earns 12 credits an hour. Its baseline is 10% per vCPU: 12 credits ÷ 2 vCPU ÷ 60 minutes = 0.1.
+
+What happens when credits run out depends on the **credit mode**:
+
+- **Standard**: the instance slowly drops to the baseline and cannot burst until it earns more. The default for T2.
+- **Unlimited**: it keeps bursting, and if its average CPU over 24 hours is above the baseline, AWS charges a flat extra rate per vCPU-hour. The default for T3, T3a and T4g.
+
+So a `t3.micro` that sits at 100% CPU all day is not cheap: in unlimited mode it runs up extra charges, and in standard mode it crawls. Watch `CPUCreditBalance` in CloudWatch. T instances suit work that is mostly idle with short spikes, like a small website, a dev server or a learning instance. For steady load, use M or C.
+
+### 4.4 Graviton (Arm) instances
+
+Types with `g` (`t4g`, `m7g`, `c7g`, `r7g`) use **AWS Graviton**, Amazon's own Arm processors. They usually cost less than the same size on Intel or AMD. The catch: software must be built for **arm64**. Most Linux packages, languages and official Docker images are, but an image built only for amd64 (x86-64) fails with `exec format error`. Build multi-platform images in CI (`docker buildx build --platform linux/amd64,linux/arm64`).
+
+### 4.5 How to choose
+
+1. Start with **general purpose** (`t3`/`t4g` for spiky and small, `m7g` or `m7i` for steady) unless you know better.
+2. Watch it for a week in CloudWatch: CPU, memory (needs the CloudWatch agent), network.
+3. CPU always high and memory low → move to **C**. Memory tight → move to **R**. Both low → a **smaller size** (this is **right-sizing**, the cheapest saving there is).
+4. Need local, very fast disk → **I** or a type with `d`. Need a GPU → **G** or **P**.
+5. Prefer the newest generation and Graviton where your software runs on Arm.
+
+Changing type is simple for EBS-backed instances: stop the instance, **Actions → Instance settings → Change instance type**, start it again. The public IP changes unless you use an Elastic IP.
+
+### Interview questions
+
+**Q: What are the EC2 instance families?**
+
+A: General purpose (M, and T for burstable), compute optimized (C), memory optimized (R, X), storage optimized (I, D), accelerated computing (P and G with GPUs, Inf and Trn with AWS's AI chips) and HPC (Hpc). I start with general purpose and move to C, R or I when monitoring shows CPU, memory or disk is the limit.
+
+**Q: What does `m7g.xlarge` mean?**
+
+A: Series `m` (general purpose), generation `7`, option `g` (Graviton Arm processor), size `xlarge` (4 vCPU and 16 GiB in the M family). Each size up doubles vCPUs, memory and price.
+
+**Q: What are burstable instances, and when are they a bad choice?**
+
+A: T instances earn CPU credits at a baseline (10% per vCPU for a `t3.micro`) and spend them to burst above it. They are cheap for spiky, mostly idle work. For steady high CPU they are bad: in standard mode they are throttled to the baseline when credits run out, and in unlimited mode (the default for T3 and T4g) they are charged extra. Use M or C then.
+
+**Q: Why might an app fail on a Graviton instance?**
+
+A: Graviton is Arm (arm64). A binary or Docker image built only for amd64 fails with `exec format error`. The fix is to build for arm64 too, for example a multi-platform image with `docker buildx`.
+
+## Chapter 5: Storage: EBS and instance store
+
+### 5.1 Three kinds of storage on AWS
+
+| Kind | AWS service | What you get | Like |
+| --- | --- | --- | --- |
+| **Block storage** | **EBS** (Elastic Block Store) | A raw disk for one instance; you put a filesystem on it | A hard disk or SSD in a PC |
+| **File storage** | **EFS** (Elastic File System) | A shared folder many instances mount at once (NFS, the Network File System protocol) | A network drive in an office |
+| **Object storage** | **S3** (Simple Storage Service) | Files ("objects") read and written over HTTP with an API | Google Drive for programs |
+
+**Block** means the operating system reads and writes the disk in fixed-size blocks at any position, which is what filesystems and databases need.
+
+### 5.2 What EBS is, and how it works underneath
+
+An **EBS volume** is a virtual disk that lives **on AWS's storage servers, not inside the machine** that runs your instance. Your instance reaches it over AWS's network; the operating system sees an ordinary disk, such as `/dev/nvme1n1`. This is what **network storage** means.
+
+Because the disk is separate from the host:
+
+- **Data survives a stop.** Stop the instance and start it again (often on a different physical host) and the volume comes back with it.
+- **You can move it**: detach a volume and attach it to another instance in the same Availability Zone, for example to rescue the disk of an instance you can no longer log in to.
+- **It is copied for you**: AWS replicates each volume inside its Availability Zone, so one failed physical drive doesn't lose your data.
+- **You can change it live**: grow the size, change the type or raise the speed while it is in use (Elastic Volumes).
+- **You can snapshot it** (5.4).
+
+The limits of that design:
+
+- **One Availability Zone.** A volume can attach only to instances in its own AZ. To move it to another AZ or Region, snapshot it and create a new volume from the snapshot.
+- **Usually one instance at a time.** Only io1 and io2 support Multi-Attach, and then only for software built to share a disk.
+- **A little network latency**, which local disks don't have.
+- **Root volume deleted on terminate.** By default the root volume has `DeleteOnTermination` set, so terminating the instance deletes it. Extra data volumes are kept unless you set it.
+
+### 5.3 Instance store: the physical disk
+
+An **instance store** is different: disks **physically attached to the host computer** your instance runs on. They are very fast (no network in between) and included in the price of types that have them (names with `d`, such as `m7gd`, and the `I` family). But they are **temporary**. From AWS's documentation:
+
+| Event | Instance store data |
+| --- | --- |
+| Reboot | Persists |
+| Stop, hibernate or terminate | Does **not** persist: every block is cryptographically erased |
+| The physical disk fails | The data on it is lost |
+
+So instance store is for **caches, buffers, scratch space and copies** you can rebuild, never for the only copy of anything.
+
+| | EBS (network) | Instance store (physical) |
+| --- | --- | --- |
+| Where it lives | Storage servers in the same AZ | Inside the host computer |
+| After a stop | Data kept | Data erased |
+| Move to another instance | Detach and attach (same AZ) | Not possible |
+| Snapshots | Yes, to S3 | No |
+| Speed | Fast; set by volume type and size | Fastest, lowest latency |
+| Cost | Paid per GB-month (and for extra IOPS on some types) | Included with the instance type |
+| Use for | Root disks, databases, anything you keep | Cache, temporary files, data copied from elsewhere |
+
+### 5.4 EBS volume types
+
+Checked against AWS's documentation on 1 January 2027. **IOPS** (input/output operations per second) measures how many small reads and writes a disk does each second; **throughput** (MiB/s) measures how much data per second it moves.
+
+| Type | Disk | Size | Max IOPS | Max throughput | Use it for |
+| --- | --- | --- | --- | --- | --- |
+| **gp3** | SSD | 1 GiB – 64 TiB | 80,000 | 2,000 MiB/s | The default: root disks, most apps and databases |
+| gp2 | SSD | 1 GiB – 16 TiB | 16,000 | 250 MiB/s | Older default; move to gp3 |
+| **io2** (Block Express) | SSD | 4 GiB – 64 TiB | 256,000 | 4,000 MiB/s | Critical databases; 99.999% durability |
+| io1 | SSD | 4 GiB – 16 TiB | 64,000 | 1,000 MiB/s | Older provisioned-IOPS type |
+| **st1** | HDD | 125 GiB – 16 TiB | 500 | 500 MiB/s | Big sequential reads: logs, data processing |
+| **sc1** | HDD | 125 GiB – 16 TiB | 250 | 250 MiB/s | Cold data read rarely, the cheapest |
+
+**gp3 vs gp2, worked example.** gp3 always includes a baseline of **3,000 IOPS and 125 MiB/s**, whatever its size, and you can pay for more (up to 500 IOPS per GiB). gp2's speed grows with size: **3 IOPS per GiB**, at least 100, at most 16,000 (reached at 5,334 GiB). A 100 GiB gp2 volume gets 100 × 3 = **300 IOPS** baseline (it can burst to 3,000 for a while on I/O credits); a 100 GiB gp3 volume gets **3,000 IOPS**, ten times more, and gp3 usually costs less per GB. That is why gp3 is the default choice, and gp2 volumes can be changed to gp3 live.
+
+### 5.5 Snapshots
+
+A **snapshot** is a backup of a volume at one moment, stored by AWS in S3 (you don't see it in your buckets). Snapshots are **incremental**: the first copies the used blocks, and each later one stores only the blocks that changed, so daily snapshots stay cheap.
+
+From a snapshot you can create a new volume, in any AZ of the Region; copy it to another Region (disaster recovery); or make an **AMI** (Amazon Machine Image) to launch identical instances. **Amazon Data Lifecycle Manager** or **AWS Backup** take and delete them on a schedule.
+
+For a consistent snapshot of a busy database, pause writes or use the database's own backup; otherwise the snapshot is like pulling the power cable mid-write.
+
+### 5.6 Using a new volume
+
+These are the standard commands for attaching an extra, empty data volume to a Linux instance; they were not run in this session. Create the volume in the **same AZ**, attach it in the console, then on the instance:
+
+```bash
+lsblk                              # find the new disk, e.g. nvme1n1, with no mount point
+sudo file -s /dev/nvme1n1          # "data" means empty: no filesystem yet
+sudo mkfs -t xfs /dev/nvme1n1      # make a filesystem (erases the disk: only on a NEW volume)
+sudo mkdir /data
+sudo mount /dev/nvme1n1 /data
+df -h /data                        # check its size
+sudo blkid /dev/nvme1n1            # get its UUID for /etc/fstab
+```
+
+To mount it at every boot, add a line to `/etc/fstab` using the UUID (device names like `nvme1n1` can change between boots), with `nofail` so the instance still boots if the volume is missing:
+
+```text
+UUID=<the UUID from blkid>  /data  xfs  defaults,nofail  0  2
+```
+
+Test it with `sudo umount /data && sudo mount -a`: an error here is much better than an instance that doesn't boot.
+
+**Growing a full disk:** change the volume's size in the console (**Modify volume**), then grow the partition and the filesystem on the instance, for example `sudo growpart /dev/nvme0n1 1` and then `sudo xfs_growfs -d /` (XFS, used by Amazon Linux) or `sudo resize2fs /dev/nvme0n1p1` (ext4, used by Ubuntu). You can grow a volume but never shrink it.
+
+> ⚠️ **Encryption**: turn on EBS encryption by default for your account in each Region (EC2 → Settings). Encrypted volumes use KMS keys (AWS Key Management Service), cost nothing extra, and their snapshots are encrypted too.
+
+### Interview questions
+
+**Q: What is EBS, and how is it different from instance store?**
+
+A: EBS is network block storage: a virtual disk on AWS's storage servers that the instance reaches over the network. It survives stops, can be detached and attached to another instance in the same AZ, can be resized and snapshotted, and is replicated inside its AZ. Instance store is the host's physical local disk: faster and included in the price, but erased when the instance stops, hibernates or terminates. I keep data on EBS and use instance store only for caches and scratch space.
+
+**Q: Can you attach an EBS volume to an instance in another Availability Zone?**
+
+A: No, a volume works only in its own AZ. Take a snapshot, create a new volume from it in the other AZ (or copy the snapshot to another Region first), and attach that.
+
+**Q: gp2 or gp3?**
+
+A: gp3. It gives 3,000 IOPS and 125 MiB/s at any size, lets you buy more IOPS and throughput separately from size, and usually costs less per GB. gp2's IOPS grow with size at 3 per GiB, so a 100 GiB gp2 volume has only 300 baseline IOPS. You can change gp2 to gp3 live.
+
+**Q: What happens to the EBS volumes when you terminate an instance?**
+
+A: The root volume is deleted by default (`DeleteOnTermination` is true for it); extra volumes attached later are kept by default. Check the flag before terminating anything that holds data, and keep snapshots.
+
+**Q: The disk on your instance is full. What do you do?**
+
+A: Free space first if it is logs or old files (`du -sh /var/* | sort -h`). If it really needs more, modify the EBS volume to a larger size (no downtime), then grow the partition with `growpart` and the filesystem with `xfs_growfs` or `resize2fs`. Then add an alarm on disk use so it doesn't surprise you again.
+
+## Chapter 6: Network protocols
+
+### 6.1 Layers, in one paragraph
 
 Networks are described in **layers**, each using the one below. The [OSI model topic](/?topic=osi-model&read) goes through all seven. The four you use daily: the **network layer** moves packets between machines by IP address (IP, Internet Protocol); the **transport layer** gets data to the right program on that machine, by **port number** (TCP or UDP); **TLS (Transport Layer Security)** encrypts what rides on top; and the **application layer** is the protocol the program speaks (HTTP, SSH, DNS).
 
 A **port** is a number from 0 to 65535 that says which program on a machine a connection is for. One server can run a web server on 443 and SSH on 22 at the same IP address.
 
-### 4.2 TCP
+### 6.2 TCP
 
 **TCP (Transmission Control Protocol)** gives a reliable, ordered stream of bytes between two programs. It:
 
@@ -341,7 +544,7 @@ The handshake explains two errors from Chapter 1. If the `SYN` gets no answer (a
 
 The cost: the handshake adds one round trip before any data, and a lost packet holds up everything after it until it is sent again.
 
-### 4.3 UDP
+### 6.3 UDP
 
 **UDP (User Datagram Protocol)** sends single messages (datagrams) with no connection, no ordering and no resending. It is faster and simpler, and the program decides what to do about loss. It suits DNS lookups (one small question, one small answer), video and voice calls (a late packet is useless), games and metrics.
 
@@ -352,7 +555,7 @@ The cost: the handshake adds one round trip before any data, and a lost packet h
 | Speed | Slower to start, steady | Fast, no setup |
 | Used by | HTTP/1.1 and HTTP/2, SSH, databases, email | DNS, video calls, games, NTP; also QUIC (HTTP/3), which adds its own reliability on top |
 
-### 4.4 Protocols and their ports
+### 6.4 Protocols and their ports
 
 | Protocol | Full name | Port | Transport | What it does |
 | --- | --- | --- | --- | --- |
@@ -370,11 +573,11 @@ The cost: the handshake adds one round trip before any data, and a lost packet h
 
 Ports 0–1023 are **well-known ports**; on Linux only root may listen on them, which is why apps often listen on 3000 or 8080 and a load balancer or Nginx takes 80 and 443.
 
-### 4.5 TLS and HTTPS
+### 6.5 TLS and HTTPS
 
 **TLS (Transport Layer Security)** encrypts a TCP connection and proves the server is who it claims to be. After the TCP handshake, a **TLS handshake** runs: the server sends its **certificate** (its public key, signed by a **certificate authority** your browser trusts), the two sides agree on a secret key, and from then on everything is encrypted. HTTPS is simply HTTP inside TLS. On AWS, the **ACM (AWS Certificate Manager)** gives free certificates for load balancers, so the load balancer does the TLS work ("TLS termination") and talks to your instances over the private network.
 
-### 4.6 Reading `ss -tlnp`
+### 6.6 Reading `ss -tlnp`
 
 `ss` (socket statistics) lists network connections and listening ports; it replaced the older `netstat`. `ss -tlnp` is the one command to answer "what is listening on this machine, and which program is it?":
 
@@ -449,6 +652,12 @@ A: DNS turns the name into an IP address (usually over UDP 53). The browser open
 | Pay the least for interruptible work | Spot: up to 90% off, 2-minute warning |
 | Pay less for steady work | Savings Plans or Reserved Instances: up to 72% off, 1 or 3 years |
 | See the Spot warning | `…/latest/meta-data/spot/instance-action` (404 = none coming) |
+| Read an instance type | `m7g.xlarge` = general purpose, gen 7, Graviton, 4 vCPU |
+| Know T instances | Cheap with CPU credits; bad for steady 100% CPU |
+| Pick a default disk | gp3: 3,000 IOPS and 125 MiB/s at any size |
+| Remember EBS vs instance store | EBS survives a stop (same AZ only); instance store is erased on stop |
+| Find and mount a new disk | `lsblk`, `sudo mkfs -t xfs /dev/nvme1n1`, `sudo mount … /data` |
+| Grow a full disk | Modify volume, then `sudo growpart …` and `sudo xfs_growfs -d /` |
 | See what listens | `sudo ss -tlnp` (`-u` for UDP) |
 | Tell network from app problems | Timed out = dropped on the way; refused = nothing listening |
 | Remember the key ports | 22 SSH, 80 HTTP, 443 HTTPS, 53 DNS, 5432 PostgreSQL, 3306 MySQL |
@@ -456,7 +665,7 @@ A: DNS turns the name into an IP address (usually over UDP 53). The browser open
 ## Related topics
 
 - [AWS VPC](/?topic=aws-vpc&read): subnets, route tables, gateways and NACLs.
-- [OSI model](/?topic=osi-model&read): the seven layers behind Chapter 4.
+- [OSI model](/?topic=osi-model&read): the seven layers behind Chapter 6.
 - [AWS basics](/?topic=aws-basics&read) and [AWS IAM](/?topic=aws-iam&read): Regions, accounts, roles.
 - [Application Load Balancer](/?topic=aws-alb&read): the front door in the Chapter 2 example.
 - [Scaling on AWS](/?topic=scaling-aws&read): Auto Scaling groups, where Spot and On-Demand mix.
@@ -471,3 +680,7 @@ Checked on 1 January 2027:
 - [Spot Instance interruption notices](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html)
 - [Security groups for your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html) and [security group rules](https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html)
 - [Amazon VPC quotas](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html)
+- [Amazon EC2 instance type naming conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
+- [Key concepts for burstable performance instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html) (credits, baseline, default modes)
+- [Amazon EBS volume types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) and [General Purpose SSD volumes](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html)
+- [Data persistence for instance store volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html)
