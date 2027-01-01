@@ -135,6 +135,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'google-maps': 'development',
   'bloom-filter': 'databases',
   'top-k-trending': 'development',
+  'search-engine': 'development',
   'log-aggregation': 'infra',
   'flash-sale': 'development',
   'distributed-counter': 'development',

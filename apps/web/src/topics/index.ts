@@ -95,6 +95,7 @@ import { terraformModules } from './terraform-modules'
 import { terraformState } from './terraform-state'
 import { scalingAws } from './scaling-aws'
 import { searchAutocomplete } from './search-autocomplete'
+import { searchEngine } from './search-engine'
 import { socialGraph } from './social-graph'
 import { stockExchange } from './stock-exchange'
 import { ticketBooking } from './ticket-booking'
@@ -160,6 +161,7 @@ const BASE_TOPICS: StaticTopic[] = [
   onlineJudge,
   videoConferencing,
   searchAutocomplete,
+  searchEngine,
   proximityService,
   videoStreaming,
   metricsMonitoring,

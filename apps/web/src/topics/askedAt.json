@@ -93,6 +93,7 @@
     "workday": "Workday",
     "halvik": "Halvik",
     "lightspeed-systems": "Lightspeed Systems",
+    "reuters": "Reuters",
     "cohere": "Cohere"
   },
   "topics": {
@@ -2104,6 +2105,20 @@
         "url": "https://prachub.com/interview-guide/lightspeed-systems-software-engineer-interview-questions-guide-2026",
         "source": "prachub",
         "date": "2026-10-02"
+      }
+    ],
+    "search-engine": [
+      {
+        "company": "reuters",
+        "question": "design a web search engine pipeline",
+        "url": "https://prachub.com/interview-questions/design-a-web-search-engine-pipeline",
+        "source": "prachub"
+      },
+      {
+        "company": "clickup",
+        "question": "Design an AI-Powered Search System, Focusing on the Search Index",
+        "url": "https://prachub.com/interview-questions/design-an-ai-powered-search-system-focusing-on-the-search-index",
+        "source": "prachub"
       }
     ],
     "online-judge": [

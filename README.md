@@ -70,6 +70,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Distributed File System (HDFS and GFS)](https://himanshu-mamgain.github.io/structura/topic/distributed-file-system/) | Intermediate |  | Databricks |  |  |  |
 | [Hotel Reservation System (Booking.com-style)](https://himanshu-mamgain.github.io/structura/topic/hotel-reservation/) | Intermediate | ✓ | Meta, Rippling, TikTok |  |  |  |
 | [Top-K Trending: Heavy Hitters in a Stream](https://himanshu-mamgain.github.io/structura/topic/top-k-trending/) | Intermediate | ✓ | Meta, eBay, LinkedIn |  |  |  |
+| [Search Engine: Inverted Index and Sharded Search](https://himanshu-mamgain.github.io/structura/topic/search-engine/) | Intermediate | ✓ | ClickUp, Reuters |  |  |  |
 | [Log Aggregation: Centralised Logging](https://himanshu-mamgain.github.io/structura/topic/log-aggregation/) | Intermediate | ✓ | Amazon, Google, Rippling, Baseten |  |  |  |
 | [Twitter Timeline & Search](https://himanshu-mamgain.github.io/structura/topic/twitter-timeline/) | Intermediate | ✓ | Amazon, Google, Meta +1 | ✓ | ✓ |  |
 | [Types of Queues](https://himanshu-mamgain.github.io/structura/topic/queue-types/) | Intermediate | ✓ | Amazon, Google, Pinterest +1 |  |  |  |
