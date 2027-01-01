@@ -491,6 +491,34 @@ ls -l file.txt
 
 `chmod 755` gives the owner read, write and execute (7) and everyone else read and execute (5). `chown` changes the owner and group, and needs `sudo` because only root may give a file away.
 
+### 5.3 Default permissions and `umask`
+
+From the notes of 1 January 2027: any file created in Linux or UNIX has default permissions. The default permission of newly created files is `rw-rw-r--`, which is `664`.
+
+(Added, and two corrections to the notes, flagged here rather than changed silently.)
+
+- The command is **`umask`** (user file-creation mask), not "unmask". It does not show a file's permissions; `ls -l` does that. `umask` shows the **mask**: the permission bits that are taken away from every new file and folder.
+- The `664` in the notes is true only when the umask is `0002`, which is Ubuntu's default for normal users. With a umask of `0022` (the usual one for root and on many other systems), new files get `644`.
+
+How it works: programs create files asking for `666` (`rw-rw-rw-`, read and write for everyone, never execute) and folders asking for `777`. The kernel removes the bits set in the umask:
+
+| umask | New file (666 minus the mask) | New folder (777 minus the mask) | Who gets it |
+| --- | --- | --- | --- |
+| `0002` | `664` `rw-rw-r--` | `775` `rwxrwxr-x` | Ubuntu normal users |
+| `0022` | `644` `rw-r--r--` | `755` `rwxr-xr-x` | root, many servers |
+| `0077` | `600` `rw-------` | `700` `rwx------` | private files, such as keys |
+
+"Minus" is a shortcut: the mask really turns bits off (666 AND NOT mask), which is why a umask of `0003` still gives `664`, not `663`. The mask is shown with 4 digits; the first is for the special bits (setuid, setgid, sticky) and is almost always `0`.
+
+```bash
+umask          # shows the current mask, for example 0002
+umask -S       # the same as letters: u=rwx,g=rwx,o=rx
+touch new.txt && ls -l new.txt
+umask 077      # this shell only: new files become 600
+```
+
+New files never get `x` by default, whatever the umask: that is why a new script needs `chmod +x`. To keep a different umask, put the `umask` line in `~/.bashrc`; for a systemd service, set `UMask=` in its unit file.
+
 ### Interview questions
 
 **Q: What does `chmod 644` mean, and when would you use 600 instead?**
@@ -504,6 +532,14 @@ A: Permission to enter and pass through it (search/traverse). Without `x`, you c
 **Q: Why does `./script.sh` fail with "Permission denied", but `bash script.sh` works?**
 
 A: `./script.sh` asks the kernel to execute the file, which needs the `x` bit. `bash script.sh` runs Bash and only asks Bash to read the file, which needs only `r`. Fix it with `chmod +x script.sh`.
+
+**Q: What are the default permissions of a file when it is created?**
+
+A: It depends on the **umask**. Programs ask for `666` (`rw-rw-rw-`) for files and `777` for folders, and the umask removes bits from that. On Ubuntu a normal user's umask is `0002`, so a new file is `664` (`rw-rw-r--`) and a new folder `775`. With `0022`, the usual root default, a file is `644` and a folder `755`. Check yours with `umask`, and check a file with `ls -l`. (The notes said the command is "unmask" and that it shows a file's permissions: it is `umask`, and it shows the mask, not the file.)
+
+**Q: Your umask is `027`. What permissions does a new file get, and a new folder?**
+
+A: A file: 666 with 027 removed is `640` (`rw-r-----`): the owner reads and writes, the group reads, others get nothing. A folder: 777 with 027 removed is `750` (`rwxr-x---`). It is a common choice on servers, so other users cannot read app files.
 
 ## Chapter 6: Processes, threads, CPU and scheduling
 
@@ -943,6 +979,7 @@ Quick lookup:
 | See the environment, the last exit code | `env`, `echo $?` |
 | Make a script runnable | `chmod +x script.sh` then `./script.sh` |
 | Lock a secret file | `chmod 600 file` |
+| See the default permissions for new files | `umask` (0002 gives files 664, 0022 gives 644) |
 | See processes, find one, stop one | `ps aux`, `pgrep node`, `kill PID` |
 | See CPU and memory live | `top` |
 | See RAM and swap, disk, folder size | `free -h`, `df -h`, `du -sh dir` |
