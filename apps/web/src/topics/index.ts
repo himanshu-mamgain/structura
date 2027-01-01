@@ -23,6 +23,7 @@ import { cleanArchitecture } from './clean-architecture'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
+import { logAggregation } from './log-aggregation'
 import { flashSale } from './flash-sale'
 import { databaseReplication } from './database-replication'
 import { distributedCounter } from './distributed-counter'
@@ -189,6 +190,7 @@ const BASE_TOPICS: StaticTopic[] = [
   googleMaps,
   bloomFilter,
   topKTrending,
+  logAggregation,
   flashSale,
   databaseReplication,
   distributedCounter,

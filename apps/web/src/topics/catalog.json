@@ -3665,6 +3665,49 @@
   "simulator": true
  },
  {
+  "id": "log-aggregation",
+  "title": "Log Aggregation: Centralised Logging",
+  "blurb": "Collect log lines from thousands of hosts into one place you can search, with agents, a Kafka buffer, indexers and tiered storage",
+  "difficulty": "Intermediate",
+  "area": "infra",
+  "guides": [
+   "scale-distributed-logging",
+   "logging-tracing-metrics",
+   "what-is-elk-stack-and-why-is-it-so-popular-for-log-management",
+   "scale-logging-at-linkedin"
+  ],
+  "explanation": {
+   "summary": "A log aggregation system collects the log lines that every service writes on every host and puts them in one place you can search. A small agent on each host ships lines to a buffer such as Kafka, indexers parse them and build an index, recent data stays in a fast search index, and older data moves to cheap object storage until a retention rule deletes it. The main choices are how to write logs (JSON), whether to index every word or only labels, and how to survive a burst.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "flash-sale",
   "title": "Flash Sale: Selling 100 Units to 500k Shoppers",
   "blurb": "Sell a tiny stock to a huge crowd without overselling: an atomic counter, a waiting room, a queue and holds that expire",

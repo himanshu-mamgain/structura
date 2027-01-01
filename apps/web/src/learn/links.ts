@@ -203,6 +203,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'google-maps', section: 'Part 2: Finding the fastest route', terms: ['dijkstra', 'a* search', 'shortest path', 'route planner', 'contraction hierarchies'], inTopic: true },
   { topic: 'google-maps', section: 'Part 1: Drawing the map with tiles', terms: ['map tiles', 'vector tiles', 'vector tile', 'slippy map'], inTopic: true },
   { topic: 'google-maps', terms: ['google maps', 'maps app', 'turn-by-turn'] },
+  { topic: 'log-aggregation', terms: ['log aggregation', 'centralised logging', 'centralized logging', 'ELK stack', 'log agent'] },
   { topic: 'metrics-monitoring', terms: ['Prometheus', 'time-series database', 'time series database'] },
   { topic: 'web-crawler', terms: ['web crawler', 'simhash'] },
   { topic: 'social-graph', terms: ['breadth-first search', 'bidirectional search'] },
