@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-24",
+  "checked": "2026-12-30",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -92,7 +92,8 @@
     "razorpay": "Razorpay",
     "workday": "Workday",
     "halvik": "Halvik",
-    "lightspeed-systems": "Lightspeed Systems"
+    "lightspeed-systems": "Lightspeed Systems",
+    "cohere": "Cohere"
   },
   "topics": {
     "ai-agent": [
@@ -2103,6 +2104,28 @@
         "url": "https://prachub.com/interview-guide/lightspeed-systems-software-engineer-interview-questions-guide-2026",
         "source": "prachub",
         "date": "2026-10-02"
+      }
+    ],
+    "live-comments": [
+      {
+        "company": "meta",
+        "question": "Design a real-time comment system for live video (e.g., Facebook Live comments)",
+        "url": "https://prachub.com/interview-questions/design-real-time-live-comments",
+        "source": "prachub"
+      },
+      {
+        "company": "bytedance",
+        "question": "Design a live comment overlay that stays synchronized with a video during live viewing, replay, seeking, and reconnects",
+        "url": "https://prachub.com/interview-questions/design-a-synchronized-live-comment-overlay",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "cohere",
+        "question": "Design a real-time comment system front end with optimistic updates",
+        "url": "https://prachub.com/interview-questions/design-a-real-time-comment-system-front-end-with-optimistic-updates",
+        "source": "prachub",
+        "similar": true
       }
     ],
     "log-aggregation": [

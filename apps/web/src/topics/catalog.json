@@ -1653,6 +1653,48 @@
   "simulator": true
  },
  {
+  "id": "live-comments",
+  "title": "Live Comments (Live Video Chat)",
+  "blurb": "How one comment reaches a million viewers of a live stream in about a second",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "primer-asynchronism",
+   "primer-communication",
+   "primer-availability-vs-consistency"
+  ],
+  "explanation": {
+   "summary": "On a live stream, every comment must reach every viewer within about a second. One comment to 1 million viewers is 1 million deliveries, so the cost is viewers × comments per second. The design sends comments down a fast live path, groups viewers on gateway servers, batches and samples once a second, and saves a copy on a slow path.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "leaderboard",
   "title": "Real-time Leaderboard",
   "blurb": "Redis sorted sets, a queue for scores, and top-N and \"my rank\" in milliseconds",
