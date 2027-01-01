@@ -10,13 +10,13 @@ This guide is built from study notes written on 25 December 2026, the first day 
 | --- | --- | --- |
 | 1 | Hardware, operating systems and the kernel | ✅ Studied (25 Dec 2026) |
 | 2 | Unix, GNU, Linux and distributions | ✅ Studied |
-| 3 | Terminal, shell and Bash | ✅ Studied (3.4, shell variables, added 1 Jan 2027) |
+| 3 | Terminal, shell and Bash | ✅ Studied (3.4 shell variables, 3.5 debugging and 3.6 metacharacters, added 1 Jan 2027) |
 | 4 | The file system and moving around | ✅ Studied |
 | 5 | Files, users and permissions | ✅ Studied |
-| 6 | Processes, threads, CPU and scheduling | ✅ Studied |
+| 6 | Processes, threads, CPU and scheduling | ✅ Studied (6.9, process states, added 1 Jan 2027) |
 | 7 | Memory: virtual memory, paging, swap and OOM | ✅ Studied |
 | 8 | Services: systemd, systemctl, Nginx and cron | ✅ Studied (8.3, cron, added 1 Jan 2027) |
-| 9 | Command reference | ✅ Studied |
+| 9 | Command reference | ✅ Studied (9.6, disk usage, added 1 Jan 2027) |
 | 10 | Practice exercise | ⏳ **Pending** |
 
 The whole picture, from your keyboard down to the hardware (a diagram added for this guide):
@@ -316,6 +316,73 @@ The notes stop at two types. Bash also sets these for you; interviewers ask abou
 
 > ⚠️ Always put variables in double quotes: `"$FILE"`, not `$FILE`. Without quotes, a value with a space (`my report.txt`) is split into two words, and `rm $FILE` tries to delete two files.
 
+### 3.5 Debugging shell scripts
+
+From the notes of 1 January 2027, two methods:
+
+1. The first method is to put a debug command in the shell script program to output or display the error or bugs in the program.
+2. The second method is to use `set -x` to debug the script.
+
+(Added. One small fix, flagged: the notes had `set –x` with a long dash. Bash needs a plain hyphen, `-x`; a long dash is a common copy-paste mistake from web pages and documents, and Bash rejects it.)
+
+**Method 1: print what is happening.** Add `echo` lines that show the values you are unsure of. Send them to standard error (`>&2`), so they do not mix with the script's real output:
+
+```bash
+echo "DEBUG: DIR=$DIR, files found: $(ls "$DIR" | wc -l)" >&2
+```
+
+**Method 2: trace every command with `set -x`.** Bash then prints each command, after expanding its variables, just before running it, marked with `+`. That shows you the real values, not the ones you expected:
+
+```bash
+#!/bin/bash
+set -x        # turn tracing on from here
+DIR="/var/log/app"
+find "$DIR" -type f -mtime +10
+set +x        # turn it off again
+```
+
+You can also trace a whole script without editing it: `bash -x script.sh`. To show the line number of each traced command, run `PS4='+ line $LINENO: ' bash -x script.sh`.
+
+**More tools that catch bugs early:**
+
+| Command | What it does |
+| --- | --- |
+| `bash -n script.sh` | Checks the syntax without running anything, such as a missing `fi` or `done` |
+| `set -e` | Stops the script at the first command that fails, instead of carrying on |
+| `set -u` | Stops when a variable is used but never set, such as a typo in a name |
+| `set -o pipefail` | Makes a pipeline fail when any command in it fails, not only the last one |
+| `shellcheck script.sh` | A linter: it finds unquoted variables, wrong tests and many other common bugs (`sudo apt install shellcheck`) |
+| `echo $?` | Shows the exit code of the last command: `0` means success |
+| `trap 'echo "failed at line $LINENO" >&2' ERR` | Prints the line where a command failed |
+
+Most scripts start with `set -euo pipefail` to turn on the three safety switches together.
+
+### 3.6 Metacharacters
+
+From the notes of 1 January 2027: a metacharacter is a special character in a shell command or data field that gives information about other characters. For example, to list all files beginning with the character `s`, use `ls s*`.
+
+(Added: a metacharacter is a character the **shell** treats as an instruction, not as plain text. The shell acts on it *before* the command runs. In `ls s*`, Bash replaces `s*` with the matching names, such as `ls script.sh setup.txt`, so `ls` never sees the `*`.)
+
+| Metacharacter | Meaning | Example |
+| --- | --- | --- |
+| `*` | Any number of any characters | `ls *.log` |
+| `?` | Exactly one character | `ls file?.txt` matches `file1.txt`, not `file10.txt` |
+| `[ ]` | One character from a set or range | `ls file[1-3].txt` |
+| `$` | Read a variable, or a command's output | `echo $HOME`, `echo $(date)` |
+| `\|` | Pipe one command's output into the next | `ps aux \| grep nginx` |
+| `>` `>>` `<` | Redirect output (replace, append) or input | `ls > list.txt` |
+| `;` `&&` `\|\|` | Run commands one after another, only if the first worked, only if it failed | `make && ./app` |
+| `&` | Run in the background | `sleep 60 &` |
+| `~` | Your home folder | `cd ~` |
+| `#` | A comment: the rest of the line is ignored | `# backup step` |
+| `' '` `" "` `\` | Quoting: switch the other metacharacters off | see below |
+
+**Quoting turns metacharacters back into plain text.** Single quotes switch off everything: `echo '$HOME *'` prints `$HOME *`. Double quotes still allow `$` and `$( )`, but stop `*` and spaces: `echo "$HOME *"` prints `/home/himanshu *`. A backslash switches off one character: `rm file\*.txt` deletes the file literally named `file*.txt`.
+
+> ⚠️ If nothing matches, Bash passes the pattern on unchanged: with no `.log` files, `ls *.log` says `ls: cannot access '*.log': No such file or directory`. And `rm *` in the wrong folder deletes everything in it, so run `ls` with the same pattern first.
+
+Metacharacters in the shell are not the same as in `grep` regular expressions. In the shell, `*` means "any characters"; in a regular expression, it means "the previous character, any number of times". Quote grep patterns so the shell leaves them alone: `grep 'err.*timeout' app.log`.
+
 ### Interview questions
 
 **Q: What is the difference between a terminal and a shell?**
@@ -341,6 +408,22 @@ A: A shell variable (`APP_ENV=prod`) is seen only by the current shell. An envir
 **Q: What does `$?` hold, and why does it matter in scripts?**
 
 A: The exit code of the last command: `0` means success, anything else means failure. `if` tests it, and `set -e` stops a script when it is not `0`. End your own script with `exit 1` on failure so cron, systemd and CI know it failed.
+
+**Q: How do you debug problems in a shell script?**
+
+A: First, print the values you are unsure of with `echo … >&2`. Second, trace it with `set -x` (or run `bash -x script.sh`): Bash prints every command with its variables filled in before running it, so you can see where the values go wrong. Before running, `bash -n` checks the syntax and `shellcheck` finds common bugs. To stop bugs from spreading, start scripts with `set -euo pipefail`, and check exit codes with `$?`.
+
+**Q: What is the difference between `set -x` and `set -e`?**
+
+A: `set -x` only shows you what runs, for debugging: each command is printed with a `+` before it runs. `set -e` changes what happens: the script stops at the first command that fails. You often use both while fixing a script, and keep only `set -e` (with `-u` and `-o pipefail`) afterwards.
+
+**Q: Give the purpose of the shebang line.**
+
+A: From the notes: the shebang line is at the top of each script and is used to determine the engine's location, and is used to execute the script. (Added: the "engine" is the **interpreter**, the program that reads and runs the script.) The first line, such as `#!/bin/bash` or `#!/usr/bin/env python3`, starts with `#!`. When you run `./deploy.sh`, the kernel reads that line and starts that program with the script's path, so it runs as `/bin/bash ./deploy.sh`. `#!/usr/bin/env bash` finds bash through `PATH`, which is more portable. Without a shebang, the script runs in whatever shell starts it, which can be `sh` (dash on Ubuntu) and break Bash-only features. The shebang is ignored when you name the interpreter yourself, as in `bash deploy.sh`; to Bash it is just a comment, because it starts with `#`.
+
+**Q: What is a metacharacter?**
+
+A: A character that the shell treats as an instruction, not as text, and acts on before the command runs. Examples: `*`, `?` and `[ ]` match file names (`ls s*` lists files starting with `s`), `$` reads variables, `|` pipes, `>` redirects, and `;`, `&&` and `&` join or background commands. Quotes and `\` switch them off: `echo '*'` prints a star instead of the file names.
 
 ## Chapter 4: The file system and moving around
 
@@ -667,6 +750,39 @@ kill PID     # Send the default termination signal to a process.
 
 (Added: the default signal is `SIGTERM`, a polite "please stop" the program can catch to clean up. `kill -9 PID` sends `SIGKILL`, which can't be caught: use it only when `SIGTERM` doesn't work.)
 
+### 6.9 Process states
+
+From the notes of 1 January 2027, the four stages of a Linux process:
+
+- **Waiting**: the Linux process is waiting for a resource.
+- **Running**: the Linux process is currently running.
+- **Stopped**: the Linux process has been stopped after successful execution.
+- **Zombie**: the Linux process is still in the process table, but it has stopped.
+
+(Added, with one correction flagged here rather than changed silently: **stopped does not mean finished.** A stopped process is *paused*, for example after Ctrl+Z or the `SIGSTOP` signal, and can carry on with `fg`, `bg` or `kill -CONT <PID>`. A process that finishes, successfully or not, **exits**. It then becomes a zombie until its parent reads its exit code.)
+
+`ps aux` and `top` show the state in the STAT or S column:
+
+| Letter | State | What it means |
+| --- | --- | --- |
+| `R` | Running | On a CPU now, or ready and waiting for one |
+| `S` | Sleeping (interruptible) | Waiting for something: input, a network reply, a timer. Most processes are here most of the time |
+| `D` | Uninterruptible sleep | Waiting on disk or network storage; even `kill -9` cannot stop it until the wait ends |
+| `T` | Stopped | Paused by Ctrl+Z or `SIGSTOP`; resumes with `SIGCONT` |
+| `Z` | Zombie | Finished, but its entry stays in the process table until the parent collects its exit code with `wait()` |
+
+The notes' "Waiting" covers both `S` and `D`. A zombie uses no CPU or memory, only a process table entry, so `kill -9` on it does nothing: it is already dead. Fix the parent (or restart it); when the parent ends, `systemd` adopts the zombie and cleans it up.
+
+```bash
+ps -eo pid,stat,comm | awk '$2 ~ /^Z/'   # list zombie processes
+ps -o ppid= -p <zombie PID>              # find its parent
+sleep 100                                # then press Ctrl+Z: it becomes T (stopped)
+jobs                                     # list stopped and background jobs
+fg                                       # bring it back to the foreground: R or S again
+```
+
+Many processes stuck in `D` usually mean slow or broken storage, such as a hung NFS mount. They also raise the load average, even though they use no CPU.
+
 ### Interview questions
 
 **Q: What is the difference between a process and a thread?**
@@ -688,6 +804,14 @@ A: Waiting on the network shouldn't use CPU, so look for CPU work: a tight loop 
 **Q: What is the difference between a CPU core and a hardware thread?**
 
 A: A core is a physical execution unit. With SMT (Hyper-Threading on Intel), one core exposes two hardware threads, or logical CPUs, to the OS. They share the core's resources, so two hardware threads are not as fast as two full cores.
+
+**Q: Tell about the four stages of a Linux process.**
+
+A: Running (`R`: on a CPU or ready for one), waiting or sleeping (`S` for an event such as input or the network, `D` for disk, which cannot be interrupted), stopped (`T`: paused by Ctrl+Z or `SIGSTOP`, resumed with `SIGCONT`) and zombie (`Z`: finished, but its entry stays until the parent reads its exit code). Stopped means paused, not finished: a finished process exits and is a zombie until its parent calls `wait()`. You see the state in the STAT column of `ps aux`.
+
+**Q: How do you get rid of a zombie process?**
+
+A: You cannot kill it: it is already dead, so `kill -9` does nothing. Its parent has not collected its exit code. Find the parent with `ps -o ppid= -p <PID>`, then fix or restart the parent. When the parent ends, `systemd` (PID 1) adopts the zombie and removes it. A few zombies are harmless; thousands can use up all process IDs.
 
 ## Chapter 7: Memory: virtual memory, paging, swap and OOM
 
@@ -946,6 +1070,43 @@ sudo apt update          # Refresh APT package indexes on Ubuntu.
 sudo apt install nginx   # Install Nginx on Ubuntu (if repositories are configured).
 ```
 
+### 9.6 Checking disk usage
+
+From the notes of 1 January 2027, there are 3 different methods to check the disk usage using shell commands:
+
+- **`dfspace`**: used to check the free disk space in megabytes.
+- **`df`**: used to check the free disk space.
+- **`du`**: used to check the directory-wise disk usage. Example: `du -sh /data01/*`
+
+(Added, with one correction flagged here rather than changed silently: **`dfspace` is not on Ubuntu** or other modern Linux systems. It came from old commercial Unix (SCO). On Linux, use `df -m` for megabytes, or `df -h` for sizes that are easy to read.)
+
+```bash
+df -h                          # every mounted filesystem: size, used, available, use %
+df -h /                        # only the filesystem that holds /
+df -m                          # sizes in megabytes, what dfspace used to show
+df -i                          # inodes: "No space left on device" with free space left
+du -sh /data01/*               # size of each item in /data01 (from the notes)
+du -sh /var/* | sort -h        # the biggest folders in /var, last
+du -h --max-depth=1 / 2>/dev/null | sort -h | tail -n 10   # the 10 biggest top-level folders
+```
+
+`-h` means "human-readable": `4.2G` instead of a count of blocks. `sort -h` sorts such sizes correctly, so `900M` comes before `4.2G`. `2>/dev/null` hides "Permission denied" errors from folders you cannot read.
+
+In a script, read the use % as a number and act on it:
+
+```bash
+#!/bin/bash
+USED=$(df --output=pcent / | tail -n 1 | tr -dc '0-9')
+if (( USED >= 80 )); then
+  echo "Disk / is ${USED}% full" >&2
+  exit 1
+fi
+```
+
+`df --output=pcent /` prints a header and a value like ` 42%`; `tail -n 1` drops the header, and `tr -dc '0-9'` keeps only the digits.
+
+> ⚠️ When `df` says the disk is full but `du` finds nothing big, a deleted file may still be open by a running program: `sudo lsof +L1` lists those. The space comes back when the program closes the file or restarts.
+
 ### Interview questions
 
 **Q: Why does `sudo echo "x" > /etc/file` fail with "Permission denied"?**
@@ -963,6 +1124,10 @@ A: `curl -I` sends a HEAD request and prints the headers; `curl -L` follows redi
 **Q: `df -h` vs `du -sh`?**
 
 A: `df -h` shows how full each mounted filesystem is. `du -sh <folder>` shows how much space one folder uses. Use `df` to see that the disk is full, then `du` to find what is filling it.
+
+**Q: How would you check disk usage using shell commands?**
+
+A: `df -h` shows how full each filesystem is (`df -m` gives megabytes; the old Unix `dfspace` command does not exist on Ubuntu). `du -sh /data01/*` shows how much each folder uses, and `du -sh /var/* | sort -h` finds the biggest. In a script, `df --output=pcent /` gives the use % to compare with a limit. If the disk is "full" with space left, check inodes with `df -i`; if `df` and `du` disagree, look for deleted but open files with `lsof +L1`.
 
 ## Chapter 10: Practice exercise ⏳ Pending
 
@@ -1032,11 +1197,14 @@ Quick lookup:
 | Set a variable, share it with programs | `NAME="x"`, `export APP_ENV="production"` |
 | See the environment, the last exit code | `env`, `echo $?` |
 | Make a script runnable | `chmod +x script.sh` then `./script.sh` |
+| Debug a script | `bash -x script.sh`, `bash -n script.sh`, `shellcheck script.sh` |
 | Lock a secret file | `chmod 600 file` |
 | See the default permissions for new files | `umask` (0002 gives files 664, 0022 gives 644) |
 | See processes, find one, stop one | `ps aux`, `pgrep node`, `kill PID` |
 | See CPU and memory live | `top` |
 | See RAM and swap, disk, folder size | `free -h`, `df -h`, `du -sh dir` |
+| Find the biggest folders | `du -sh /var/* \| sort -h` |
+| Find zombie and stopped processes | `ps -eo pid,stat,comm` (look for `Z` and `T`) |
 | Manage a service | `sudo systemctl status/start/stop/restart/enable nginx` |
 | Test a website | `curl -I url`, `curl -v url` |
 | Schedule a job, list jobs | `crontab -e` (`0 2 * * * /opt/job.sh`), `crontab -l` |
