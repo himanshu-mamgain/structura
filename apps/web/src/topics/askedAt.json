@@ -2106,6 +2106,33 @@
         "date": "2026-10-02"
       }
     ],
+    "online-judge": [
+      {
+        "company": "whatnot",
+        "question": "Design an Online Coding Judge",
+        "url": "https://prachub.com/interview-questions/design-an-online-coding-judge",
+        "source": "prachub"
+      },
+      {
+        "company": "meta",
+        "question": "Design an Online Judge and Live Comments",
+        "url": "https://prachub.com/interview-questions/design-an-online-judge-and-live-comments",
+        "source": "prachub"
+      },
+      {
+        "company": "meta",
+        "question": "Design coding platform leaderboard system",
+        "url": "https://prachub.com/interview-questions/design-coding-platform-leaderboard-system",
+        "source": "prachub"
+      },
+      {
+        "company": "meta",
+        "question": "Design an online coding platform",
+        "url": "https://prachub.com/interview-questions/design-an-online-coding-platform",
+        "source": "prachub",
+        "similar": true
+      }
+    ],
     "live-comments": [
       {
         "company": "meta",

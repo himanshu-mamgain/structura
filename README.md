@@ -50,6 +50,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Distributed Counter: Likes and Views at Scale](https://himanshu-mamgain.github.io/structura/topic/distributed-counter/) | Intermediate | ✓ | Roblox, Oracle, Nvidia +3 |  |  |  |
 | [Distributed Job Scheduler (Cron at Scale)](https://himanshu-mamgain.github.io/structura/topic/job-scheduler/) | Intermediate | ✓ |  |  |  |  |
 | [Webhook Delivery System](https://himanshu-mamgain.github.io/structura/topic/webhook-delivery/) | Intermediate | ✓ | OpenAI, Google |  |  |  |
+| [Online Judge (LeetCode)](https://himanshu-mamgain.github.io/structura/topic/online-judge/) | Advanced | ✓ | Meta, Whatnot |  |  |  |
 | [Video Conferencing (Zoom-style)](https://himanshu-mamgain.github.io/structura/topic/video-conferencing/) | Advanced | ✓ |  |  |  |  |
 | [Distributed Message Queue](https://himanshu-mamgain.github.io/structura/topic/message-queue/) | Intermediate | ✓ | Google, Databricks |  |  |  |
 | [Email Service (Gmail)](https://himanshu-mamgain.github.io/structura/topic/email-service/) | Intermediate | ✓ | Confluent |  |  |  |

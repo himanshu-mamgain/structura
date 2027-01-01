@@ -123,6 +123,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'service-discovery', terms: ['service discovery', 'service registry', 'Eureka', 'client-side discovery', 'server-side discovery'] },
   { topic: 'video-conferencing', terms: ['video conferencing', 'video call', 'video calls', 'WebRTC', 'simulcast'] },
   { topic: 'webhook-delivery', terms: ['webhook', 'webhooks', 'webhook delivery'], far: /Web Push|push notification|service worker/i },
+  { topic: 'online-judge', terms: ['online judge', 'code judge', 'LeetCode', 'Codeforces', 'seccomp'], exact: true },
   { topic: 'leader-election', terms: ['Raft'], exact: true },
   { topic: 'leader-election', terms: ['leader election', 'election timeout'] },
   { topic: 'leader-election', terms: ['consensus'], far: /\bSentinel/ },
