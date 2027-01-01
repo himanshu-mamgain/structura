@@ -1653,6 +1653,47 @@
   "simulator": true
  },
  {
+  "id": "feature-flags",
+  "title": "Feature Flags",
+  "blurb": "Turn features on for 1%, 10% or everyone, and off again in a second, without a deploy",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "primer-asynchronism",
+   "primer-availability-vs-consistency"
+  ],
+  "explanation": {
+   "summary": "A feature flag is a switch in config that decides, per user, which code path runs. You can ship code turned off, show it to 1% of users, then 10%, then everyone, and turn it off in a second if it breaks. The key design choices: evaluate inside the app from rules in memory, pick users by a stable hash, and push changes instead of polling.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "live-comments",
   "title": "Live Comments (Live Video Chat)",
   "blurb": "How one comment reaches a million viewers of a live stream in about a second",
