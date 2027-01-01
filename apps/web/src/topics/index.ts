@@ -36,6 +36,7 @@ import { awsEcsFullstack } from './aws-ecs-fullstack'
 import { ecsDeploy } from './ecs-deploy'
 import { awsVpc } from './aws-vpc'
 import { cdn } from './cdn'
+import { dns } from './dns'
 import { edgeBotProtection } from './edge-bot-protection'
 import { osiModel } from './osi-model'
 import { webAttacks } from './web-attacks'
@@ -135,6 +136,7 @@ const BASE_TOPICS: StaticTopic[] = [
   chatSystem,
   websocketScaling,
   cdn,
+  dns,
   edgeBotProtection,
   osiModel,
   webAttacks,

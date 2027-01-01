@@ -53,6 +53,7 @@ const ICONS: Record<string, LucideIcon> = {
   'leader-election': Crown,
   'gossip-protocol': RadioTower,
   'service-discovery': BookUser,
+  dns: Route,
   locking: LockKeyhole,
   'distributed-cache': MemoryStick,
   'database-sharding': Blocks,

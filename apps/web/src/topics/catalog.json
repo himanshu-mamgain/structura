@@ -1348,6 +1348,49 @@
   "simulator": true
  },
  {
+  "id": "dns",
+  "title": "DNS: How a Name Becomes an IP Address",
+  "blurb": "Resolvers, root, TLD and authoritative servers, caching and TTL",
+  "difficulty": "Beginner",
+  "area": "infra",
+  "guides": [
+   "primer-domain-name-system",
+   "how-does-the-domain-name-system-dns-lookup-work",
+   "dns-record-types-you-should-know",
+   "scale-dynamic-anycast-dns-infrastructure-at-hulu"
+  ],
+  "explanation": {
+   "summary": "The Domain Name System turns names people remember into the IP addresses computers use. A Recursive Resolver walks a tree of servers (root, then TLD, then authoritative) and caches each answer for its TTL, so most lookups are answered from a cache close to the user.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "edge-bot-protection",
   "title": "Edge Security: Bot Challenges and CSRF Tokens",
   "blurb": "Why a copied curl fails in Postman: edge bot checks, challenge cookies, TLS fingerprints, Turnstile and CSRF tokens, layer by layer",
