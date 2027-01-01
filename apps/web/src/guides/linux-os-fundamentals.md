@@ -10,7 +10,7 @@ This guide is built from study notes written on 25 December 2026, the first day 
 | --- | --- | --- |
 | 1 | Hardware, operating systems and the kernel | ✅ Studied (25 Dec 2026) |
 | 2 | Unix, GNU, Linux and distributions | ✅ Studied |
-| 3 | Terminal, shell and Bash | ✅ Studied |
+| 3 | Terminal, shell and Bash | ✅ Studied (3.4, shell variables, added 1 Jan 2027) |
 | 4 | The file system and moving around | ✅ Studied |
 | 5 | Files, users and permissions | ✅ Studied |
 | 6 | Processes, threads, CPU and scheduling | ✅ Studied |
@@ -224,6 +224,98 @@ Not every command is an external program:
 
 (Added: `type cd` and `type mkdir` show which is which. A separate program couldn't run `cd` for you, because a child process can't change its parent shell's directory.)
 
+### 3.4 Types of variables in shell scripts
+
+From the notes of 1 January 2027: in Bash scripting, variables are used to store data such as strings, numbers, command outputs, file paths and process information. There are several types of variables used in shell scripting.
+
+#### 1. User-defined variables
+
+Variables created by the programmer.
+
+```bash
+#!/bin/bash
+
+NAME="Himanshu"
+AGE=25
+CITY="Delhi"
+
+echo "$NAME"
+echo "$AGE"
+echo "$CITY"
+```
+
+Important rules:
+
+- No spaces around `=`.
+- Variable names are case-sensitive.
+- Use `$` to access a variable.
+- Prefer uppercase names for configuration variables (a convention, not a requirement).
+
+```bash
+NAME="Himanshu"    # Correct
+NAME = "Himanshu"  # Incorrect
+```
+
+(Added: with spaces, Bash reads `NAME = "Himanshu"` as a command named `NAME` with two arguments, so you get `NAME: command not found`. Bash stores every value as text; `AGE=25` is the string "25" until you do maths with it, as in `$((AGE + 1))`.)
+
+#### 2. Environment variables
+
+These variables are available to the shell and are inherited by child processes.
+
+Examples:
+
+| Variable | Purpose |
+| --- | --- |
+| `$HOME` | User's home directory |
+| `$USER` | Current username |
+| `$PATH` | Executable search paths |
+| `$PWD` | Current working directory |
+| `$SHELL` | User's login shell |
+| `$LANG` | Language and locale settings |
+| `$HOSTNAME` | System hostname (commonly available) |
+
+Example:
+
+```bash
+echo "$HOME"
+echo "$USER"
+echo "$PATH"
+```
+
+You can create an environment variable using `export`:
+
+```bash
+export APP_ENV="production"
+```
+
+Now child processes can inherit `APP_ENV`.
+
+(Added: `env` or `printenv` lists the environment. A variable set without `export` is a plain **shell variable**: this shell sees it, but scripts and programs it starts do not. `$HOSTNAME` is set by Bash itself and is not always exported, which is why the notes say "commonly available". To set a variable for one command only, put it in front: `APP_ENV=production ./start.sh`. To keep one after you log out, add the `export` line to `~/.bashrc`, then run `source ~/.bashrc` or open a new terminal.)
+
+#### 3. Special variables (added)
+
+The notes stop at two types. Bash also sets these for you; interviewers ask about them most, because every script uses them.
+
+| Variable | What it holds | Example |
+| --- | --- | --- |
+| `$0` | The script's name | `./deploy.sh` |
+| `$1`, `$2` … | The first, second … argument | `./deploy.sh prod` gives `$1` = `prod` |
+| `$#` | How many arguments | `2` for `./deploy.sh prod v1.4` |
+| `"$@"` | All arguments, each kept separate | Pass them on: `other.sh "$@"` |
+| `$?` | The exit code of the last command: `0` means success | `grep -q ERROR app.log; echo $?` |
+| `$$` | This shell's process ID (PID) | A unique temp file: `/tmp/job.$$` |
+| `$!` | The PID of the last command started in the background | `sleep 100 & echo $!` |
+
+#### 4. Other kinds worth knowing (added)
+
+- **Local variables** live only inside a function: `local count=0`. Without `local`, a variable set in a function changes the whole script.
+- **Read-only variables** (constants) cannot be changed: `readonly MAX_RETRIES=3`. Changing it later gives an error.
+- **Command substitution** stores a command's output: `TODAY=$(date +%F)` puts a date such as `2027-01-01` into `TODAY`.
+- **Arrays** hold a list: `SERVERS=("web1" "web2")`, read with `"${SERVERS[0]}"`, or all of them with `"${SERVERS[@]}"`.
+- **Default values**: `"${1:-dev}"` uses the first argument, or `dev` if there is none.
+
+> ⚠️ Always put variables in double quotes: `"$FILE"`, not `$FILE`. Without quotes, a value with a space (`my report.txt`) is split into two words, and `rm $FILE` tries to delete two files.
+
 ### Interview questions
 
 **Q: What is the difference between a terminal and a shell?**
@@ -237,6 +329,18 @@ A: It must change the shell's own current directory. An external program runs as
 **Q: What happens when you run `ls`?**
 
 A: The terminal hands the line to Bash; Bash parses it, finds the `ls` executable and starts it as a process; `ls` asks the kernel for the directory's contents through system calls; the output goes back to the terminal.
+
+**Q: What are the various types of variables used in shell scripting?**
+
+A: User-defined variables, which you create yourself (`NAME="Himanshu"`, no spaces around `=`, read with `$NAME`). Environment variables, which are exported and inherited by child processes (`$HOME`, `$USER`, `$PATH`, or your own with `export APP_ENV="production"`). Special variables, which Bash sets: `$0` the script name, `$1`… the arguments, `$#` how many, `"$@"` all of them, `$?` the last exit code, `$$` the shell's PID. You can also make them `local` to a function or `readonly`, and store a command's output with `$(…)`.
+
+**Q: What is the difference between a shell variable and an environment variable?**
+
+A: A shell variable (`APP_ENV=prod`) is seen only by the current shell. An environment variable (`export APP_ENV=prod`) is copied to every program the shell starts, so a script or a `node` process can read it. That is why a script sees an empty value when you forget `export`.
+
+**Q: What does `$?` hold, and why does it matter in scripts?**
+
+A: The exit code of the last command: `0` means success, anything else means failure. `if` tests it, and `set -e` stops a script when it is not `0`. End your own script with `exit 1` on failure so cron, systemd and CI know it failed.
 
 ## Chapter 4: The file system and moving around
 
@@ -835,6 +939,8 @@ Quick lookup:
 | Read the end of a log, live | `tail -f app.log` |
 | Search a log | `grep 'error' app.log` |
 | Write, append, write as root | `>`, `>>`, `\| sudo tee -a file` |
+| Set a variable, share it with programs | `NAME="x"`, `export APP_ENV="production"` |
+| See the environment, the last exit code | `env`, `echo $?` |
 | Make a script runnable | `chmod +x script.sh` then `./script.sh` |
 | Lock a secret file | `chmod 600 file` |
 | See processes, find one, stop one | `ps aux`, `pgrep node`, `kill PID` |
