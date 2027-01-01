@@ -17,7 +17,8 @@ This guide is built from study notes written on 25 December 2026, the first day 
 | 7 | Memory: virtual memory, paging, swap and OOM | ✅ Studied |
 | 8 | Services: systemd, systemctl, Nginx and cron | ✅ Studied (8.3, cron, added 1 Jan 2027) |
 | 9 | Command reference | ✅ Studied (9.6, disk usage, added 1 Jan 2027) |
-| 10 | Practice exercise | ⏳ **Pending** |
+| 10 | Shell scripting | ✅ Studied (added 1 Jan 2027) |
+| 11 | Practice exercise | ⏳ **Pending** |
 
 The whole picture, from your keyboard down to the hardware (a diagram added for this guide):
 
@@ -1129,7 +1130,325 @@ A: `df -h` shows how full each mounted filesystem is. `du -sh <folder>` shows ho
 
 A: `df -h` shows how full each filesystem is (`df -m` gives megabytes; the old Unix `dfspace` command does not exist on Ubuntu). `du -sh /data01/*` shows how much each folder uses, and `du -sh /var/* | sort -h` finds the biggest. In a script, `df --output=pcent /` gives the use % to compare with a limit. If the disk is "full" with space left, check inodes with `df -i`; if `df` and `du` disagree, look for deleted but open files with `lsof +L1`.
 
-## Chapter 10: Practice exercise ⏳ Pending
+## Chapter 10: Shell scripting
+
+From the notes of 1 January 2027: a set of shell scripting interview questions. Each one keeps the notes' wording and code. Anything added says so, and where the notes were wrong or out of date, a note beside them says what changed and why. Every command and output marked "(checked)" was run on Ubuntu with Bash for this guide.
+
+### 10.1 Reading command-line arguments
+
+From the notes: the bash shell has special variables reserved to point to the arguments that we pass through a shell script. Bash saves these variables numerically (`$1`, `$2`, `$3`, … `$n`). We also have some special characters which are positional parameters, but their function is closely tied to our command-line arguments.
+
+The special character `$#` stores the total number of arguments. We also have `$@` and `$*` to denote all the arguments. We use `$$` to find the process ID of the current shell script, while `$?` can be used to print the exit code for our script.
+
+(Flagged: the notes call `$@` and `$*` "wildcard characters". They are **special parameters**, not wildcards: a wildcard such as `*` matches file names, see 3.6.)
+
+The script from the notes:
+
+```bash
+#!/bin/sh
+echo "Script Name: $0"
+echo "First Parameter of the script is $1"
+echo "The second Parameter is $2"
+echo "The complete list of arguments is $@"
+echo "Total Number of Parameters: $#"
+echo "The process ID is $$"
+echo "Exit code for the script: $?"
+```
+
+Run it with four arguments:
+
+```bash
+./PositionalParameters.sh learning command line arguments
+```
+
+Output (checked; your process ID will differ):
+
+```text
+Script Name: ./PositionalParameters.sh
+First Parameter of the script is learning
+The second Parameter is command
+The complete list of arguments is learning command line arguments
+Total Number of Parameters: 4
+The process ID is 14289
+Exit code for the script: 0
+```
+
+(Added.) The last line says `0` because `$?` is the exit code of the command just before it (the previous `echo`), not of the whole script. A script's own exit code is set by `exit N`, or by its last command, and the caller reads it with `$?` after the script ends.
+
+More you need for real scripts (added):
+
+- Past 9, use braces: `${10}`, `${11}`. `$10` means `$1` followed by a `0`.
+- `shift` drops `$1` and moves every argument one place left; `shift 2` drops two. It is how you walk through options one by one.
+- Check the count first: `if [ $# -lt 1 ]; then echo "usage: $0 <env>" >&2; exit 1; fi`.
+- A default when the argument is missing: `ENV="${1:-dev}"`.
+- For options like `-v` or `-f file`, use the built-in `getopts`.
+
+Source: [How to Read Command Line Arguments in Shell Scripts? (DigitalOcean)](https://www.digitalocean.com/community/tutorials/read-command-line-arguments-in-shell-scripts).
+
+### 10.2 `$@` vs `$*`
+
+From the notes: `$*` considers an entire set of positional arguments as a single string, whereas `$@` treats each quoted argument as a separate argument.
+
+(Added, and clarified: this difference appears **only inside double quotes**. Unquoted, both split every argument on spaces.) Run with the three arguments `a`, `"b c"` and `d` (checked):
+
+| Written as | What the loop gets | Count |
+| --- | --- | --- |
+| `"$@"` | `a`, `b c`, `d` | 3: each argument kept whole |
+| `"$*"` | `a b c d` | 1: all joined into one string |
+| `$*` or `$@` (no quotes) | `a`, `b`, `c`, `d` | 4: `b c` is broken in two |
+
+So use `"$@"` to pass arguments on unchanged, as in `exec node server.js "$@"`, and `"$*"` only when you want one string, such as a log line.
+
+### 10.3 Standard streams
+
+From the notes: the standard streams in Linux are Standard Input, Standard Output and Standard Error.
+
+(Added.) Each has a number, a **file descriptor**:
+
+| Stream | Number | Default | Redirect it |
+| --- | --- | --- | --- |
+| Standard input (stdin) | 0 | The keyboard | `< file` |
+| Standard output (stdout) | 1 | The terminal | `> file`, `>> file`, `\| next-command` |
+| Standard error (stderr) | 2 | The terminal | `2> file`, `2>/dev/null`, `2>&1` (send it where stdout goes) |
+
+`./deploy.sh > deploy.log 2>&1` saves both output and errors. The order matters: `2>&1 > file` still shows errors on the screen, because stderr was copied to where stdout pointed *before* stdout moved. A pipe `|` carries only stdout, which is why errors still appear when you pipe into `grep`.
+
+### 10.4 Tests: does a file exist, and pattern matching
+
+From the notes: how you will check if a file exists on the filesystem using the condition statement:
+
+```bash
+if [ -f /var/log/messages ]
+then
+echo "File exists."
+fi
+```
+
+(Added: `/var/log/messages` is the main log on Red Hat systems; on Ubuntu it is `/var/log/syslog`.) Other file tests:
+
+| Test | True when |
+| --- | --- |
+| `-e path` | It exists at all (a file, folder or anything else) |
+| `-f path` | It is a regular file |
+| `-d path` | It is a directory |
+| `-s path` | It exists and is not empty |
+| `-r` / `-w` / `-x path` | You can read / write / run it |
+| `! -f path` | It is **not** a file: `if [ ! -f "$CONF" ]; then echo "missing" >&2; exit 1; fi` |
+
+Keep the spaces inside the brackets and quote the variable: `[ -f "$FILE" ]`. `[` is really a command, so `[-f` is "command not found".
+
+From the notes: what is the difference between `[[ $string == "efg*" ]]` and `[[ $string == efg* ]]`?
+
+- `[[ $string == efg* ]]` checks if the string begins with `efg`.
+- `[[ $string == "efg*" ]]` checks if the string is `efg`.
+
+(Corrected: the quoted form checks whether the string is exactly **`efg*`**, with a real star at the end, not `efg`. Quotes switch off the pattern, so the `*` is just a character.) Checked: with `string="efg*"`, the quoted test is true; with `string=efgabc`, the unquoted test is true and the quoted one is false. `[[ ]]` is Bash only; in plain `sh`, use `case "$string" in efg*) … ;; esac`.
+
+### 10.5 Strings and curly braces
+
+From the notes: use `echo` to get part of a string variable: `echo ${variable:x:y}`, where `x` is the starting position and `y` is the string length.
+
+```bash
+variable="Her name is Jen, and she is a developer."
+echo ${variable:12:6}
+
+#Output:
+#Jen, a
+#As J is at index 12 start from 0, and followed by 6 characters
+```
+
+(Checked: the output is `Jen, a`. Counting from 0, `H` is 0, the space after "is" is 11 and `J` is 12; the 6 characters are `J`, `e`, `n`, `,`, a space and `a`.) Leave out the length to go to the end: `${variable:12}`. A negative start counts from the end, but needs a space: `${variable: -10}`.
+
+From the notes: when do we need curly braces around shell variables? To read from the variable (in other words, expand the variable), you must use `$`:
+
+```bash
+$var      # use the variable
+${var}    # same as above
+${var}bar # expand var, and append "bar" too
+$varbar   # same as ${varbar}, i.e expand a variable called varbar, if it exists.
+```
+
+Curly braces are also unconditionally required when:
+
+- expanding array elements, as in `${array[42]}`;
+- using parameter expansion operations, as in `${filename%.*}` (remove extension);
+- expanding positional parameters beyond 9: `"$8 $9 ${10} ${11}"`.
+
+(Added, checked with `f=report.tar.gz`.) The parameter expansions used most:
+
+| Expansion | Result | What it does |
+| --- | --- | --- |
+| `${f%.*}` | `report.tar` | Removes the shortest match of `.*` from the end |
+| `${f%%.*}` | `report` | Removes the longest match from the end |
+| `${f##*.}` | `gz` | Removes the longest match of `*.` from the start: the extension |
+| `${#f}` | `13` | The length of the string |
+| `${f/tar/zip}` | `report.zip.gz` | Replaces the first match |
+| `${1:-dev}` | `dev` if `$1` is empty | A default value |
+
+### 10.6 Exit codes and `$?`
+
+From the notes: the special shell variable `$?` in bash is used to get the exit status of the last command or the most recently executed process. You can use the `$?` variable to check if a command executed successfully or not, and take appropriate actions based on the result. A non-zero (1–255) exit status indicates failure.
+
+```bash
+#!/bin/bash
+
+# Try to copy a file that does not exist
+cp foo.txt bar.txt
+
+# Check the exit status of the cp command
+if [ $? -eq 0 ]; then
+  echo "Copy successful"
+else
+  echo "Copy failed"
+fi
+
+# Output:
+# cp: foo.txt: No such file or directory
+# Copy failed
+```
+
+(Flagged: that error text is from macOS. On Ubuntu, GNU `cp` says `cp: cannot stat 'foo.txt': No such file or directory`, and `$?` is `1` (checked).)
+
+(Added.) The shorter, usual way tests the command directly: `if cp foo.txt bar.txt; then echo "Copy successful"; else echo "Copy failed"; fi`. Read `$?` straight away: the next command, even an `echo`, replaces it. Some codes have a meaning: `126` found but not executable, `127` command not found, `128 + N` killed by signal N (`130` is Ctrl+C, `137` is `kill -9` or the OOM killer).
+
+Source: [How to return exit status codes in Bash (byby.dev)](https://byby.dev/bash-exit-codes).
+
+### 10.7 Handy one-liners
+
+**Rename all `.txt` files to `.log` in a folder.** From the notes:
+
+```bash
+ls | cut -d. -f1 | xargs -i mv {}.txt {}.log
+```
+
+(Flagged, with what was checked.) This works for simple names, but it breaks on others. It was tried in an empty test folder holding `a.txt`, `b.txt`, `my notes.txt`, `v1.2.txt` and `pic.jpg`:
+
+```text
+mv: cannot stat 'pic.txt': No such file or directory
+mv: cannot stat 'v1.txt': No such file or directory
+```
+
+`a`, `b` and `my notes` were renamed, but `v1.2.txt` was skipped. `cut -d. -f1` keeps only the text before the *first* dot, so `v1.2` became `v1`. It also tries every file, not just `.txt` ones. And `xargs -i` is an old spelling of `-I {}`. A safer way uses a loop and parameter expansion (checked, all four `.txt` files renamed, `pic.jpg` untouched):
+
+```bash
+for f in *.txt; do mv -- "$f" "${f%.txt}.log"; done
+```
+
+`*.txt` picks only `.txt` files, `${f%.txt}` removes just the final `.txt`, the quotes keep names with spaces whole, and `--` stops a name starting with `-` being read as an option. For folders inside folders: `find . -type f -name '*.txt' -exec sh -c 'mv -- "$1" "${1%.txt}.log"' _ {} \;`. Try it with `echo mv …` first, to see what would happen.
+
+**Print only the numbers in a line.** From the notes: `grep -oP '\d+'` is used to search for and output only the numeric digits in the text. `\d+` is a regular expression pattern that matches one or more digits. The `-o` flag ensures that only matching patterns are printed, and the `-P` flag enables Perl-compatible regular expressions.
+
+```bash
+echo "finnone-integration [Version=RevNo.201963]" | grep -oP '\d+'
+# Output: 201963
+```
+
+(Checked. Each match goes on its own line, so `"v2 build 45"` gives `2` and `45`. Without `-P`, the same works as `grep -oE '[0-9]+'`, which also runs on systems whose grep lacks `-P`, such as macOS.)
+
+**List file names only, one per line.** From the notes: `ls -1` will only show the file names without any of the other attributes. `ls -1a` will only show all file names, hidden ones too, without any of the other attributes. Store the output in a variable to use later:
+
+```bash
+filelist=`ls -1 /somedir/`
+```
+
+(Added: `$( )` is the modern form of backticks and can be nested: `filelist=$(ls -1 /somedir/)`. Don't loop over `ls` output in scripts: names with spaces or new lines break it. Loop over a glob instead: `for f in /somedir/*; do …; done`.)
+
+**Check whether a zip file contains a folder.** From the notes:
+
+```bash
+unzip -l yourfile.zip | grep -q "/$"
+```
+
+The `unzip -l` command lists the contents of the zip file. The `grep -q "/$"` command searches for a line that ends with a forward slash, indicating a directory. The `-q` option is used to suppress the output; we are only interested in the return code. If the zip file contains a directory, the command will exit with a return code 0. If it does not, the command will exit with a non-zero return code.
+
+```bash
+if unzip -l yourfile.zip | grep -q "/$"; then
+    echo "The zip file contains a directory."
+else
+    echo "The zip file does not contain a directory."
+fi
+```
+
+(Added: on a fresh Ubuntu, install it first with `sudo apt install unzip`. It only sees folders stored as their own entries, which most zip tools do.)
+
+### 10.8 When SSH refuses your key
+
+From the notes: check the SSH log first:
+
+```bash
+tail -n 10 /var/log/secure
+tail -n 10 /var/log/auth.log
+```
+
+(Added: `/var/log/secure` is on Red Hat, CentOS and Amazon Linux; `/var/log/auth.log` is on Ubuntu and Debian. On systems without those files, use `journalctl -u ssh`, or `-u sshd`.)
+
+SSH doesn't like it if your home or `~/.ssh` directories have group write permissions. Your home directory should be writable only by you, `~/.ssh` should be 700, and `authorized_keys` should be 600:
+
+```bash
+chmod 700 /home/user
+chmod 700 /home/user/.ssh
+chmod 600 /home/user/.ssh/authorized_keys
+```
+
+(Added.) The log line to look for is `Authentication refused: bad ownership or modes for directory /home/user`. The rule behind it is sshd's `StrictModes` setting: it refuses keys when these are writable by the group or others, because someone else could then add their own key. `700` on the home folder is the strictest choice; `755`, which is Ubuntu's default, is also accepted. The files must also be owned by the user: `chown -R user:user /home/user/.ssh`.
+
+Source: [SSH Authentication Refused: Bad Ownership or Modes for Directory (ChemiCloud)](https://chemicloud.com/kb/article/ssh-authentication-refused-bad-ownership-or-modes-for-directory/).
+
+### Interview questions
+
+**Q: Rename all `.txt` files to `.log` in a folder.**
+
+A: `for f in *.txt; do mv -- "$f" "${f%.txt}.log"; done`. The notes' `ls | cut -d. -f1 | xargs -i mv {}.txt {}.log` works for simple names, but skips names with more than one dot (such as `v1.2.txt`) and tries every file in the folder. Saying why the loop is safer (only `.txt` files, only the last `.txt` removed, quotes for spaces) is what interviewers want to hear.
+
+**Q: How do you read command-line arguments in a shell script?**
+
+A: `$1`, `$2` … hold the arguments (`${10}` past nine), `$0` the script's name, `$#` how many there are, and `"$@"` all of them, each kept whole. Check `$#` and print a usage line when it is wrong, use `${1:-default}` for optional ones, `shift` to walk through them, and `getopts` for options like `-v`.
+
+**Q: Name the standard streams in Linux.**
+
+A: Standard input (0), standard output (1) and standard error (2). Redirect them with `<`, `>` and `2>`; `2>&1` sends errors where output goes, and `2>/dev/null` throws them away.
+
+**Q: What is the difference between `$@` and `$*`?**
+
+A: Inside double quotes, `"$@"` gives each argument as a separate word, spaces and all, while `"$*"` joins them into one string. Without quotes, both split on spaces. Use `"$@"` to pass arguments on.
+
+**Q: How do you check if a file exists using a condition?**
+
+A: `if [ -f /var/log/messages ]; then echo "File exists."; fi`. `-f` is a regular file, `-d` a folder, `-e` anything, and `!` turns a test around. Quote variables inside: `[ -f "$FILE" ]`.
+
+**Q: How do you get part of a string variable?**
+
+A: `${variable:start:length}`, counting from 0. With `variable="Her name is Jen, and she is a developer."`, `echo ${variable:12:6}` prints `Jen, a`.
+
+**Q: What is the difference between `[[ $string == "efg*" ]]` and `[[ $string == efg* ]]`?**
+
+A: Unquoted, `efg*` is a pattern: true when the string starts with `efg`. Quoted, it is plain text: true only when the string is exactly `efg*`, star included.
+
+**Q: SSH refuses your key, though it is in `authorized_keys`. What do you check?**
+
+A: The log (`/var/log/auth.log` on Ubuntu, `/var/log/secure` on Red Hat) for "bad ownership or modes". Then the permissions: the home folder not writable by the group or others, `~/.ssh` at `700`, `authorized_keys` at `600`, all owned by the user. sshd's `StrictModes` refuses keys otherwise.
+
+**Q: What is the special shell variable `$?`?**
+
+A: The exit status of the last command: `0` is success, 1 to 255 is failure. Read it right away, since the next command replaces it, or test the command directly with `if command; then …`.
+
+**Q: What does `grep -oP '\d+'` do?**
+
+A: It prints only the runs of digits in the input, one per line: `-o` prints just the matching part, `-P` turns on Perl-style patterns, where `\d` means a digit. `grep -oE '[0-9]+'` does the same without `-P`.
+
+**Q: How do you list only file names, one per line?**
+
+A: `ls -1` (and `ls -1a` to include hidden files). Save it with `filelist=$(ls -1 /somedir/)`, but in scripts loop over a glob (`for f in /somedir/*`) rather than over `ls` output.
+
+**Q: How do you check whether a zip file contains a folder?**
+
+A: `unzip -l file.zip | grep -q "/$"`: folder entries end with `/`, and `grep -q` prints nothing but exits with `0` when it finds one, so it fits straight into an `if`.
+
+**Q: When do you need curly braces around a shell variable?**
+
+A: When text follows the name (`${var}bar`, not `$varbar`), for array elements (`${array[42]}`), for parameter expansion (`${filename%.*}`, `${var:-default}`), and for positional parameters past 9 (`${10}`).
+
+## Chapter 11: Practice exercise ⏳ Pending
 
 Run these commands in your Ubuntu terminal, one at a time:
 
@@ -1198,6 +1517,9 @@ Quick lookup:
 | See the environment, the last exit code | `env`, `echo $?` |
 | Make a script runnable | `chmod +x script.sh` then `./script.sh` |
 | Debug a script | `bash -x script.sh`, `bash -n script.sh`, `shellcheck script.sh` |
+| Rename every .txt to .log | `for f in *.txt; do mv -- "$f" "${f%.txt}.log"; done` |
+| Check a file exists | `[ -f "$FILE" ]` (`-d` folder, `-e` anything) |
+| Save output and errors | `cmd > out.log 2>&1` |
 | Lock a secret file | `chmod 600 file` |
 | See the default permissions for new files | `umask` (0002 gives files 664, 0022 gives 644) |
 | See processes, find one, stop one | `ps aux`, `pgrep node`, `kill PID` |
