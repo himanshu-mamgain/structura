@@ -1394,6 +1394,90 @@ chmod 600 /home/user/.ssh/authorized_keys
 
 Source: [SSH Authentication Refused: Bad Ownership or Modes for Directory (ChemiCloud)](https://chemicloud.com/kb/article/ssh-authentication-refused-bad-ownership-or-modes-for-directory/).
 
+### 10.9 Functions
+
+(Added from the owner's practice scripts of 1 January 2027.) A function is a named block of commands. Define it first, then call it by name. Inside it, `$1`, `$2` and `"$@"` are the function's own arguments, not the script's. `local` keeps a variable inside the function.
+
+```bash
+greet() {
+    local name="$1"
+    echo "Hello, $name"
+}
+
+greet "DevOps"      # Hello, DevOps   (checked)
+```
+
+**`return` is a status, not a result.** It sets `$?` and holds only 0 to 255, so a bigger number wraps around (300 becomes 300 − 256 = 44):
+
+```bash
+add_status() { return $(($1 + $2)); }
+
+add_status 2 3; echo $?        # 5    (checked)
+add_status 200 100; echo $?    # 44   (checked)
+```
+
+To get a value back, print it and capture it with `$( )`:
+
+```bash
+add() { echo $(($1 + $2)); }
+
+sum=$(add 200 100)
+echo "The sum is $sum"         # The sum is 300   (checked)
+```
+
+Use `return 0` or `return 1` for yes or no, so the function fits straight into an `if`:
+
+```bash
+is_file() { [ -f "$1" ]; }     # returns the status of its last command
+
+if is_file /etc/hostname; then echo "found"; fi    # found   (checked)
+```
+
+**A function can replace a command.** One named `echo` runs instead of the built-in `echo`. Inside it, call `builtin echo`, or it calls itself forever. `unset -f echo` removes it. For other programs, `command ls` skips a function named `ls`.
+
+```bash
+echo() { builtin echo "LOG: $*"; }
+
+echo one two        # LOG: one two   (checked)
+unset -f echo
+```
+
+### 10.10 Controlling how a script exits
+
+(Added.) `exit N` stops the script there, and `N` (0 to 255) is the `$?` its caller reads. Inside a function, `return` leaves only the function, while `exit` ends the whole script. Typed in your terminal, `exit` closes that shell.
+
+```bash
+cd "$LOG_DIR" || exit 1                               # stop if this one command fails
+mkdir -p backup || { echo "mkdir failed" >&2; exit 2; }
+```
+
+To stop on any failure, put this near the top:
+
+```bash
+set -euo pipefail
+```
+
+| Option | What it does |
+| --- | --- |
+| `-e` | Stops when a command fails. Commands tested by `if`, `||` or `&&` don't count (except the last one in the chain) |
+| `-u` | Stops when you use a variable that was never set |
+| `-o pipefail` | A pipeline (commands joined by a pipe) fails if any command in it fails, not only the last |
+
+Watch out with `grep`: it exits with `1` when it finds nothing, even `grep -c`, which still prints `0`. With `set -e`, that stops the script:
+
+```bash
+count=$(grep -c "ERROR" app.log)             # no match: the script stops here
+count=$(grep -c "ERROR" app.log || true)     # no match: count is 0, the script goes on
+```
+
+A `trap` runs a command when the script ends, however it ends. Use it to delete temporary files:
+
+```bash
+trap 'echo "script ended with status $?"' EXIT
+exit 2
+# script ended with status 2   (checked)
+```
+
 ### Interview questions
 
 **Q: Rename all `.txt` files to `.log` in a folder.**
@@ -1447,6 +1531,14 @@ A: `unzip -l file.zip | grep -q "/$"`: folder entries end with `/`, and `grep -q
 **Q: When do you need curly braces around a shell variable?**
 
 A: When text follows the name (`${var}bar`, not `$varbar`), for array elements (`${array[42]}`), for parameter expansion (`${filename%.*}`, `${var:-default}`), and for positional parameters past 9 (`${10}`).
+
+**Q: How do you return a value from a Bash function?**
+
+A: Print it and capture it: `sum=$(add 200 100)`. `return` only sets an exit status from 0 to 255, so use it for success or failure.
+
+**Q: What does `set -euo pipefail` do?**
+
+A: The script stops when a command fails (`-e`) or a variable is unset (`-u`), and a pipeline fails if any part of it fails. Commands tested by `if` or `||` don't stop it. A `grep` with no match counts as a failure, so add `|| true` where no match is fine.
 
 ## Chapter 11: Practice exercise ⏳ Pending
 
@@ -1520,6 +1612,8 @@ Quick lookup:
 | Rename every .txt to .log | `for f in *.txt; do mv -- "$f" "${f%.txt}.log"; done` |
 | Check a file exists | `[ -f "$FILE" ]` (`-d` folder, `-e` anything) |
 | Save output and errors | `cmd > out.log 2>&1` |
+| Get a value from a function | `result=$(my_func)` |
+| Stop a script on errors | `set -euo pipefail` |
 | Lock a secret file | `chmod 600 file` |
 | See the default permissions for new files | `umask` (0002 gives files 664, 0022 gives 644) |
 | See processes, find one, stop one | `ps aux`, `pgrep node`, `kill PID` |
