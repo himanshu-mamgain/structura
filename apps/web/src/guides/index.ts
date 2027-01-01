@@ -23,7 +23,7 @@ export const GUIDES: GuideMeta[] = [
   {
     id: 'linux-os-fundamentals',
     title: 'Linux and Operating System Fundamentals for DevOps',
-    blurb: 'From study notes: the kernel, Unix, GNU and distributions, terminal vs shell vs Bash, the file tree and permissions, processes, threads and scheduling, virtual memory and the OOM killer, systemd and Nginx, with interview questions after every chapter.',
+    blurb: 'From study notes: the kernel, Unix, GNU and distributions, terminal vs shell vs Bash, the file tree and permissions, processes, threads and scheduling, virtual memory and the OOM killer, systemd, Nginx and cron, and shell scripting (arguments, tests, strings, exit codes, debugging), with interview questions after every chapter.',
     area: 'infra',
     topics: ['processes-threads', 'docker-vs-vm', 'load-balancer'],
     updated: '2026-12-25',
