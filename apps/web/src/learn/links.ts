@@ -181,6 +181,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'web-attacks', section: 'Path traversal', terms: ['path traversal', 'directory traversal'] },
   { topic: 'web-attacks', section: 'Security headers in one place', terms: ['Content-Security-Policy', 'security headers'] },
   { topic: 'web-attacks', section: 'What a web attack is', terms: ['OWASP Top 10', 'OWASP'], exact: true },
+  { topic: 'dns', terms: ['recursive resolver', 'DNS resolver', 'DNS resolution', 'DNS TTL', 'authoritative server', 'authoritative name server', 'nameserver', 'name server'] },
   { topic: 'cdn', terms: ['CDN', 'CDNs'], exact: true },
   { topic: 'cdn', terms: ['content delivery network', 'edge cache', 'edge caches'] },
   { topic: 'url-shortener', section: 'URL, URI and URN', terms: ['URI', 'URIs', 'URN', 'URNs'], exact: true, inTopic: true },

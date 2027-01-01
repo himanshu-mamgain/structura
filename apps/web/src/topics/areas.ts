@@ -112,6 +112,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'llm-guardrails': 'ai',
   'agent-context': 'ai',
   'global-load-balancing': 'infra',
+  dns: 'infra',
   'service-discovery': 'infra',
   'websocket-scaling': 'development',
   'ai-agent': 'ai',

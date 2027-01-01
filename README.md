@@ -29,7 +29,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 
 ## Topics
 
-87 topics in four areas. A deep note is the long Read-mode article; "Asked at" lists the companies with a linked interview report.
+88 topics in four areas. A deep note is the long Read-mode article; "Asked at" lists the companies with a linked interview report.
 
 ### Development (41)
 
@@ -103,6 +103,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Application Load Balancer](https://himanshu-mamgain.github.io/structura/topic/aws-alb/) | Intermediate | ✓ |  |  |  |  |
 | [AWS VPC Networking](https://himanshu-mamgain.github.io/structura/topic/aws-vpc/) | Intermediate | ✓ | Amazon, Mercor |  |  |  |
 | [CDN: Content Delivery Network](https://himanshu-mamgain.github.io/structura/topic/cdn/) | Intermediate | ✓ | Google, Tesla |  |  |  |
+| [DNS: How a Name Becomes an IP Address](https://himanshu-mamgain.github.io/structura/topic/dns/) | Beginner | ✓ |  |  |  |  |
 | [Edge Security: Bot Challenges and CSRF Tokens](https://himanshu-mamgain.github.io/structura/topic/edge-bot-protection/) | Intermediate | ✓ | Amazon, Meta, Razorpay |  |  |  |
 | [OSI Model and TCP/IP: One Request Through the Layers](https://himanshu-mamgain.github.io/structura/topic/osi-model/) | Beginner | ✓ | Workday, Mercor, PayPal, ByteDance, Tesla |  |  |  |
 | [ECS on Fargate](https://himanshu-mamgain.github.io/structura/topic/aws-ecs-fargate/) | Intermediate | ✓ |  |  |  |  |
