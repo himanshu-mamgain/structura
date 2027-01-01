@@ -1,6 +1,6 @@
 # AWS EC2 Hands-On: Key Pairs, SSH, Security Groups, Purchase Options, Instance Types, EBS and Network Protocols
 
-This guide starts from a real first session on AWS, on 1 January 2027: create a **key pair**, launch an **EC2 instance**, and connect to it with **SSH**. It then goes deep into what that session raised: what a security group is, how you can pay for EC2 (On-Demand, Spot and the rest), which instance type to pick, where an instance keeps its data (EBS network storage vs the physical instance store), and the network protocols underneath it all, down to reading `ss -tlnp`.
+This guide starts from a real first session on AWS, on 1 January 2027: create a **key pair**, launch an **EC2 instance**, connect to it with **SSH**, and use **user data** to install the Apache web server and serve a page. It then goes deep into what that session raised: what a security group is, how you can pay for EC2 (On-Demand, Spot and the rest), which instance type to pick, where an instance keeps its data (EBS network storage vs the physical instance store), and the network protocols underneath it all, down to reading `ss -tlnp`.
 
 > 💡 **How to read this guide**: Everything here is about the real service, marked **☁️ Real AWS**. The session's own commands and their outputs were not recorded, so this guide shows the standard commands for each step and says so. It never invents an output and presents it as yours. Numbers that AWS can change (prices, quotas, warning times) were checked against AWS's documentation on 1 January 2027, and the pages are listed under Sources.
 
@@ -12,6 +12,7 @@ This guide starts from a real first session on AWS, on 1 January 2027: create a 
 | 2 | Launch an EC2 instance | ✅ Done |
 | 3 | Connect to it with SSH | ✅ Done |
 | 3b | Create a new security group with the instance, with ports 22 and 80 | ✅ Done (see 2.6) |
+| 3c | Install Apache (httpd) with user data and serve a basic web page | ✅ Done (see 1.6) |
 | 4 | Read the instance's security group, then tighten SSH to your IP only | ⏳ **Pending** |
 | 5 | Run a web server, open port 80, and find it in `ss -tlnp` | ⏳ **Pending** |
 | 6 | Compare On-Demand and Spot prices for your instance type | ⏳ **Pending** |
@@ -137,6 +138,45 @@ Two ways to log in without opening port 22 at all: **EC2 Instance Connect** (a b
 
 **Hardening a server** (in `/etc/ssh/sshd_config`, then `sudo systemctl reload sshd`, or `ssh` on Ubuntu): `PermitRootLogin no` (no direct root login), `PasswordAuthentication no` (keys only), and `AllowUsers ec2-user` (only named users). Keep your current session open while you test the change in a second terminal, so a mistake cannot lock you out.
 
+### 1.6 User data: install Apache on first boot
+
+Recorded on 1 January 2027 (from what was said, not from the console): **user data** was used to install **httpd**, the Apache web server, so the instance served a basic web page. The exact script was not recorded, so below is the standard one for Amazon Linux 2023, explained line by line.
+
+**What user data is.** When you launch an instance, you can paste a script into **Advanced details → User data**. **cloud-init**, the setup program that runs when a cloud Linux server boots, runs it for you. From AWS's documentation:
+
+- It runs **once, at the first boot** of the instance, by default. Stopping and starting, or rebooting, does not run it again.
+- Shell scripts run **as root**, so don't put `sudo` in them.
+- It is limited to **16 KB**, before base64 encoding.
+- Its output goes to **`/var/log/cloud-init-output.log`**, which is the first place to look when something didn't install.
+
+Without user data, you would SSH in and type the same commands on every new server, by hand. With it, every instance, including ones an Auto Scaling group starts at 3 a.m., configures itself.
+
+**The script** (Amazon Linux 2023; the first line must be `#!/bin/bash`):
+
+```bash
+#!/bin/bash
+dnf update -y
+dnf install -y httpd
+systemctl enable --now httpd
+echo "<h1>Hello from $(hostname -f)</h1>" > /var/www/html/index.html
+```
+
+Line by line: `#!/bin/bash` tells cloud-init this is a shell script (the shebang, see the Linux guide). `dnf update -y` installs the latest package updates, with `-y` answering yes for you, since nobody is there to type. `dnf install -y httpd` installs Apache; on Amazon Linux its package and service are called `httpd`. `systemctl enable --now httpd` starts the web server now and at every boot. The `echo` writes a page into `/var/www/html/`, the folder Apache serves; `$(hostname -f)` puts the server's name in it, which is handy later to see which instance behind a load balancer answered.
+
+On Ubuntu the names differ: `apt-get update && apt-get install -y apache2`, the service is `apache2`, and the folder is the same `/var/www/html/`. AWS's own shell example uses the older `yum` and `service httpd start` commands of Amazon Linux 2; on Amazon Linux 2023, `dnf` and `systemctl` are the current ones.
+
+**Checking it worked:**
+
+1. Allow inbound TCP **80** in the security group (the session's group already has it, see 2.6).
+2. Open `http://<public IP>` in a browser, with **http**, not https: nothing listens on 443. Or from your laptop: `curl http://<public IP>`.
+3. If it doesn't load, SSH in and check, in order: `sudo tail -50 /var/log/cloud-init-output.log` (did the script fail?), `systemctl status httpd` (is it running?), `sudo ss -tlnp | grep :80` (is it listening on port 80?), then `curl localhost` (does it answer on the machine itself?). If `curl localhost` works but the browser times out, the problem is the network: the security group, the public IP or the route table.
+
+**Seeing the user data of an instance:** from your laptop, `aws ec2 describe-instance-attribute --instance-id i-1234567890abcdef0 --attribute userData --output text --query "UserData.Value" | base64 --decode` (AWS's documented command; the ID is an example). From inside, it is in the instance metadata at `http://169.254.169.254/latest/user-data` (with an IMDSv2 token, as in 3.2).
+
+> ⚠️ **Never put secrets in user data.** Anyone who can read the instance's attributes, and any program on the instance, can read it back, and AWS notes the script is not deleted after it runs (it stays under `/var/lib/cloud/instances/`). Give the instance an IAM role and fetch secrets from Secrets Manager or Parameter Store when the script runs. Also delete those leftover scripts before you make an AMI from the instance.
+
+> ⚠️ **Editing user data later does nothing by itself.** It runs at first boot only, so a changed script needs a new instance (or a launch template version for an Auto Scaling group). For anything bigger than a few commands, bake an AMI, or use Ansible or Systems Manager.
+
 ### Interview questions
 
 **Q: What is a key pair in EC2, and what happens if you lose the private key?**
@@ -162,6 +202,14 @@ A: Through a host that can reach it, with SSH port forwarding: `ssh -i key.pem -
 **Q: What does `ssh -v` help with?**
 
 A: It prints each step of the connection: which key files are tried, which authentication methods the server offers, and where it fails. It tells you quickly whether the problem is the network, the host key, the user name or the key.
+
+**Q: What is EC2 user data, and when does it run?**
+
+A: A script (or cloud-init configuration) given at launch that cloud-init runs as root on the instance's first boot only, by default. It is used to install and start software, such as `dnf install -y httpd` and `systemctl enable --now httpd`, so every new instance sets itself up. It is limited to 16 KB, its output is in `/var/log/cloud-init-output.log`, and it must not hold secrets.
+
+**Q: Your user data installed Apache, but the page doesn't load. How do you debug it?**
+
+A: From the outside in: is port 80 allowed in the security group and am I using `http://`, then SSH in and read `/var/log/cloud-init-output.log` for errors, check `systemctl status httpd` and `sudo ss -tlnp` for port 80, and `curl localhost`. If it answers locally but not from outside, it is the network path; if not even locally, it is the script or the service.
 
 ## Chapter 2: Security groups
 
@@ -640,6 +688,8 @@ A: DNS turns the name into an IP address (usually over UDP 53). The browser open
 
 | I want to… | Command or setting |
 | --- | --- |
+| Set up a server at first boot | User data: `#!/bin/bash`, `dnf install -y httpd`, `systemctl enable --now httpd` |
+| See why user data failed | `sudo tail -50 /var/log/cloud-init-output.log` |
 | Protect my private key | `chmod 400 my-key.pem` |
 | Debug a failing SSH login | `ssh -v -i my-key.pem ec2-user@<IP>` |
 | Reach a private port through SSH | `ssh -L 8080:localhost:80 ec2-user@<IP>` |
@@ -675,6 +725,7 @@ A: DNS turns the name into an IP address (usually over UDP 53). The browser open
 
 Checked on 1 January 2027:
 
+- [Run commands when you launch an EC2 instance with user data input](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html) (first boot only, as root, 16 KB, the log file)
 - [Amazon EC2 instance purchasing options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html)
 - [Amazon EC2 pricing](https://aws.amazon.com/ec2/pricing/) (Spot up to 90%, Savings Plans up to 72%, per-second billing with a 60-second minimum)
 - [Amazon EC2 Reserved Instances pricing](https://aws.amazon.com/ec2/pricing/reserved-instances/) (up to 72% Standard, 66% Convertible)
