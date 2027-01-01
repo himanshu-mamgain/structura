@@ -231,7 +231,7 @@ export const BACKEND_ROADMAP: BackendSection[] = [
       c('Design Rate Limiter', ['rate-limiter']),
       c('Design Distributed Job Scheduler', ['job-scheduler']),
       c('Design File Storage System (Google Drive)', ['file-sync', 'object-storage', 's3-file-upload']),
-      c('Design Search Engine', ['web-crawler', 'search-autocomplete']),
+      c('Design Search Engine', ['web-crawler', 'search-engine', 'search-autocomplete']),
       c('Design Real-Time Chat System', ['chat-system', 'websocket-scaling']),
     ],
   },

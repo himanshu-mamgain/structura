@@ -85,6 +85,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'sd-queue-types', title: 'Which kind of queue', detail: 'Standard or FIFO, priority, delay, pub/sub, request/reply, in memory, and what to do when a queue is full.', topic: 'queue-types', guides: ['explaining-the-4-most-commonly-used-types-of-queues-in-a-single-diagram'] },
       { id: 'sd-chat', title: 'A chat system', detail: 'WebSockets, presence and message ordering.', topic: 'chat-system' },
       { id: 'sd-email', title: 'An email service', detail: 'SMTP, MX records, retries and bounces, spam checks, and storing and searching mail.', topic: 'email-service', guides: ['how-is-email-delivered'] },
+      { id: 'sd-live-comments', title: 'Live comments on a live stream', detail: 'Fan-out to a million viewers: gateways, one Pub/Sub channel, batching and sampling, SSE.', topic: 'live-comments', guides: ['shortlong-polling-sse-websocket'] },
       { id: 'sd-websockets', title: 'Scaling WebSockets vs HTTP', detail: 'Connections not requests, pub/sub between servers, pings, reconnect storms and Socket.IO.', topic: 'websocket-scaling', guides: ['shortlong-polling-sse-websocket'] },
       { id: 'sd-scheduler', title: 'A distributed job scheduler', detail: 'Cron at scale: due-time polling, leased runs, retries and dead letters.', topic: 'job-scheduler', guides: ['scale-distributed-task-scheduling-3-parts-at-pagerduty'] },
       { id: 'sd-video-calls', title: 'Video conferencing', detail: 'Live video calls: signaling, WebRTC, STUN and TURN, SFU vs MCU vs mesh, and simulcast.', topic: 'video-conferencing', guides: ['top-4-most-popular-use-cases-for-udp'] },
@@ -150,6 +151,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-tracing', title: 'Distributed tracing', detail: 'Following one request across services: trace ids, spans, the traceparent header, head and tail sampling.', topic: 'distributed-tracing', guides: ['push-vs-pull-in-metrics-collecting-systems'] },
       { id: 'cl-ad-clicks', title: 'Ad click aggregator', detail: 'Counting clicks in windows, late events, duplicates and exact billing.', topic: 'ad-click-aggregator', guides: ['scale-stream-data-deduplication'] },
       { id: 'cl-food-delivery', title: 'Food delivery', detail: 'The order state machine, matching a courier to a kitchen, sending them just in time and live tracking.', topic: 'food-delivery', guides: ['proximity-service'] },
+      { id: 'cl-search-engine', title: 'Search engine', detail: 'The inverted index, analyzers, BM25 ranking, shards, scatter-gather and keeping the index in sync.', topic: 'search-engine' },
       { id: 'cl-top-k', title: 'Top-K trending', detail: 'Finding the most-used hashtags in a stream with a count-min sketch, a small heap, merging workers and an exact recount.', topic: 'top-k-trending' },
       { id: 'cl-dist-counter', title: 'Distributed counter', detail: 'Likes and views on a viral post: one hot row, sharded counters, a Redis buffer, unique viewers with HyperLogLog and a nightly recount.', topic: 'distributed-counter' },
       { id: 'cl-tsdb', title: 'Time series database', detail: 'How metrics are stored: series and labels, a write-ahead log, Gorilla compression, 2-hour blocks, rollups and the cardinality trap.', topic: 'time-series-database', guides: ['time-series-db-tsdb-in-20-lines'] },
@@ -164,6 +166,7 @@ export const ROADMAP: RoadmapPart[] = [
     steps: [
       { id: 'cl-graph', title: 'Social graph', detail: 'Friends of friends across shards.', topic: 'social-graph' },
       { id: 'cl-exchange', title: 'A stock exchange', detail: 'Price-time priority, a single-threaded matching engine and a replayable journal.', topic: 'stock-exchange', guides: ['design-stock-exchange'] },
+      { id: 'cl-online-judge', title: 'An online judge (LeetCode)', detail: 'Running strangers\' code: a job queue, sandboxes with CPU, memory and system call limits, hidden tests and a contest leaderboard.', topic: 'online-judge', guides: ['primer-asynchronism'] },
       { id: 'cl-surge', title: 'Surge pricing', detail: 'Supply, demand and real-time pricing by area.', topic: 'uber-surge' },
       { id: 'cl-transactions', title: 'Distributed transactions', detail: 'One checkout across three services: two-phase commit, sagas, undo steps and idempotent retries.', topic: 'distributed-transactions', guides: ['orchestration-vs-choreography-microservices', 'scale-life-beyond-distributed-transactions'] },
     ],
@@ -204,6 +207,7 @@ export const ROADMAP: RoadmapPart[] = [
     why: 'Load balancers spread requests; CDNs cache close to users; a gateway guards the front door.',
     steps: [
       { id: 'sd-osi', title: 'The OSI model and TCP/IP', detail: 'The seven layers, TCP vs UDP, QUIC, and one request from the keyboard to the server with its round trips.', topic: 'osi-model', guides: ['what-is-osi-model', 'how-does-the-domain-name-system-dns-lookup-work'] },
+      { id: 'sd-dns', title: 'DNS', detail: 'How a name becomes an IP address: resolvers, root and TLD servers, caching and TTL.', topic: 'dns' },
       { id: 'sd-load-balancer', title: 'Load balancing', detail: 'Spreading requests, health checks, and layer 4 vs layer 7.', topic: 'load-balancer' },
       { id: 'sd-cdn', title: 'CDNs', detail: 'Caching at the edge, close to users.', topic: 'cdn' },
       { id: 'sd-edge-security', title: 'Edge security and CSRF', detail: 'Bot challenges, TLS fingerprints, Turnstile, and the CSRF tokens that stop other sites using your cookies.', topic: 'edge-bot-protection' },
@@ -272,6 +276,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'aws-cicd', title: 'CI/CD with blue/green deploys', detail: 'CodePipeline, CodeBuild and CodeDeploy, with an alarm that rolls back.', topic: 'aws-ecs-fullstack', guides: ['aws-ecs-fullstack-cicd', 'cicd-pipeline-explained-in-simple-terms'] },
       { id: 'aws-global-lb', title: 'Global vs local load balancing', detail: 'Route 53 or Global Accelerator picks the region, API Gateway checks the request, the ALB picks the server.', topic: 'global-load-balancing' },
       { id: 'aws-dr', title: 'Disaster recovery across regions', detail: 'RTO and RPO, the four strategies from backup and restore to active/active, and why replicas are not backups.', topic: 'aws-disaster-recovery', guides: ['cloud-disaster-recovery-strategies'] },
+      { id: 'cl-logs', title: 'Log aggregation', detail: 'Collecting log lines from every host: agents, a Kafka buffer, indexers, full-text or label indexes, and hot and cold storage.', topic: 'log-aggregation', guides: ['scale-distributed-logging'] },
     ],
   },
   {
@@ -341,6 +346,17 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'db-pagination', title: 'Pagination at scale', detail: 'Why OFFSET slows down on deep pages, keyset cursors on (created_at, id), previous pages, and totals without COUNT(*).', topic: 'pagination', guides: ['how-do-we-perform-pagination-in-api-design'] },
       { id: 'db-bloom', title: 'Bloom filters', detail: 'A tiny bit array that says "definitely not" or "maybe": sizing it, its false positives, and where it guards a database.', topic: 'bloom-filter', guides: ['db-bloom-filter'] },
       { id: 'db-pagination-practice', title: 'Switch one list to cursors', detail: 'Time an endpoint at page 1 and page 5k with EXPLAIN ANALYZE, add the (created_at, id) index, move it to a cursor, and time it again.', practice: true },
+    ],
+  },
+  {
+    id: 'db-cdc',
+    area: 'databases',
+    stage: 'Advanced',
+    title: 'Streaming changes out of a database',
+    why: 'Read the database log to feed search, caches and warehouses, without losing or double-counting a change.',
+    steps: [
+      { id: 'db-cdc-topic', title: 'Change data capture', detail: 'Log-based capture vs polling and triggers, replication slots, snapshots, at-least-once delivery and idempotent consumers.', topic: 'change-data-capture', guides: ['change-data-capture-key-to-leverage-real-time-data', 'delivery-semantics'] },
+      { id: 'db-cdc-practice', title: 'Stream a table into a search index', detail: 'Run Postgres, Debezium and Kafka in Docker Compose, then update, delete and replay a row and watch each event.', practice: true },
     ],
   },
   {

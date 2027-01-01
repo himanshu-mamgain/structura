@@ -1,4 +1,4 @@
-import { ChartGantt, Camera, RadioTower, HardDrive, Hotel, GitCompareArrows, FileStack, ChartSpline, ThumbsUp, Activity, BookUser, Bell, BellRing, Bike, Blocks, BookOpenCheck, Bot, Boxes, BrainCircuit, Bug, CalendarClock, Car, ChartCandlestick, ChartScatter, Clapperboard, Component, ClipboardPaste, Cloud, CloudUpload, Container, Copy, CopyCheck, Cpu, CreditCard, Crown, DatabaseBackup, DatabaseZap, DoorOpen, Earth, FileCode2, FileLock, FilePenLine, FingerprintPattern, Flame, FolderSync, Gauge, Globe, Handshake, Hexagon, History, IdCard, Inbox, IndianRupee, KeyRound, Layers, LifeBuoy, Link, Link2, ListChecks, ListEnd, ListOrdered, LockKeyhole, type LucideIcon, Mail, MapPin, MemoryStick, MessageSquareText, MessagesSquare, Microchip, MousePointerClick, Network, Orbit, PiggyBank, Podium, Puzzle, Radio, RefreshCw, Rocket, Route, Router, Rows3, Scale, ScanSearch, ServerCog, Shapes, Share2, ShieldAlert, ShieldBan, ShieldCheck, Ship, SlidersHorizontal, Split, TextSearch, Ticket, Trophy, Undo2, Unplug, Video, Warehouse, Waypoints, Webhook, Workflow, Wrench, Zap } from 'lucide-react'
+import { ChartGantt, Camera, RadioTower, HardDrive, Hotel, GitCompareArrows, FileStack, ChartSpline, ThumbsUp, Activity, BookUser, Bell, BellRing, Bike, Blocks, BookOpenCheck, Bot, Boxes, BrainCircuit, Bug, CalendarClock, Car, ChartCandlestick, ChartScatter, Clapperboard, Component, ClipboardPaste, Cloud, CloudUpload, Container, Copy, CopyCheck, Cpu, CreditCard, Crown, DatabaseBackup, DatabaseZap, DoorOpen, Earth, FileCode2, FileLock, FilePenLine, FingerprintPattern, Flame, FolderSync, Gauge, Globe, Handshake, Hexagon, History, IdCard, Inbox, IndianRupee, KeyRound, Layers, LifeBuoy, Link, Link2, ListChecks, ListEnd, ListOrdered, LockKeyhole, type LucideIcon, Mail, MapPin, MemoryStick, MessageSquareText, MessagesSquare, Microchip, MousePointerClick, Network, Orbit, PiggyBank, Podium, Puzzle, Radio, RefreshCw, Rocket, Route, Router, Rows3, Scale, ScanSearch, ServerCog, Shapes, Share2, ShieldAlert, ShieldBan, ShieldCheck, Ship, SlidersHorizontal, Split, TextSearch, Ticket, Trophy, Undo2, Unplug, Video, Warehouse, Waypoints, Webhook, Workflow, Wrench, Zap, FileSearch, SquareTerminal, Rss, ScrollText } from 'lucide-react'
 
 const ICONS: Record<string, LucideIcon> = {
   'url-shortener': Link2,
@@ -36,6 +36,7 @@ const ICONS: Record<string, LucideIcon> = {
   'job-scheduler': CalendarClock,
   'webhook-delivery': Webhook,
   'distributed-tracing': ChartGantt,
+  'online-judge': SquareTerminal,
   'video-conferencing': Video,
   cdn: Earth,
   'osi-model': Layers,
@@ -53,7 +54,9 @@ const ICONS: Record<string, LucideIcon> = {
   'collaborative-editing': FilePenLine,
   'leader-election': Crown,
   'gossip-protocol': RadioTower,
+  'live-comments': MessageSquareText,
   'service-discovery': BookUser,
+  dns: Route,
   locking: LockKeyhole,
   'distributed-cache': MemoryStick,
   'database-sharding': Blocks,
@@ -70,6 +73,7 @@ const ICONS: Record<string, LucideIcon> = {
   'tool-calling': Wrench,
   pagination: ListEnd,
   'saga-outbox': Undo2,
+  'change-data-capture': Rss,
   'event-sourcing-cqrs': History,
   'web-push': BellRing,
   's3-file-upload': CloudUpload,
@@ -80,6 +84,8 @@ const ICONS: Record<string, LucideIcon> = {
   'google-maps': Route,
   'bloom-filter': ScanSearch,
   'top-k-trending': Flame,
+  'search-engine': FileSearch,
+  'log-aggregation': ScrollText,
   'flash-sale': Zap,
   'distributed-counter': ThumbsUp,
   'time-series-database': ChartSpline,

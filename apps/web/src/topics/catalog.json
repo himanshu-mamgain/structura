@@ -1348,6 +1348,49 @@
   "simulator": true
  },
  {
+  "id": "dns",
+  "title": "DNS: How a Name Becomes an IP Address",
+  "blurb": "Resolvers, root, TLD and authoritative servers, caching and TTL",
+  "difficulty": "Beginner",
+  "area": "infra",
+  "guides": [
+   "primer-domain-name-system",
+   "how-does-the-domain-name-system-dns-lookup-work",
+   "dns-record-types-you-should-know",
+   "scale-dynamic-anycast-dns-infrastructure-at-hulu"
+  ],
+  "explanation": {
+   "summary": "The Domain Name System turns names people remember into the IP addresses computers use. A Recursive Resolver walks a tree of servers (root, then TLD, then authoritative) and caches each answer for its TTL, so most lookups are answered from a cache close to the user.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "edge-bot-protection",
   "title": "Edge Security: Bot Challenges and CSRF Tokens",
   "blurb": "Why a copied curl fails in Postman: edge bot checks, challenge cookies, TLS fingerprints, Turnstile and CSRF tokens, layer by layer",
@@ -1580,6 +1623,48 @@
   ],
   "explanation": {
    "summary": "In a cluster of hundreds of machines, each one must know who is alive. Asking a central server fails when it dies, and all-to-all heartbeats grow with the square of the cluster. Gossip fixes both: each node pings one peer per second and tells a few random peers what it knows, so news reaches everyone in a handful of rounds.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "live-comments",
+  "title": "Live Comments (Live Video Chat)",
+  "blurb": "How one comment reaches a million viewers of a live stream in about a second",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "primer-asynchronism",
+   "primer-communication",
+   "primer-availability-vs-consistency"
+  ],
+  "explanation": {
+   "summary": "On a live stream, every comment must reach every viewer within about a second. One comment to 1 million viewers is 1 million deliveries, so the cost is viewers × comments per second. The design sends comments down a fast live path, groups viewers on gateway servers, batches and samples once a second, and saves a copy on a slow path.",
    "sections": [
     {
      "heading": "Overview"
@@ -2011,6 +2096,15 @@
   ],
   "explanation": {
    "summary": "A single click on \"Pay\" can touch a dozen services. When it is slow, which one is to blame? Distributed tracing gives every request a trace id, records each step as a timed span, and passes the id along every call so the spans can be joined into one tree. Because storing every span costs a lot, systems sample: they keep a small share, ideally all the slow and failing ones.",
+  "id": "online-judge",
+  "title": "Online Judge (LeetCode)",
+  "blurb": "How to run strangers' code safely: a queue, locked-down sandboxes, hidden tests and a contest leaderboard",
+  "difficulty": "Advanced",
+   "primer-asynchronism",
+   "scale-qmessage-distributed-asynchronous-task-queue-at-quora",
+   "how-does-docker-work",
+   "top-8-must-know-docker-concepts"
+   "summary": "An online judge lets people write code for a problem, runs it against hidden tests and answers Accepted, Wrong Answer, Time Limit Exceeded or another verdict. The hard part is that you run code written by strangers on your own machines. A good design saves the code and answers at once, runs it later from a queue, locks each run in a sandbox with strict limits, and keeps the hidden tests and the contest scores safe and fast.",
    "sections": [
     {
      "heading": "Overview"
@@ -2098,6 +2192,48 @@
   ],
   "explanation": {
    "summary": "Autocomplete shows likely searches as the user types. Each keystroke is a prefix lookup that must come back in roughly 100 ms, for billions of searches. The design has two halves: a fast serving path (caches in front of an in-memory trie that already knows the top suggestions for every prefix) and a slow learning path that turns the query log into a fresh trie.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "search-engine",
+  "title": "Search Engine: Inverted Index and Sharded Search",
+  "blurb": "How full-text search finds and ranks documents in milliseconds: the inverted index, BM25, shards and scatter-gather",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "how-do-search-engines-work",
+   "scale-distributed-searching",
+   "how-do-we-learn-elasticsearch"
+  ],
+  "explanation": {
+   "summary": "Full-text search finds documents that contain the words you typed and puts the best first. The core idea is the inverted index: a map from each word to the list of documents that contain it. A query reads a few of those lists instead of scanning every document. A ranking formula such as BM25 orders the matches. To grow past one machine, the index is split into shards, and a coordinator asks every shard for its best results and merges them.",
    "sections": [
     {
      "heading": "Overview"
@@ -3197,6 +3333,48 @@
   "simulator": true
  },
  {
+  "id": "change-data-capture",
+  "title": "Change Data Capture (CDC)",
+  "blurb": "Stream every row change from a database to search, cache and warehouse by reading its log",
+  "difficulty": "Advanced",
+  "area": "databases",
+  "guides": [
+   "change-data-capture-key-to-leverage-real-time-data",
+   "delivery-semantics",
+   "top-eventual-consistency-patterns-you-must-know"
+  ],
+  "explanation": {
+   "summary": "A shop keeps its orders in Postgres, but search, the cache and the analytics warehouse all need to know when an order changes. Change data capture reads the database's own log of changes and streams each one, in order, to everyone who needs it. The app writes only to its database. This topic compares reading the log, polling and triggers, and shows how a crash, a long outage and a lost position are handled.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "event-sourcing-cqrs",
   "title": "Event Sourcing and CQRS",
   "blurb": "Store every change as an event, and keep a separate model for reads",
@@ -3676,6 +3854,49 @@
   ],
   "explanation": {
    "summary": "A top-K service answers \"what are the K most-used items right now?\" over a stream too big to count exactly. The trick is a count-min sketch: a small grid of counters where each item adds 1 in d places and its count is read back as the smallest of those d counters. It can only guess too high, never too low. A small heap keeps the K best candidates, workers merge their lists every few seconds, and an hourly exact recount fixes any drift.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "log-aggregation",
+  "title": "Log Aggregation: Centralised Logging",
+  "blurb": "Collect log lines from thousands of hosts into one place you can search, with agents, a Kafka buffer, indexers and tiered storage",
+  "difficulty": "Intermediate",
+  "area": "infra",
+  "guides": [
+   "scale-distributed-logging",
+   "logging-tracing-metrics",
+   "what-is-elk-stack-and-why-is-it-so-popular-for-log-management",
+   "scale-logging-at-linkedin"
+  ],
+  "explanation": {
+   "summary": "A log aggregation system collects the log lines that every service writes on every host and puts them in one place you can search. A small agent on each host ships lines to a buffer such as Kafka, indexers parse them and build an index, recent data stays in a fast search index, and older data moves to cheap object storage until a retention rule deletes it. The main choices are how to write logs (JSON), whether to index every word or only labels, and how to survive a burst.",
    "sections": [
     {
      "heading": "Overview"
