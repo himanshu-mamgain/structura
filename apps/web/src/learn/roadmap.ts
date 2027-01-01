@@ -148,6 +148,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'cl-rank', title: 'Sales rank by category', detail: 'Batch aggregation with MapReduce-style jobs.', topic: 'sales-rank' },
       { id: 'cl-mint', title: 'Personal finance aggregator', detail: 'Pulling bank data on a schedule and categorising it.', topic: 'mint' },
       { id: 'cl-metrics', title: 'Metrics and monitoring', detail: 'Collecting time series, compressing them, and alerting without false pages.', topic: 'metrics-monitoring', guides: ['push-vs-pull-in-metrics-collecting-systems'] },
+      { id: 'cl-tracing', title: 'Distributed tracing', detail: 'Following one request across services: trace ids, spans, the traceparent header, head and tail sampling.', topic: 'distributed-tracing', guides: ['push-vs-pull-in-metrics-collecting-systems'] },
       { id: 'cl-ad-clicks', title: 'Ad click aggregator', detail: 'Counting clicks in windows, late events, duplicates and exact billing.', topic: 'ad-click-aggregator', guides: ['scale-stream-data-deduplication'] },
       { id: 'cl-food-delivery', title: 'Food delivery', detail: 'The order state machine, matching a courier to a kitchen, sending them just in time and live tracking.', topic: 'food-delivery', guides: ['proximity-service'] },
       { id: 'cl-search-engine', title: 'Search engine', detail: 'The inverted index, analyzers, BM25 ranking, shards, scatter-gather and keeping the index in sync.', topic: 'search-engine' },

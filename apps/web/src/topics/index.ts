@@ -52,6 +52,7 @@ import { globalLoadBalancing } from './global-load-balancing'
 import { fileSync } from './file-sync'
 import { jobScheduler } from './job-scheduler'
 import { webhookDelivery } from './webhook-delivery'
+import { distributedTracing } from './distributed-tracing'
 import { onlineJudge } from './online-judge'
 import { videoConferencing } from './video-conferencing'
 import { leaderboard } from './leaderboard'
@@ -158,6 +159,7 @@ const BASE_TOPICS: StaticTopic[] = [
   stockExchange,
   jobScheduler,
   webhookDelivery,
+  distributedTracing,
   onlineJudge,
   videoConferencing,
   searchAutocomplete,

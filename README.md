@@ -53,6 +53,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Online Judge (LeetCode)](https://himanshu-mamgain.github.io/structura/topic/online-judge/) | Advanced | ✓ | Meta, Whatnot |  |  |  |
 | [Video Conferencing (Zoom-style)](https://himanshu-mamgain.github.io/structura/topic/video-conferencing/) | Advanced | ✓ |  |  |  |  |
 | [Distributed Message Queue](https://himanshu-mamgain.github.io/structura/topic/message-queue/) | Intermediate | ✓ | Google, Databricks |  |  |  |
+| [Distributed Tracing](https://himanshu-mamgain.github.io/structura/topic/distributed-tracing/) | Intermediate | ✓ | LinkedIn |  |  |  |
 | [Email Service (Gmail)](https://himanshu-mamgain.github.io/structura/topic/email-service/) | Intermediate | ✓ | Confluent |  |  |  |
 | [File Sync (Dropbox-style)](https://himanshu-mamgain.github.io/structura/topic/file-sync/) | Intermediate |  | Amazon, Google, Meta +3 |  |  |  |
 | [Idempotent Payments](https://himanshu-mamgain.github.io/structura/topic/payment-idempotency/) | Intermediate | ✓ | Netflix, Salesforce, Airbnb +4 | ✓ |  |  |
