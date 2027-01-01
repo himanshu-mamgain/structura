@@ -1656,9 +1656,6 @@
   "id": "feature-flags",
   "title": "Feature Flags",
   "blurb": "Turn features on for 1%, 10% or everyone, and off again in a second, without a deploy",
-  "id": "live-comments",
-  "title": "Live Comments (Live Video Chat)",
-  "blurb": "How one comment reaches a million viewers of a live stream in about a second",
   "difficulty": "Intermediate",
   "area": "development",
   "guides": [
@@ -1667,7 +1664,47 @@
   ],
   "explanation": {
    "summary": "A feature flag is a switch in config that decides, per user, which code path runs. You can ship code turned off, show it to 1% of users, then 10%, then everyone, and turn it off in a second if it breaks. The key design choices: evaluate inside the app from rules in memory, pick users by a stable hash, and push changes instead of polling.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "live-comments",
+  "title": "Live Comments (Live Video Chat)",
+  "blurb": "How one comment reaches a million viewers of a live stream in about a second",
+  "difficulty": "Intermediate",
+  "area": "development",
+  "guides": [
+   "primer-asynchronism",
    "primer-communication",
+   "primer-availability-vs-consistency"
+  ],
+  "explanation": {
    "summary": "On a live stream, every comment must reach every viewer within about a second. One comment to 1 million viewers is 1 million deliveries, so the cost is viewers × comments per second. The design sends comments down a fast live path, groups viewers on gateway servers, batches and samples once a second, and saves a copy on a slow path.",
    "sections": [
     {
