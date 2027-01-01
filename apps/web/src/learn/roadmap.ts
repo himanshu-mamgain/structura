@@ -204,6 +204,7 @@ export const ROADMAP: RoadmapPart[] = [
     why: 'Load balancers spread requests; CDNs cache close to users; a gateway guards the front door.',
     steps: [
       { id: 'sd-osi', title: 'The OSI model and TCP/IP', detail: 'The seven layers, TCP vs UDP, QUIC, and one request from the keyboard to the server with its round trips.', topic: 'osi-model', guides: ['what-is-osi-model', 'how-does-the-domain-name-system-dns-lookup-work'] },
+      { id: 'sd-dns', title: 'DNS', detail: 'How a name becomes an IP address: resolvers, root and TLD servers, caching and TTL.', topic: 'dns' },
       { id: 'sd-load-balancer', title: 'Load balancing', detail: 'Spreading requests, health checks, and layer 4 vs layer 7.', topic: 'load-balancer' },
       { id: 'sd-cdn', title: 'CDNs', detail: 'Caching at the edge, close to users.', topic: 'cdn' },
       { id: 'sd-edge-security', title: 'Edge security and CSRF', detail: 'Bot challenges, TLS fingerprints, Turnstile, and the CSRF tokens that stop other sites using your cookies.', topic: 'edge-bot-protection' },
@@ -272,6 +273,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'aws-cicd', title: 'CI/CD with blue/green deploys', detail: 'CodePipeline, CodeBuild and CodeDeploy, with an alarm that rolls back.', topic: 'aws-ecs-fullstack', guides: ['aws-ecs-fullstack-cicd', 'cicd-pipeline-explained-in-simple-terms'] },
       { id: 'aws-global-lb', title: 'Global vs local load balancing', detail: 'Route 53 or Global Accelerator picks the region, API Gateway checks the request, the ALB picks the server.', topic: 'global-load-balancing' },
       { id: 'aws-dr', title: 'Disaster recovery across regions', detail: 'RTO and RPO, the four strategies from backup and restore to active/active, and why replicas are not backups.', topic: 'aws-disaster-recovery', guides: ['cloud-disaster-recovery-strategies'] },
+      { id: 'cl-logs', title: 'Log aggregation', detail: 'Collecting log lines from every host: agents, a Kafka buffer, indexers, full-text or label indexes, and hot and cold storage.', topic: 'log-aggregation', guides: ['scale-distributed-logging'] },
     ],
   },
   {
@@ -341,6 +343,17 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'db-pagination', title: 'Pagination at scale', detail: 'Why OFFSET slows down on deep pages, keyset cursors on (created_at, id), previous pages, and totals without COUNT(*).', topic: 'pagination', guides: ['how-do-we-perform-pagination-in-api-design'] },
       { id: 'db-bloom', title: 'Bloom filters', detail: 'A tiny bit array that says "definitely not" or "maybe": sizing it, its false positives, and where it guards a database.', topic: 'bloom-filter', guides: ['db-bloom-filter'] },
       { id: 'db-pagination-practice', title: 'Switch one list to cursors', detail: 'Time an endpoint at page 1 and page 5k with EXPLAIN ANALYZE, add the (created_at, id) index, move it to a cursor, and time it again.', practice: true },
+    ],
+  },
+  {
+    id: 'db-cdc',
+    area: 'databases',
+    stage: 'Advanced',
+    title: 'Streaming changes out of a database',
+    why: 'Read the database log to feed search, caches and warehouses, without losing or double-counting a change.',
+    steps: [
+      { id: 'db-cdc-topic', title: 'Change data capture', detail: 'Log-based capture vs polling and triggers, replication slots, snapshots, at-least-once delivery and idempotent consumers.', topic: 'change-data-capture', guides: ['change-data-capture-key-to-leverage-real-time-data', 'delivery-semantics'] },
+      { id: 'db-cdc-practice', title: 'Stream a table into a search index', detail: 'Run Postgres, Debezium and Kafka in Docker Compose, then update, delete and replay a row and watch each event.', practice: true },
     ],
   },
   {
