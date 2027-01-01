@@ -29,7 +29,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 
 ## Topics
 
-87 topics in four areas. A deep note is the long Read-mode article; "Asked at" lists the companies with a linked interview report.
+88 topics in four areas. A deep note is the long Read-mode article; "Asked at" lists the companies with a linked interview report.
 
 ### Development (41)
 
@@ -50,6 +50,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Distributed Counter: Likes and Views at Scale](https://himanshu-mamgain.github.io/structura/topic/distributed-counter/) | Intermediate | ✓ | Roblox, Oracle, Nvidia +3 |  |  |  |
 | [Distributed Job Scheduler (Cron at Scale)](https://himanshu-mamgain.github.io/structura/topic/job-scheduler/) | Intermediate | ✓ |  |  |  |  |
 | [Webhook Delivery System](https://himanshu-mamgain.github.io/structura/topic/webhook-delivery/) | Intermediate | ✓ | OpenAI, Google |  |  |  |
+| [Online Judge (LeetCode)](https://himanshu-mamgain.github.io/structura/topic/online-judge/) | Advanced | ✓ | Meta, Whatnot |  |  |  |
 | [Video Conferencing (Zoom-style)](https://himanshu-mamgain.github.io/structura/topic/video-conferencing/) | Advanced | ✓ |  |  |  |  |
 | [Distributed Message Queue](https://himanshu-mamgain.github.io/structura/topic/message-queue/) | Intermediate | ✓ | Google, Databricks |  |  |  |
 | [Email Service (Gmail)](https://himanshu-mamgain.github.io/structura/topic/email-service/) | Intermediate | ✓ | Confluent |  |  |  |
@@ -70,10 +71,12 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Hotel Reservation System (Booking.com-style)](https://himanshu-mamgain.github.io/structura/topic/hotel-reservation/) | Intermediate | ✓ | Meta, Rippling, TikTok |  |  |  |
 | [Top-K Trending: Heavy Hitters in a Stream](https://himanshu-mamgain.github.io/structura/topic/top-k-trending/) | Intermediate | ✓ | Meta, eBay, LinkedIn |  |  |  |
 | [Search Engine: Inverted Index and Sharded Search](https://himanshu-mamgain.github.io/structura/topic/search-engine/) | Intermediate | ✓ | ClickUp, Reuters |  |  |  |
+| [Log Aggregation: Centralised Logging](https://himanshu-mamgain.github.io/structura/topic/log-aggregation/) | Intermediate | ✓ | Amazon, Google, Rippling, Baseten |  |  |  |
 | [Twitter Timeline & Search](https://himanshu-mamgain.github.io/structura/topic/twitter-timeline/) | Intermediate | ✓ | Amazon, Google, Meta +1 | ✓ | ✓ |  |
 | [Types of Queues](https://himanshu-mamgain.github.io/structura/topic/queue-types/) | Intermediate | ✓ | Amazon, Google, Pinterest +1 |  |  |  |
 | [Unique ID Generator (Snowflake)](https://himanshu-mamgain.github.io/structura/topic/unique-id-generator/) | Intermediate | ✓ | Google |  |  |  |
 | [Gossip Protocol & Failure Detection (SWIM)](https://himanshu-mamgain.github.io/structura/topic/gossip-protocol/) | Intermediate | ✓ |  |  |  |  |
+| [Live Comments (Live Video Chat)](https://himanshu-mamgain.github.io/structura/topic/live-comments/) | Intermediate | ✓ | Meta, ByteDance, Cohere |  |  |  |
 | [Video Streaming (YouTube-style)](https://himanshu-mamgain.github.io/structura/topic/video-streaming/) | Intermediate |  | Google, Meta |  |  |  |
 | [Web Crawler & Search](https://himanshu-mamgain.github.io/structura/topic/web-crawler/) | Intermediate | ✓ | Google, Meta, Microsoft +1 |  | ✓ |  |
 | [Web Push Notifications](https://himanshu-mamgain.github.io/structura/topic/web-push/) | Intermediate | ✓ | Adobe, PhonePe, Replit +1 |  |  |  |
@@ -87,6 +90,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Google Maps: Routing, Tiles and ETA](https://himanshu-mamgain.github.io/structura/topic/google-maps/) | Advanced | ✓ | Google |  |  |  |
 | [Payment System (Checkout, PSP and Ledger)](https://himanshu-mamgain.github.io/structura/topic/payment-system/) | Advanced | ✓ |  |  |  |  |
 | [Saga Pattern and Transactional Outbox](https://himanshu-mamgain.github.io/structura/topic/saga-outbox/) | Advanced | ✓ | NetApp, Salesforce |  |  |  |
+| [Change Data Capture (CDC)](https://himanshu-mamgain.github.io/structura/topic/change-data-capture/) | Advanced | ✓ |  |  |  |  |
 | [Social Network Graph](https://himanshu-mamgain.github.io/structura/topic/social-graph/) | Advanced |  | Amazon, Meta |  |  |  |
 | [Stock Exchange (Order Matching)](https://himanshu-mamgain.github.io/structura/topic/stock-exchange/) | Advanced | ✓ |  |  |  |  |
 | [Uber Surge Pricing & Artificial Scarcity](https://himanshu-mamgain.github.io/structura/topic/uber-surge/) | Advanced |  | Amazon, Uber, Salesforce | ✓ | ✓ |  |
@@ -103,6 +107,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Application Load Balancer](https://himanshu-mamgain.github.io/structura/topic/aws-alb/) | Intermediate | ✓ |  |  |  |  |
 | [AWS VPC Networking](https://himanshu-mamgain.github.io/structura/topic/aws-vpc/) | Intermediate | ✓ | Amazon, Mercor |  |  |  |
 | [CDN: Content Delivery Network](https://himanshu-mamgain.github.io/structura/topic/cdn/) | Intermediate | ✓ | Google, Tesla |  |  |  |
+| [DNS: How a Name Becomes an IP Address](https://himanshu-mamgain.github.io/structura/topic/dns/) | Beginner | ✓ |  |  |  |  |
 | [Edge Security: Bot Challenges and CSRF Tokens](https://himanshu-mamgain.github.io/structura/topic/edge-bot-protection/) | Intermediate | ✓ | Amazon, Meta, Razorpay |  |  |  |
 | [OSI Model and TCP/IP: One Request Through the Layers](https://himanshu-mamgain.github.io/structura/topic/osi-model/) | Beginner | ✓ | Workday, Mercor, PayPal, ByteDance, Tesla |  |  |  |
 | [ECS on Fargate](https://himanshu-mamgain.github.io/structura/topic/aws-ecs-fargate/) | Intermediate | ✓ |  |  |  |  |
