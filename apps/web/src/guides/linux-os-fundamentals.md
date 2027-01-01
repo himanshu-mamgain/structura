@@ -15,7 +15,7 @@ This guide is built from study notes written on 25 December 2026, the first day 
 | 5 | Files, users and permissions | ✅ Studied |
 | 6 | Processes, threads, CPU and scheduling | ✅ Studied |
 | 7 | Memory: virtual memory, paging, swap and OOM | ✅ Studied |
-| 8 | Services: systemd, systemctl and Nginx | ✅ Studied |
+| 8 | Services: systemd, systemctl, Nginx and cron | ✅ Studied (8.3, cron, added 1 Jan 2027) |
 | 9 | Command reference | ✅ Studied |
 | 10 | Practice exercise | ⏳ **Pending** |
 
@@ -748,7 +748,7 @@ A: When Linux can't free enough memory by reclaiming caches or swapping, it pick
 
 A: No. It's disk space for pages the kernel moves out of RAM. Disk is far slower, so a server that swaps heavily slows down badly. Swap is a safety margin, not a replacement for enough RAM.
 
-## Chapter 8: Services: systemd, systemctl and Nginx
+## Chapter 8: Services: systemd, systemctl, Nginx and cron
 
 ### 8.1 Services and systemd
 
@@ -782,6 +782,48 @@ flowchart LR
 
 A DevOps engineer checks service status and logs when a website or service is unavailable. The [load balancer topic](/topic/load-balancer/?read) explains the load-balancing side.
 
+### 8.3 Scheduled tasks: cron and crontab
+
+From the notes of 1 January 2027: CRONTAB stands for CRON Table. It uses the cron schedule to execute tasks: it is the list of commands used for running regular scheduled tasks.
+
+(Added, with one correction flagged here rather than changed silently: the notes say "the scheduler is called CRONTAB". The scheduler is **cron**, a background service, or daemon, that wakes every minute. **crontab** is the table of jobs it reads, and also the command you use to edit that table.)
+
+Each line of a crontab is five time fields, then the command:
+
+```text
+┌───────── minute (0–59)
+│ ┌─────── hour (0–23)
+│ │ ┌───── day of the month (1–31)
+│ │ │ ┌─── month (1–12)
+│ │ │ │ ┌─ day of the week (0–7; 0 and 7 are both Sunday)
+│ │ │ │ │
+0 2 * * * /opt/backup.sh >> /var/log/backup.log 2>&1
+```
+
+That line runs `/opt/backup.sh` every day at 02:00. It adds the script's output and errors to a log file, so you can see what happened.
+
+| Line | When it runs |
+| --- | --- |
+| `*/15 * * * *` | Every 15 minutes |
+| `0 9 * * 1-5` | 09:00, Monday to Friday |
+| `30 18 1 * *` | 18:30 on the 1st of every month |
+| `@reboot` | Once, when the machine starts |
+
+`*` means "every"; `*/15` means "every 15th"; `1-5` is a range and `1,15` a list.
+
+```bash
+crontab -e            # edit your own crontab (opens an editor)
+crontab -l            # list your jobs
+crontab -l -u deploy  # list another user's jobs (as root)
+crontab -r            # remove ALL your jobs: careful, no confirmation
+```
+
+Where jobs live: each user has their own crontab, edited with `crontab -e` (stored under `/var/spool/cron/crontabs/`; don't edit those files by hand). System jobs live in `/etc/crontab` and `/etc/cron.d/`, and those lines have an extra field: the user to run as. On Ubuntu the service is `cron` (`systemctl status cron`); on Red Hat systems it is `crond`.
+
+> ⚠️ **Why jobs work by hand but fail in cron**: cron starts jobs with a tiny environment. `PATH` is usually just `/usr/bin:/bin`, and `~/.bashrc` is not read. Use full paths to commands and files. Also check the server's time zone with `timedatectl`: cloud servers are often in UTC, so `0 2 * * *` runs at 07:30 in India. Logs of what cron started: `grep CRON /var/log/syslog`.
+
+systemd **timers** are the newer alternative: they log to the journal and can catch up on runs missed while the machine was off. `systemctl list-timers` shows them.
+
 ### Interview questions
 
 **Q: What is systemd, and what does `systemctl enable` do?**
@@ -795,6 +837,18 @@ A: "Running" only means the process is alive. Check that it answers: `curl -I ht
 **Q: What is a reverse proxy?**
 
 A: A server, such as Nginx, that sits in front of your application, receives the users' requests and forwards them to the app. It can serve static files, end TLS, add headers, cache, and balance load across several app instances.
+
+**Q: What is crontab?**
+
+A: crontab, short for "cron table", is the list of scheduled jobs for a user: each line is five time fields (minute, hour, day of month, month, day of week) and a command. The **cron** daemon reads these tables every minute and runs what is due. The same name is the command to manage them: `crontab -e` to edit, `crontab -l` to list.
+
+**Q: Write a cron line that runs `/opt/cleanup.sh` at 02:00 every day and keeps its output.**
+
+A: `0 2 * * * /opt/cleanup.sh >> /var/log/cleanup.log 2>&1`. `0 2` is minute 0 of hour 2; the three `*` mean every day, month and weekday. `* 2 * * *` would be wrong: it runs every minute from 02:00 to 02:59.
+
+**Q: A script works when you run it, but not from cron. Why?**
+
+A: Usually the environment: cron has a minimal `PATH` and does not read `~/.bashrc`, so commands and relative paths the script relies on are not found. Use full paths, redirect output to a log to see the error, check it is executable, and check the server's time zone.
 
 ## Chapter 9: Command reference
 
@@ -985,4 +1039,5 @@ Quick lookup:
 | See RAM and swap, disk, folder size | `free -h`, `df -h`, `du -sh dir` |
 | Manage a service | `sudo systemctl status/start/stop/restart/enable nginx` |
 | Test a website | `curl -I url`, `curl -v url` |
+| Schedule a job, list jobs | `crontab -e` (`0 2 * * * /opt/job.sh`), `crontab -l` |
 | Install a package | `sudo apt update && sudo apt install nginx` |
