@@ -666,7 +666,8 @@ A: DNS turns the name into an IP address (usually over UDP 53). The browser open
 
 - [AWS VPC](/?topic=aws-vpc&read): subnets, route tables, gateways and NACLs.
 - [OSI model](/?topic=osi-model&read): the seven layers behind Chapter 6.
-- [AWS basics](/?topic=aws-basics&read) and [AWS IAM](/?topic=aws-iam&read): Regions, accounts, roles.
+- [AWS basics](/?topic=aws-basics&read): Regions, accounts and the **shared responsibility model** (who patches your EC2 instance: you).
+- [AWS IAM](/?topic=aws-iam&read): users, roles and policies.
 - [Application Load Balancer](/?topic=aws-alb&read): the front door in the Chapter 2 example.
 - [Scaling on AWS](/?topic=scaling-aws&read): Auto Scaling groups, where Spot and On-Demand mix.
 

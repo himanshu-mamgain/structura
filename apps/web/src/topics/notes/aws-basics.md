@@ -172,20 +172,76 @@ Set an **AWS Budget** with an email alert on day one, and tag everything with an
 
 ## Shared responsibility
 
-| AWS secures ("security **of** the cloud") | You secure ("security **in** the cloud") |
-| --- | --- |
-| Data centres, guards, power, cooling | Your AWS accounts, users, roles and MFA (multi-factor authentication: a second check, such as a code on your phone) |
-| Physical servers, storage, network | Who can reach what: security groups, public buckets |
-| The hypervisor and the managed service software | Your OS patches on EC2, your container images, your code |
-| Availability of the services as promised | Encryption settings, backups you turned on, keys |
+### What it is, and why it exists
 
-The more managed the service, the more AWS takes on: on EC2 you patch the OS; on RDS AWS patches the database engine; on Lambda AWS runs everything below your function. A public S3 bucket or a leaked key is always your side.
+The **shared responsibility model** is AWS's rule for who protects what. In AWS's words, AWS is responsible for **security "of" the cloud**: protecting the infrastructure that runs every AWS service, meaning the hardware, software, networking and facilities. You, the customer, are responsible for **security "in" the cloud**: what you build and store there, and how you configure it.
+
+It exists because a cloud account is shared work. AWS cannot see inside your servers or decide who in your company should have access, and you cannot walk into AWS's data centres to check the locks. Without a clear line, each side could assume the other handled something, and that gap is where breaches happen. Almost every real cloud breach sits on the customer's side of the line: a public S3 bucket, a leaked access key, a database open to the internet.
+
+### The line moves with the service
+
+Where the line sits depends on how much of the stack the service manages for you. The more managed it is, the less you look after:
+
+| Layer | EC2 (you rent a virtual server) | RDS (a managed database) | S3, DynamoDB, Lambda (fully managed) |
+| --- | --- | --- | --- |
+| Data centres, hardware, network, hypervisor | AWS | AWS | AWS |
+| Operating system and its patches | **You** | AWS | AWS |
+| Database or runtime software and patches | **You** (whatever you install) | AWS (you choose the maintenance window) | AWS |
+| Your code and app libraries | **You** | **You** | **You** (Lambda function code) |
+| Network rules: security groups, public access | **You** | **You** | **You** (bucket policies, Block Public Access) |
+| Who can access it: IAM users, roles, policies | **You** | **You** | **You** |
+| Your data: encryption settings, backups, classification | **You** | **You** (turn on encryption and backups) | **You** |
+
+A **hypervisor** is the software on AWS's servers that splits one physical machine into many virtual machines. EC2 is **IaaS (infrastructure as a service)**: AWS gives you a virtual server and everything inside it is yours to manage, including the guest operating system, its patches, any software you install and the security group on each instance. For abstracted services such as S3 and DynamoDB, AWS runs the infrastructure, the operating system and the platform. You call an endpoint to store and read data, and you are responsible for your data (including encryption options), classifying it, and setting permissions with IAM.
+
+### Three kinds of controls
+
+AWS also sorts security controls into three groups:
+
+- **Inherited controls** come entirely from AWS, and you inherit them. Example: physical and environmental controls, such as guards, locks, fire protection and power.
+- **Shared controls** apply to both sides, each in its own layer:
+  - *Patch management*: AWS patches the infrastructure; you patch your guest operating system and applications.
+  - *Configuration management*: AWS configures its infrastructure devices; you configure your operating systems, databases and applications.
+  - *Awareness and training*: AWS trains its own staff; you train yours.
+- **Customer-specific controls** are yours alone, depending on what you build. Example: keeping certain data inside specific network zones or security environments.
+
+### One example, all the way through
+
+A small shop runs its API on EC2 behind a load balancer, keeps orders in RDS PostgreSQL and product photos in S3. Here is who handles each job:
+
+| Job | Who | Why |
+| --- | --- | --- |
+| A hard disk fails in the data centre | AWS | Hardware is security of the cloud |
+| A new Linux security fix comes out for the EC2 instances | **You**: `sudo dnf update` (Amazon Linux) or `sudo apt upgrade` (Ubuntu), or a new image | The guest operating system on EC2 is yours |
+| A PostgreSQL security fix comes out | AWS applies it to RDS in your maintenance window | RDS manages the database engine |
+| Port 22 is open to `0.0.0.0/0` on the instance | **You** | Security group rules are your configuration |
+| The photo bucket is made public by mistake | **You** | Bucket policies and Block Public Access are your settings |
+| A developer's access key is pushed to GitHub | **You**: deactivate the key, check CloudTrail, rotate | IAM users and keys are yours |
+| Orders must be encrypted at rest | **You** turn it on; AWS runs the encryption | Shared: AWS provides the feature, you choose to use it |
+| The region's power supply fails | AWS keeps the data centres running; **you** chose Multi-AZ so your app survives | Shared: AWS runs the infrastructure, you design for failure |
+
+### Answering the exam-style question
+
+A common practice-test question, for example in an AWS Developer Associate course: "According to the AWS shared responsibility model, which of the following is AWS's responsibility?" Ask one thing of each option: **is this part of the physical cloud, or something I configure or put in it?**
+
+- AWS's side: physical security of data centres, hardware, the global network, the hypervisor, and the software of managed services (for example patching the RDS engine, or the servers behind S3 and Lambda).
+- Your side: IAM users and permissions, security group rules, NACL (network access control list: a firewall for a whole subnet) rules, the operating system and patches on EC2, your application code, encryption and backup settings, your data.
+
+Watch for traps. "Patching the operating system" is AWS's job on RDS and Lambda but **yours** on EC2. "Encryption" is shared: AWS offers it, you turn it on and manage who can use the keys.
+
+### ⚠️ Mistakes around the line
+
+> ⚠️ **"It's on AWS, so it's secure."** AWS secures the building and the machines. An open security group or a public bucket is still your mistake, and AWS will not fix it for you.
+
+> ⚠️ **Forgetting EC2 patches.** Nobody patches your EC2 operating system unless you do. Use AWS Systems Manager Patch Manager, or replace instances with freshly built images on a schedule.
+
+> ⚠️ **Assuming managed means backed up forever.** RDS has automated backups with a retention period you set; S3 keeps deleted objects only if you turn on versioning. Backups and their retention are your decisions.
 
 ---
 
 ## Your first hour on AWS
 
-1. **Lock the root user**: the email you signed up with. Turn on MFA, then stop using it.
+1. **Lock the root user**: the email you signed up with. Turn on MFA (multi-factor authentication: a second check, such as a code on your phone), then stop using it.
 2. **Create a day-to-day sign-in** with IAM Identity Center (or an IAM user with MFA), with admin rights only while you're learning alone.
 3. **Set a budget alert** at a number you'd be unhappy to pay.
 4. **Pick your region** (`ap-south-1`) and stay in it, so nothing hides in a region you never look at.
@@ -316,6 +372,18 @@ A: Lambda for spiky or low traffic, event-driven work (an S3 upload, a queue mes
 
 A: AWS secures the cloud itself: data centres, hardware, network and the software that runs managed services. You secure what you put in it: accounts, IAM, network rules, OS patches on EC2, your code and your data's encryption and backups. The more managed the service, the more AWS covers, but configuration mistakes like a public bucket are always yours.
 
+**Q: Who patches the operating system on EC2, and on RDS?**
+
+A: On EC2 you do: the guest operating system, its patches and everything installed on it are yours. On RDS, AWS patches the operating system and the database engine, in a maintenance window you choose. On Lambda, AWS runs everything below your function code. Say this in the interview: "the more managed the service, the further the line moves toward AWS."
+
+**Q: Give a real example of a breach on the customer's side of the line.**
+
+A: A public S3 bucket, or an access key pushed to a public repository. AWS did its part, since the storage and servers stayed secure, but the customer's configuration exposed the data. The fixes are customer controls: S3 Block Public Access, least-privilege IAM roles instead of long-lived keys, secret scanning, and alerts from AWS Config or GuardDuty.
+
+**Q: What are inherited, shared and customer-specific controls?**
+
+A: Inherited controls come fully from AWS, such as physical and environmental security. Shared controls have a part on each side: AWS patches and configures its infrastructure and trains its staff, while you patch and configure your guest operating systems and applications and train your people. Customer-specific controls are yours alone, such as keeping certain data inside specific network zones.
+
 **Q: How do you keep an AWS bill under control?**
 
 A: Budgets and alerts from day one, tags on everything so Cost Explorer shows who spends what, Auto Scaling so capacity follows traffic, Savings Plans for the steady baseline and Spot for interruptible work, S3 lifecycle rules for old data, VPC endpoints instead of NAT for AWS traffic, and regular clean-ups of idle resources.
@@ -351,7 +419,8 @@ A: If you run in two or more AZs: the load balancer's health checks stop sending
 - [AWS Global Infrastructure](https://aws.amazon.com/about-aws/global-infrastructure/)
 - [Amazon EC2 instance types](https://aws.amazon.com/ec2/instance-types/) and [On-Demand pricing](https://aws.amazon.com/ec2/pricing/on-demand/)
 - [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/)
-- [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)
+- [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/) (checked 1 January 2027: of/in the cloud, EC2 vs abstracted services, inherited, shared and customer-specific controls)
+- [Shared responsibility, AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/shared-responsibility.html)
 - [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
 - [AWS Free Tier update, July 2025](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan)
 
