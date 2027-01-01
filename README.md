@@ -29,7 +29,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 
 ## Topics
 
-87 topics in four areas. A deep note is the long Read-mode article; "Asked at" lists the companies with a linked interview report.
+88 topics in four areas. A deep note is the long Read-mode article; "Asked at" lists the companies with a linked interview report.
 
 ### Development (41)
 
@@ -69,6 +69,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Distributed File System (HDFS and GFS)](https://himanshu-mamgain.github.io/structura/topic/distributed-file-system/) | Intermediate |  | Databricks |  |  |  |
 | [Hotel Reservation System (Booking.com-style)](https://himanshu-mamgain.github.io/structura/topic/hotel-reservation/) | Intermediate | ✓ | Meta, Rippling, TikTok |  |  |  |
 | [Top-K Trending: Heavy Hitters in a Stream](https://himanshu-mamgain.github.io/structura/topic/top-k-trending/) | Intermediate | ✓ | Meta, eBay, LinkedIn |  |  |  |
+| [Log Aggregation: Centralised Logging](https://himanshu-mamgain.github.io/structura/topic/log-aggregation/) | Intermediate | ✓ | Amazon, Google, Rippling, Baseten |  |  |  |
 | [Twitter Timeline & Search](https://himanshu-mamgain.github.io/structura/topic/twitter-timeline/) | Intermediate | ✓ | Amazon, Google, Meta +1 | ✓ | ✓ |  |
 | [Types of Queues](https://himanshu-mamgain.github.io/structura/topic/queue-types/) | Intermediate | ✓ | Amazon, Google, Pinterest +1 |  |  |  |
 | [Unique ID Generator (Snowflake)](https://himanshu-mamgain.github.io/structura/topic/unique-id-generator/) | Intermediate | ✓ | Google |  |  |  |
@@ -103,6 +104,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Application Load Balancer](https://himanshu-mamgain.github.io/structura/topic/aws-alb/) | Intermediate | ✓ |  |  |  |  |
 | [AWS VPC Networking](https://himanshu-mamgain.github.io/structura/topic/aws-vpc/) | Intermediate | ✓ | Amazon, Mercor |  |  |  |
 | [CDN: Content Delivery Network](https://himanshu-mamgain.github.io/structura/topic/cdn/) | Intermediate | ✓ | Google, Tesla |  |  |  |
+| [DNS: How a Name Becomes an IP Address](https://himanshu-mamgain.github.io/structura/topic/dns/) | Beginner | ✓ |  |  |  |  |
 | [Edge Security: Bot Challenges and CSRF Tokens](https://himanshu-mamgain.github.io/structura/topic/edge-bot-protection/) | Intermediate | ✓ | Amazon, Meta, Razorpay |  |  |  |
 | [OSI Model and TCP/IP: One Request Through the Layers](https://himanshu-mamgain.github.io/structura/topic/osi-model/) | Beginner | ✓ | Workday, Mercor, PayPal, ByteDance, Tesla |  |  |  |
 | [ECS on Fargate](https://himanshu-mamgain.github.io/structura/topic/aws-ecs-fargate/) | Intermediate | ✓ |  |  |  |  |

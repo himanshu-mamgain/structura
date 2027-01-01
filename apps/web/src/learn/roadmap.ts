@@ -203,6 +203,7 @@ export const ROADMAP: RoadmapPart[] = [
     why: 'Load balancers spread requests; CDNs cache close to users; a gateway guards the front door.',
     steps: [
       { id: 'sd-osi', title: 'The OSI model and TCP/IP', detail: 'The seven layers, TCP vs UDP, QUIC, and one request from the keyboard to the server with its round trips.', topic: 'osi-model', guides: ['what-is-osi-model', 'how-does-the-domain-name-system-dns-lookup-work'] },
+      { id: 'sd-dns', title: 'DNS', detail: 'How a name becomes an IP address: resolvers, root and TLD servers, caching and TTL.', topic: 'dns' },
       { id: 'sd-load-balancer', title: 'Load balancing', detail: 'Spreading requests, health checks, and layer 4 vs layer 7.', topic: 'load-balancer' },
       { id: 'sd-cdn', title: 'CDNs', detail: 'Caching at the edge, close to users.', topic: 'cdn' },
       { id: 'sd-edge-security', title: 'Edge security and CSRF', detail: 'Bot challenges, TLS fingerprints, Turnstile, and the CSRF tokens that stop other sites using your cookies.', topic: 'edge-bot-protection' },
@@ -271,6 +272,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'aws-cicd', title: 'CI/CD with blue/green deploys', detail: 'CodePipeline, CodeBuild and CodeDeploy, with an alarm that rolls back.', topic: 'aws-ecs-fullstack', guides: ['aws-ecs-fullstack-cicd', 'cicd-pipeline-explained-in-simple-terms'] },
       { id: 'aws-global-lb', title: 'Global vs local load balancing', detail: 'Route 53 or Global Accelerator picks the region, API Gateway checks the request, the ALB picks the server.', topic: 'global-load-balancing' },
       { id: 'aws-dr', title: 'Disaster recovery across regions', detail: 'RTO and RPO, the four strategies from backup and restore to active/active, and why replicas are not backups.', topic: 'aws-disaster-recovery', guides: ['cloud-disaster-recovery-strategies'] },
+      { id: 'cl-logs', title: 'Log aggregation', detail: 'Collecting log lines from every host: agents, a Kafka buffer, indexers, full-text or label indexes, and hot and cold storage.', topic: 'log-aggregation', guides: ['scale-distributed-logging'] },
     ],
   },
   {

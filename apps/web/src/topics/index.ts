@@ -24,6 +24,7 @@ import { cleanArchitecture } from './clean-architecture'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
+import { logAggregation } from './log-aggregation'
 import { flashSale } from './flash-sale'
 import { databaseReplication } from './database-replication'
 import { distributedCounter } from './distributed-counter'
@@ -37,6 +38,7 @@ import { awsEcsFullstack } from './aws-ecs-fullstack'
 import { ecsDeploy } from './ecs-deploy'
 import { awsVpc } from './aws-vpc'
 import { cdn } from './cdn'
+import { dns } from './dns'
 import { edgeBotProtection } from './edge-bot-protection'
 import { osiModel } from './osi-model'
 import { webAttacks } from './web-attacks'
@@ -136,6 +138,7 @@ const BASE_TOPICS: StaticTopic[] = [
   chatSystem,
   websocketScaling,
   cdn,
+  dns,
   edgeBotProtection,
   osiModel,
   webAttacks,
@@ -191,6 +194,7 @@ const BASE_TOPICS: StaticTopic[] = [
   googleMaps,
   bloomFilter,
   topKTrending,
+  logAggregation,
   flashSale,
   databaseReplication,
   distributedCounter,

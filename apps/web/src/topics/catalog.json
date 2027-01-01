@@ -1348,6 +1348,49 @@
   "simulator": true
  },
  {
+  "id": "dns",
+  "title": "DNS: How a Name Becomes an IP Address",
+  "blurb": "Resolvers, root, TLD and authoritative servers, caching and TTL",
+  "difficulty": "Beginner",
+  "area": "infra",
+  "guides": [
+   "primer-domain-name-system",
+   "how-does-the-domain-name-system-dns-lookup-work",
+   "dns-record-types-you-should-know",
+   "scale-dynamic-anycast-dns-infrastructure-at-hulu"
+  ],
+  "explanation": {
+   "summary": "The Domain Name System turns names people remember into the IP addresses computers use. A Recursive Resolver walks a tree of servers (root, then TLD, then authoritative) and caches each answer for its TTL, so most lookups are answered from a cache close to the user.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "edge-bot-protection",
   "title": "Edge Security: Bot Challenges and CSRF Tokens",
   "blurb": "Why a copied curl fails in Postman: edge bot checks, challenge cookies, TLS fingerprints, Turnstile and CSRF tokens, layer by layer",
@@ -3677,6 +3720,49 @@
   ],
   "explanation": {
    "summary": "A top-K service answers \"what are the K most-used items right now?\" over a stream too big to count exactly. The trick is a count-min sketch: a small grid of counters where each item adds 1 in d places and its count is read back as the smallest of those d counters. It can only guess too high, never too low. A small heap keeps the K best candidates, workers merge their lists every few seconds, and an hourly exact recount fixes any drift.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
+  "id": "log-aggregation",
+  "title": "Log Aggregation: Centralised Logging",
+  "blurb": "Collect log lines from thousands of hosts into one place you can search, with agents, a Kafka buffer, indexers and tiered storage",
+  "difficulty": "Intermediate",
+  "area": "infra",
+  "guides": [
+   "scale-distributed-logging",
+   "logging-tracing-metrics",
+   "what-is-elk-stack-and-why-is-it-so-popular-for-log-management",
+   "scale-logging-at-linkedin"
+  ],
+  "explanation": {
+   "summary": "A log aggregation system collects the log lines that every service writes on every host and puts them in one place you can search. A small agent on each host ships lines to a buffer such as Kafka, indexers parse them and build an index, recent data stays in a fast search index, and older data moves to cheap object storage until a retention rule deletes it. The main choices are how to write logs (JSON), whether to index every word or only labels, and how to survive a burst.",
    "sections": [
     {
      "heading": "Overview"

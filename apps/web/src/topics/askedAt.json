@@ -2104,6 +2104,33 @@
         "source": "prachub",
         "date": "2026-10-02"
       }
+    ],
+    "log-aggregation": [
+      {
+        "company": "amazon",
+        "question": "Design a Log Collection System",
+        "url": "https://prachub.com/interview-questions/design-a-log-collection-system",
+        "source": "prachub"
+      },
+      {
+        "company": "rippling",
+        "question": "Design a scalable logging system",
+        "url": "https://prachub.com/interview-questions/design-a-scalable-logging-system",
+        "source": "prachub"
+      },
+      {
+        "company": "baseten",
+        "question": "Design an observability logging system for emitting and querying logs",
+        "url": "https://prachub.com/interview-questions/design-an-observability-logging-system-for-emitting-and-querying-logs",
+        "source": "prachub"
+      },
+      {
+        "company": "google",
+        "question": "Design distributed log storage service",
+        "url": "https://prachub.com/interview-questions/design-distributed-log-storage-service",
+        "source": "prachub",
+        "similar": true
+      }
     ]
   }
 }
