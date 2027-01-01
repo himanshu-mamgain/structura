@@ -225,7 +225,7 @@ A small shop runs its API on EC2 behind a load balancer, keeps orders in RDS Pos
 A common practice-test question, for example in an AWS Developer Associate course: "According to the AWS shared responsibility model, which of the following is AWS's responsibility?" Ask one thing of each option: **is this part of the physical cloud, or something I configure or put in it?**
 
 - AWS's side: physical security of data centres, hardware, the global network, the hypervisor, and the software of managed services (for example patching the RDS engine, or the servers behind S3 and Lambda).
-- Your side: IAM users and permissions, security group and network ACL rules (NACL, network access control list: a firewall for a whole subnet), the operating system and patches on EC2, your application code, encryption and backup settings, your data.
+- Your side: IAM users and permissions, security group rules, NACL (network access control list: a firewall for a whole subnet) rules, the operating system and patches on EC2, your application code, encryption and backup settings, your data.
 
 Watch for traps. "Patching the operating system" is AWS's job on RDS and Lambda but **yours** on EC2. "Encryption" is shared: AWS offers it, you turn it on and manage who can use the keys.
 
