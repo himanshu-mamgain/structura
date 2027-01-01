@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-26",
+  "checked": "2026-12-30",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -94,7 +94,9 @@
     "halvik": "Halvik",
     "lightspeed-systems": "Lightspeed Systems",
     "cvs-health": "CVS Health",
-    "disney": "Disney"
+    "disney": "Disney",
+    "reuters": "Reuters",
+    "cohere": "Cohere"
   },
   "topics": {
     "ai-agent": [
@@ -2131,6 +2133,105 @@
         "company": "amazon",
         "question": "Design feedback and feature rollout platform",
         "url": "https://prachub.com/interview-questions/design-feedback-and-feature-rollout-platform",
+        "source": "prachub",
+        "similar": true
+      }
+    ],
+    "distributed-tracing": [
+      {
+        "company": "linkedin",
+        "question": "Design a company-wide monitoring system",
+        "url": "https://prachub.com/interview-questions/design-a-company-wide-monitoring-system",
+        "source": "prachub",
+        "similar": true
+      }
+    ],
+    "search-engine": [
+      {
+        "company": "reuters",
+        "question": "design a web search engine pipeline",
+        "url": "https://prachub.com/interview-questions/design-a-web-search-engine-pipeline",
+        "source": "prachub"
+      },
+      {
+        "company": "clickup",
+        "question": "Design an AI-Powered Search System, Focusing on the Search Index",
+        "url": "https://prachub.com/interview-questions/design-an-ai-powered-search-system-focusing-on-the-search-index",
+        "source": "prachub"
+      }
+    ],
+    "online-judge": [
+      {
+        "company": "whatnot",
+        "question": "Design an Online Coding Judge",
+        "url": "https://prachub.com/interview-questions/design-an-online-coding-judge",
+        "source": "prachub"
+      },
+      {
+        "company": "meta",
+        "question": "Design an Online Judge and Live Comments",
+        "url": "https://prachub.com/interview-questions/design-an-online-judge-and-live-comments",
+        "source": "prachub"
+      },
+      {
+        "company": "meta",
+        "question": "Design coding platform leaderboard system",
+        "url": "https://prachub.com/interview-questions/design-coding-platform-leaderboard-system",
+        "source": "prachub"
+      },
+      {
+        "company": "meta",
+        "question": "Design an online coding platform",
+        "url": "https://prachub.com/interview-questions/design-an-online-coding-platform",
+        "source": "prachub",
+        "similar": true
+      }
+    ],
+    "live-comments": [
+      {
+        "company": "meta",
+        "question": "Design a real-time comment system for live video (e.g., Facebook Live comments)",
+        "url": "https://prachub.com/interview-questions/design-real-time-live-comments",
+        "source": "prachub"
+      },
+      {
+        "company": "bytedance",
+        "question": "Design a live comment overlay that stays synchronized with a video during live viewing, replay, seeking, and reconnects",
+        "url": "https://prachub.com/interview-questions/design-a-synchronized-live-comment-overlay",
+        "source": "prachub",
+        "similar": true
+      },
+      {
+        "company": "cohere",
+        "question": "Design a real-time comment system front end with optimistic updates",
+        "url": "https://prachub.com/interview-questions/design-a-real-time-comment-system-front-end-with-optimistic-updates",
+        "source": "prachub",
+        "similar": true
+      }
+    ],
+    "log-aggregation": [
+      {
+        "company": "amazon",
+        "question": "Design a Log Collection System",
+        "url": "https://prachub.com/interview-questions/design-a-log-collection-system",
+        "source": "prachub"
+      },
+      {
+        "company": "rippling",
+        "question": "Design a scalable logging system",
+        "url": "https://prachub.com/interview-questions/design-a-scalable-logging-system",
+        "source": "prachub"
+      },
+      {
+        "company": "baseten",
+        "question": "Design an observability logging system for emitting and querying logs",
+        "url": "https://prachub.com/interview-questions/design-an-observability-logging-system-for-emitting-and-querying-logs",
+        "source": "prachub"
+      },
+      {
+        "company": "google",
+        "question": "Design distributed log storage service",
+        "url": "https://prachub.com/interview-questions/design-distributed-log-storage-service",
         "source": "prachub",
         "similar": true
       }

@@ -5,7 +5,7 @@
  * (see its docs/ecosystem.md). Keep the links stable: the other app builds them.
  */
 
-export type EcoAppId = 'structura' | 'dsa-atlas' | 'schemata'
+export type EcoAppId = 'structura' | 'dsa-atlas' | 'schemata' | 'testover'
 
 /**
  * The family's name. The apps will move to subdomains of studia.dev (structura.studia.dev,
@@ -29,6 +29,7 @@ export const ECOSYSTEM: EcoApp[] = [
   { id: 'structura', name: 'Structura', url: 'https://himanshu-mamgain.github.io/structura', tagline: 'System design you can see working', color: '#a78bfa' },
   { id: 'dsa-atlas', name: 'DSA Atlas', url: 'https://himanshu-mamgain.github.io/dsa-atlas', tagline: 'DSA notes: brute force → optimal, complexity, revision', color: '#34d399' },
   { id: 'schemata', name: 'Schemata', url: 'https://himanshu-mamgain.github.io/schemata', tagline: 'Databases: real SQL in your browser, interview questions, a roadmap', color: '#38bdf8' },
+  { id: 'testover', name: 'testover', url: 'https://himanshu-mamgain.github.io/testover', tagline: 'Daily DevOps tests from real interview questions', color: '#fb923c' },
 ]
 
 const urlOf = (id: EcoAppId) => ECOSYSTEM.find((a) => a.id === id)!.url

@@ -11,6 +11,7 @@ import { toolCalling } from './tool-calling'
 import { googleMaps } from './google-maps'
 import { pagination } from './pagination'
 import { sagaOutbox } from './saga-outbox'
+import { changeDataCapture } from './change-data-capture'
 import { eventSourcingCqrs } from './event-sourcing-cqrs'
 import { webPush } from './web-push'
 import { s3FileUpload } from './s3-file-upload'
@@ -23,6 +24,7 @@ import { cleanArchitecture } from './clean-architecture'
 import { distributedTransactions } from './distributed-transactions'
 import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
+import { logAggregation } from './log-aggregation'
 import { flashSale } from './flash-sale'
 import { databaseReplication } from './database-replication'
 import { distributedCounter } from './distributed-counter'
@@ -36,6 +38,7 @@ import { awsEcsFullstack } from './aws-ecs-fullstack'
 import { ecsDeploy } from './ecs-deploy'
 import { awsVpc } from './aws-vpc'
 import { cdn } from './cdn'
+import { dns } from './dns'
 import { edgeBotProtection } from './edge-bot-protection'
 import { osiModel } from './osi-model'
 import { webAttacks } from './web-attacks'
@@ -49,6 +52,8 @@ import { globalLoadBalancing } from './global-load-balancing'
 import { fileSync } from './file-sync'
 import { jobScheduler } from './job-scheduler'
 import { webhookDelivery } from './webhook-delivery'
+import { distributedTracing } from './distributed-tracing'
+import { onlineJudge } from './online-judge'
 import { videoConferencing } from './video-conferencing'
 import { leaderboard } from './leaderboard'
 import { leaderElection } from './leader-election'
@@ -91,6 +96,7 @@ import { terraformModules } from './terraform-modules'
 import { terraformState } from './terraform-state'
 import { scalingAws } from './scaling-aws'
 import { searchAutocomplete } from './search-autocomplete'
+import { searchEngine } from './search-engine'
 import { socialGraph } from './social-graph'
 import { stockExchange } from './stock-exchange'
 import { ticketBooking } from './ticket-booking'
@@ -103,6 +109,7 @@ import { uberSurge } from './uber-surge'
 import { uniqueIdGenerator } from './unique-id-generator'
 import { gossipProtocol } from './gossip-protocol'
 import { featureFlags } from './feature-flags'
+import { liveComments } from './live-comments'
 import { urlShortener } from './url-shortener'
 import { vectorDatabase } from './vector-database'
 import { videoStreaming } from './video-streaming'
@@ -136,6 +143,7 @@ const BASE_TOPICS: StaticTopic[] = [
   chatSystem,
   websocketScaling,
   cdn,
+  dns,
   edgeBotProtection,
   osiModel,
   webAttacks,
@@ -143,6 +151,7 @@ const BASE_TOPICS: StaticTopic[] = [
   uniqueIdGenerator,
   gossipProtocol,
   featureFlags,
+  liveComments,
   leaderboard,
   authentication,
   ticketBooking,
@@ -152,8 +161,11 @@ const BASE_TOPICS: StaticTopic[] = [
   stockExchange,
   jobScheduler,
   webhookDelivery,
+  distributedTracing,
+  onlineJudge,
   videoConferencing,
   searchAutocomplete,
+  searchEngine,
   proximityService,
   videoStreaming,
   metricsMonitoring,
@@ -178,6 +190,7 @@ const BASE_TOPICS: StaticTopic[] = [
   toolCalling,
   pagination,
   sagaOutbox,
+  changeDataCapture,
   eventSourcingCqrs,
   webPush,
   s3FileUpload,
@@ -191,6 +204,7 @@ const BASE_TOPICS: StaticTopic[] = [
   googleMaps,
   bloomFilter,
   topKTrending,
+  logAggregation,
   flashSale,
   databaseReplication,
   distributedCounter,

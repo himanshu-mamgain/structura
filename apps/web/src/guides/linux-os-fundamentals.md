@@ -10,14 +10,15 @@ This guide is built from study notes written on 25 December 2026, the first day 
 | --- | --- | --- |
 | 1 | Hardware, operating systems and the kernel | ✅ Studied (25 Dec 2026) |
 | 2 | Unix, GNU, Linux and distributions | ✅ Studied |
-| 3 | Terminal, shell and Bash | ✅ Studied |
+| 3 | Terminal, shell and Bash | ✅ Studied (3.4 shell variables, 3.5 debugging and 3.6 metacharacters, added 1 Jan 2027) |
 | 4 | The file system and moving around | ✅ Studied |
 | 5 | Files, users and permissions | ✅ Studied |
-| 6 | Processes, threads, CPU and scheduling | ✅ Studied |
+| 6 | Processes, threads, CPU and scheduling | ✅ Studied (6.9, process states, added 1 Jan 2027) |
 | 7 | Memory: virtual memory, paging, swap and OOM | ✅ Studied |
-| 8 | Services: systemd, systemctl and Nginx | ✅ Studied |
-| 9 | Command reference | ✅ Studied |
-| 10 | Practice exercise | ⏳ **Pending** |
+| 8 | Services: systemd, systemctl, Nginx and cron | ✅ Studied (8.3, cron, added 1 Jan 2027) |
+| 9 | Command reference | ✅ Studied (9.6, disk usage, added 1 Jan 2027) |
+| 10 | Shell scripting | ✅ Studied (added 1 Jan 2027) |
+| 11 | Practice exercise | ⏳ **Pending** |
 
 The whole picture, from your keyboard down to the hardware (a diagram added for this guide):
 
@@ -224,6 +225,165 @@ Not every command is an external program:
 
 (Added: `type cd` and `type mkdir` show which is which. A separate program couldn't run `cd` for you, because a child process can't change its parent shell's directory.)
 
+### 3.4 Types of variables in shell scripts
+
+From the notes of 1 January 2027: in Bash scripting, variables are used to store data such as strings, numbers, command outputs, file paths and process information. There are several types of variables used in shell scripting.
+
+#### 1. User-defined variables
+
+Variables created by the programmer.
+
+```bash
+#!/bin/bash
+
+NAME="Himanshu"
+AGE=25
+CITY="Delhi"
+
+echo "$NAME"
+echo "$AGE"
+echo "$CITY"
+```
+
+Important rules:
+
+- No spaces around `=`.
+- Variable names are case-sensitive.
+- Use `$` to access a variable.
+- Prefer uppercase names for configuration variables (a convention, not a requirement).
+
+```bash
+NAME="Himanshu"    # Correct
+NAME = "Himanshu"  # Incorrect
+```
+
+(Added: with spaces, Bash reads `NAME = "Himanshu"` as a command named `NAME` with two arguments, so you get `NAME: command not found`. Bash stores every value as text; `AGE=25` is the string "25" until you do maths with it, as in `$((AGE + 1))`.)
+
+#### 2. Environment variables
+
+These variables are available to the shell and are inherited by child processes.
+
+Examples:
+
+| Variable | Purpose |
+| --- | --- |
+| `$HOME` | User's home directory |
+| `$USER` | Current username |
+| `$PATH` | Executable search paths |
+| `$PWD` | Current working directory |
+| `$SHELL` | User's login shell |
+| `$LANG` | Language and locale settings |
+| `$HOSTNAME` | System hostname (commonly available) |
+
+Example:
+
+```bash
+echo "$HOME"
+echo "$USER"
+echo "$PATH"
+```
+
+You can create an environment variable using `export`:
+
+```bash
+export APP_ENV="production"
+```
+
+Now child processes can inherit `APP_ENV`.
+
+(Added: `env` or `printenv` lists the environment. A variable set without `export` is a plain **shell variable**: this shell sees it, but scripts and programs it starts do not. `$HOSTNAME` is set by Bash itself and is not always exported, which is why the notes say "commonly available". To set a variable for one command only, put it in front: `APP_ENV=production ./start.sh`. To keep one after you log out, add the `export` line to `~/.bashrc`, then run `source ~/.bashrc` or open a new terminal.)
+
+#### 3. Special variables (added)
+
+The notes stop at two types. Bash also sets these for you; interviewers ask about them most, because every script uses them.
+
+| Variable | What it holds | Example |
+| --- | --- | --- |
+| `$0` | The script's name | `./deploy.sh` |
+| `$1`, `$2` … | The first, second … argument | `./deploy.sh prod` gives `$1` = `prod` |
+| `$#` | How many arguments | `2` for `./deploy.sh prod v1.4` |
+| `"$@"` | All arguments, each kept separate | Pass them on: `other.sh "$@"` |
+| `$?` | The exit code of the last command: `0` means success | `grep -q ERROR app.log; echo $?` |
+| `$$` | This shell's process ID (PID) | A unique temp file: `/tmp/job.$$` |
+| `$!` | The PID of the last command started in the background | `sleep 100 & echo $!` |
+
+#### 4. Other kinds worth knowing (added)
+
+- **Local variables** live only inside a function: `local count=0`. Without `local`, a variable set in a function changes the whole script.
+- **Read-only variables** (constants) cannot be changed: `readonly MAX_RETRIES=3`. Changing it later gives an error.
+- **Command substitution** stores a command's output: `TODAY=$(date +%F)` puts a date such as `2027-01-01` into `TODAY`.
+- **Arrays** hold a list: `SERVERS=("web1" "web2")`, read with `"${SERVERS[0]}"`, or all of them with `"${SERVERS[@]}"`.
+- **Default values**: `"${1:-dev}"` uses the first argument, or `dev` if there is none.
+
+> ⚠️ Always put variables in double quotes: `"$FILE"`, not `$FILE`. Without quotes, a value with a space (`my report.txt`) is split into two words, and `rm $FILE` tries to delete two files.
+
+### 3.5 Debugging shell scripts
+
+From the notes of 1 January 2027, two methods:
+
+1. The first method is to put a debug command in the shell script program to output or display the error or bugs in the program.
+2. The second method is to use `set -x` to debug the script.
+
+(Added. One small fix, flagged: the notes had `set –x` with a long dash. Bash needs a plain hyphen, `-x`; a long dash is a common copy-paste mistake from web pages and documents, and Bash rejects it.)
+
+**Method 1: print what is happening.** Add `echo` lines that show the values you are unsure of. Send them to standard error (`>&2`), so they do not mix with the script's real output:
+
+```bash
+echo "DEBUG: DIR=$DIR, files found: $(ls "$DIR" | wc -l)" >&2
+```
+
+**Method 2: trace every command with `set -x`.** Bash then prints each command, after expanding its variables, just before running it, marked with `+`. That shows you the real values, not the ones you expected:
+
+```bash
+#!/bin/bash
+set -x        # turn tracing on from here
+DIR="/var/log/app"
+find "$DIR" -type f -mtime +10
+set +x        # turn it off again
+```
+
+You can also trace a whole script without editing it: `bash -x script.sh`. To show the line number of each traced command, run `PS4='+ line $LINENO: ' bash -x script.sh`.
+
+**More tools that catch bugs early:**
+
+| Command | What it does |
+| --- | --- |
+| `bash -n script.sh` | Checks the syntax without running anything, such as a missing `fi` or `done` |
+| `set -e` | Stops the script at the first command that fails, instead of carrying on |
+| `set -u` | Stops when a variable is used but never set, such as a typo in a name |
+| `set -o pipefail` | Makes a pipeline fail when any command in it fails, not only the last one |
+| `shellcheck script.sh` | A linter: it finds unquoted variables, wrong tests and many other common bugs (`sudo apt install shellcheck`) |
+| `echo $?` | Shows the exit code of the last command: `0` means success |
+| `trap 'echo "failed at line $LINENO" >&2' ERR` | Prints the line where a command failed |
+
+Most scripts start with `set -euo pipefail` to turn on the three safety switches together.
+
+### 3.6 Metacharacters
+
+From the notes of 1 January 2027: a metacharacter is a special character in a shell command or data field that gives information about other characters. For example, to list all files beginning with the character `s`, use `ls s*`.
+
+(Added: a metacharacter is a character the **shell** treats as an instruction, not as plain text. The shell acts on it *before* the command runs. In `ls s*`, Bash replaces `s*` with the matching names, such as `ls script.sh setup.txt`, so `ls` never sees the `*`.)
+
+| Metacharacter | Meaning | Example |
+| --- | --- | --- |
+| `*` | Any number of any characters | `ls *.log` |
+| `?` | Exactly one character | `ls file?.txt` matches `file1.txt`, not `file10.txt` |
+| `[ ]` | One character from a set or range | `ls file[1-3].txt` |
+| `$` | Read a variable, or a command's output | `echo $HOME`, `echo $(date)` |
+| `\|` | Pipe one command's output into the next | `ps aux \| grep nginx` |
+| `>` `>>` `<` | Redirect output (replace, append) or input | `ls > list.txt` |
+| `;` `&&` `\|\|` | Run commands one after another, only if the first worked, only if it failed | `make && ./app` |
+| `&` | Run in the background | `sleep 60 &` |
+| `~` | Your home folder | `cd ~` |
+| `#` | A comment: the rest of the line is ignored | `# backup step` |
+| `' '` `" "` `\` | Quoting: switch the other metacharacters off | see below |
+
+**Quoting turns metacharacters back into plain text.** Single quotes switch off everything: `echo '$HOME *'` prints `$HOME *`. Double quotes still allow `$` and `$( )`, but stop `*` and spaces: `echo "$HOME *"` prints `/home/himanshu *`. A backslash switches off one character: `rm file\*.txt` deletes the file literally named `file*.txt`.
+
+> ⚠️ If nothing matches, Bash passes the pattern on unchanged: with no `.log` files, `ls *.log` says `ls: cannot access '*.log': No such file or directory`. And `rm *` in the wrong folder deletes everything in it, so run `ls` with the same pattern first.
+
+Metacharacters in the shell are not the same as in `grep` regular expressions. In the shell, `*` means "any characters"; in a regular expression, it means "the previous character, any number of times". Quote grep patterns so the shell leaves them alone: `grep 'err.*timeout' app.log`.
+
 ### Interview questions
 
 **Q: What is the difference between a terminal and a shell?**
@@ -237,6 +397,34 @@ A: It must change the shell's own current directory. An external program runs as
 **Q: What happens when you run `ls`?**
 
 A: The terminal hands the line to Bash; Bash parses it, finds the `ls` executable and starts it as a process; `ls` asks the kernel for the directory's contents through system calls; the output goes back to the terminal.
+
+**Q: What are the various types of variables used in shell scripting?**
+
+A: User-defined variables, which you create yourself (`NAME="Himanshu"`, no spaces around `=`, read with `$NAME`). Environment variables, which are exported and inherited by child processes (`$HOME`, `$USER`, `$PATH`, or your own with `export APP_ENV="production"`). Special variables, which Bash sets: `$0` the script name, `$1`… the arguments, `$#` how many, `"$@"` all of them, `$?` the last exit code, `$$` the shell's PID. You can also make them `local` to a function or `readonly`, and store a command's output with `$(…)`.
+
+**Q: What is the difference between a shell variable and an environment variable?**
+
+A: A shell variable (`APP_ENV=prod`) is seen only by the current shell. An environment variable (`export APP_ENV=prod`) is copied to every program the shell starts, so a script or a `node` process can read it. That is why a script sees an empty value when you forget `export`.
+
+**Q: What does `$?` hold, and why does it matter in scripts?**
+
+A: The exit code of the last command: `0` means success, anything else means failure. `if` tests it, and `set -e` stops a script when it is not `0`. End your own script with `exit 1` on failure so cron, systemd and CI know it failed.
+
+**Q: How do you debug problems in a shell script?**
+
+A: First, print the values you are unsure of with `echo … >&2`. Second, trace it with `set -x` (or run `bash -x script.sh`): Bash prints every command with its variables filled in before running it, so you can see where the values go wrong. Before running, `bash -n` checks the syntax and `shellcheck` finds common bugs. To stop bugs from spreading, start scripts with `set -euo pipefail`, and check exit codes with `$?`.
+
+**Q: What is the difference between `set -x` and `set -e`?**
+
+A: `set -x` only shows you what runs, for debugging: each command is printed with a `+` before it runs. `set -e` changes what happens: the script stops at the first command that fails. You often use both while fixing a script, and keep only `set -e` (with `-u` and `-o pipefail`) afterwards.
+
+**Q: Give the purpose of the shebang line.**
+
+A: From the notes: the shebang line is at the top of each script and is used to determine the engine's location, and is used to execute the script. (Added: the "engine" is the **interpreter**, the program that reads and runs the script.) The first line, such as `#!/bin/bash` or `#!/usr/bin/env python3`, starts with `#!`. When you run `./deploy.sh`, the kernel reads that line and starts that program with the script's path, so it runs as `/bin/bash ./deploy.sh`. `#!/usr/bin/env bash` finds bash through `PATH`, which is more portable. Without a shebang, the script runs in whatever shell starts it, which can be `sh` (dash on Ubuntu) and break Bash-only features. The shebang is ignored when you name the interpreter yourself, as in `bash deploy.sh`; to Bash it is just a comment, because it starts with `#`.
+
+**Q: What is a metacharacter?**
+
+A: A character that the shell treats as an instruction, not as text, and acts on before the command runs. Examples: `*`, `?` and `[ ]` match file names (`ls s*` lists files starting with `s`), `$` reads variables, `|` pipes, `>` redirects, and `;`, `&&` and `&` join or background commands. Quotes and `\` switch them off: `echo '*'` prints a star instead of the file names.
 
 ## Chapter 4: The file system and moving around
 
@@ -387,6 +575,34 @@ ls -l file.txt
 
 `chmod 755` gives the owner read, write and execute (7) and everyone else read and execute (5). `chown` changes the owner and group, and needs `sudo` because only root may give a file away.
 
+### 5.3 Default permissions and `umask`
+
+From the notes of 1 January 2027: any file created in Linux or UNIX has default permissions. The default permission of newly created files is `rw-rw-r--`, which is `664`.
+
+(Added, and two corrections to the notes, flagged here rather than changed silently.)
+
+- The command is **`umask`** (user file-creation mask), not "unmask". It does not show a file's permissions; `ls -l` does that. `umask` shows the **mask**: the permission bits that are taken away from every new file and folder.
+- The `664` in the notes is true only when the umask is `0002`, which is Ubuntu's default for normal users. With a umask of `0022` (the usual one for root and on many other systems), new files get `644`.
+
+How it works: programs create files asking for `666` (`rw-rw-rw-`, read and write for everyone, never execute) and folders asking for `777`. The kernel removes the bits set in the umask:
+
+| umask | New file (666 minus the mask) | New folder (777 minus the mask) | Who gets it |
+| --- | --- | --- | --- |
+| `0002` | `664` `rw-rw-r--` | `775` `rwxrwxr-x` | Ubuntu normal users |
+| `0022` | `644` `rw-r--r--` | `755` `rwxr-xr-x` | root, many servers |
+| `0077` | `600` `rw-------` | `700` `rwx------` | private files, such as keys |
+
+"Minus" is a shortcut: the mask really turns bits off (666 AND NOT mask), which is why a umask of `0003` still gives `664`, not `663`. The mask is shown with 4 digits; the first is for the special bits (setuid, setgid, sticky) and is almost always `0`.
+
+```bash
+umask          # shows the current mask, for example 0002
+umask -S       # the same as letters: u=rwx,g=rwx,o=rx
+touch new.txt && ls -l new.txt
+umask 077      # this shell only: new files become 600
+```
+
+New files never get `x` by default, whatever the umask: that is why a new script needs `chmod +x`. To keep a different umask, put the `umask` line in `~/.bashrc`; for a systemd service, set `UMask=` in its unit file.
+
 ### Interview questions
 
 **Q: What does `chmod 644` mean, and when would you use 600 instead?**
@@ -400,6 +616,14 @@ A: Permission to enter and pass through it (search/traverse). Without `x`, you c
 **Q: Why does `./script.sh` fail with "Permission denied", but `bash script.sh` works?**
 
 A: `./script.sh` asks the kernel to execute the file, which needs the `x` bit. `bash script.sh` runs Bash and only asks Bash to read the file, which needs only `r`. Fix it with `chmod +x script.sh`.
+
+**Q: What are the default permissions of a file when it is created?**
+
+A: It depends on the **umask**. Programs ask for `666` (`rw-rw-rw-`) for files and `777` for folders, and the umask removes bits from that. On Ubuntu a normal user's umask is `0002`, so a new file is `664` (`rw-rw-r--`) and a new folder `775`. With `0022`, the usual root default, a file is `644` and a folder `755`. Check yours with `umask`, and check a file with `ls -l`. (The notes said the command is "unmask" and that it shows a file's permissions: it is `umask`, and it shows the mask, not the file.)
+
+**Q: Your umask is `027`. What permissions does a new file get, and a new folder?**
+
+A: A file: 666 with 027 removed is `640` (`rw-r-----`): the owner reads and writes, the group reads, others get nothing. A folder: 777 with 027 removed is `750` (`rwxr-x---`). It is a common choice on servers, so other users cannot read app files.
 
 ## Chapter 6: Processes, threads, CPU and scheduling
 
@@ -527,6 +751,39 @@ kill PID     # Send the default termination signal to a process.
 
 (Added: the default signal is `SIGTERM`, a polite "please stop" the program can catch to clean up. `kill -9 PID` sends `SIGKILL`, which can't be caught: use it only when `SIGTERM` doesn't work.)
 
+### 6.9 Process states
+
+From the notes of 1 January 2027, the four stages of a Linux process:
+
+- **Waiting**: the Linux process is waiting for a resource.
+- **Running**: the Linux process is currently running.
+- **Stopped**: the Linux process has been stopped after successful execution.
+- **Zombie**: the Linux process is still in the process table, but it has stopped.
+
+(Added, with one correction flagged here rather than changed silently: **stopped does not mean finished.** A stopped process is *paused*, for example after Ctrl+Z or the `SIGSTOP` signal, and can carry on with `fg`, `bg` or `kill -CONT <PID>`. A process that finishes, successfully or not, **exits**. It then becomes a zombie until its parent reads its exit code.)
+
+`ps aux` and `top` show the state in the STAT or S column:
+
+| Letter | State | What it means |
+| --- | --- | --- |
+| `R` | Running | On a CPU now, or ready and waiting for one |
+| `S` | Sleeping (interruptible) | Waiting for something: input, a network reply, a timer. Most processes are here most of the time |
+| `D` | Uninterruptible sleep | Waiting on disk or network storage; even `kill -9` cannot stop it until the wait ends |
+| `T` | Stopped | Paused by Ctrl+Z or `SIGSTOP`; resumes with `SIGCONT` |
+| `Z` | Zombie | Finished, but its entry stays in the process table until the parent collects its exit code with `wait()` |
+
+The notes' "Waiting" covers both `S` and `D`. A zombie uses no CPU or memory, only a process table entry, so `kill -9` on it does nothing: it is already dead. Fix the parent (or restart it); when the parent ends, `systemd` adopts the zombie and cleans it up.
+
+```bash
+ps -eo pid,stat,comm | awk '$2 ~ /^Z/'   # list zombie processes
+ps -o ppid= -p <zombie PID>              # find its parent
+sleep 100                                # then press Ctrl+Z: it becomes T (stopped)
+jobs                                     # list stopped and background jobs
+fg                                       # bring it back to the foreground: R or S again
+```
+
+Many processes stuck in `D` usually mean slow or broken storage, such as a hung NFS mount. They also raise the load average, even though they use no CPU.
+
 ### Interview questions
 
 **Q: What is the difference between a process and a thread?**
@@ -548,6 +805,14 @@ A: Waiting on the network shouldn't use CPU, so look for CPU work: a tight loop 
 **Q: What is the difference between a CPU core and a hardware thread?**
 
 A: A core is a physical execution unit. With SMT (Hyper-Threading on Intel), one core exposes two hardware threads, or logical CPUs, to the OS. They share the core's resources, so two hardware threads are not as fast as two full cores.
+
+**Q: Tell about the four stages of a Linux process.**
+
+A: Running (`R`: on a CPU or ready for one), waiting or sleeping (`S` for an event such as input or the network, `D` for disk, which cannot be interrupted), stopped (`T`: paused by Ctrl+Z or `SIGSTOP`, resumed with `SIGCONT`) and zombie (`Z`: finished, but its entry stays until the parent reads its exit code). Stopped means paused, not finished: a finished process exits and is a zombie until its parent calls `wait()`. You see the state in the STAT column of `ps aux`.
+
+**Q: How do you get rid of a zombie process?**
+
+A: You cannot kill it: it is already dead, so `kill -9` does nothing. Its parent has not collected its exit code. Find the parent with `ps -o ppid= -p <PID>`, then fix or restart the parent. When the parent ends, `systemd` (PID 1) adopts the zombie and removes it. A few zombies are harmless; thousands can use up all process IDs.
 
 ## Chapter 7: Memory: virtual memory, paging, swap and OOM
 
@@ -608,7 +873,7 @@ A: When Linux can't free enough memory by reclaiming caches or swapping, it pick
 
 A: No. It's disk space for pages the kernel moves out of RAM. Disk is far slower, so a server that swaps heavily slows down badly. Swap is a safety margin, not a replacement for enough RAM.
 
-## Chapter 8: Services: systemd, systemctl and Nginx
+## Chapter 8: Services: systemd, systemctl, Nginx and cron
 
 ### 8.1 Services and systemd
 
@@ -642,6 +907,48 @@ flowchart LR
 
 A DevOps engineer checks service status and logs when a website or service is unavailable. The [load balancer topic](/topic/load-balancer/?read) explains the load-balancing side.
 
+### 8.3 Scheduled tasks: cron and crontab
+
+From the notes of 1 January 2027: CRONTAB stands for CRON Table. It uses the cron schedule to execute tasks: it is the list of commands used for running regular scheduled tasks.
+
+(Added, with one correction flagged here rather than changed silently: the notes say "the scheduler is called CRONTAB". The scheduler is **cron**, a background service, or daemon, that wakes every minute. **crontab** is the table of jobs it reads, and also the command you use to edit that table.)
+
+Each line of a crontab is five time fields, then the command:
+
+```text
+┌───────── minute (0–59)
+│ ┌─────── hour (0–23)
+│ │ ┌───── day of the month (1–31)
+│ │ │ ┌─── month (1–12)
+│ │ │ │ ┌─ day of the week (0–7; 0 and 7 are both Sunday)
+│ │ │ │ │
+0 2 * * * /opt/backup.sh >> /var/log/backup.log 2>&1
+```
+
+That line runs `/opt/backup.sh` every day at 02:00. It adds the script's output and errors to a log file, so you can see what happened.
+
+| Line | When it runs |
+| --- | --- |
+| `*/15 * * * *` | Every 15 minutes |
+| `0 9 * * 1-5` | 09:00, Monday to Friday |
+| `30 18 1 * *` | 18:30 on the 1st of every month |
+| `@reboot` | Once, when the machine starts |
+
+`*` means "every"; `*/15` means "every 15th"; `1-5` is a range and `1,15` a list.
+
+```bash
+crontab -e            # edit your own crontab (opens an editor)
+crontab -l            # list your jobs
+crontab -l -u deploy  # list another user's jobs (as root)
+crontab -r            # remove ALL your jobs: careful, no confirmation
+```
+
+Where jobs live: each user has their own crontab, edited with `crontab -e` (stored under `/var/spool/cron/crontabs/`; don't edit those files by hand). System jobs live in `/etc/crontab` and `/etc/cron.d/`, and those lines have an extra field: the user to run as. On Ubuntu the service is `cron` (`systemctl status cron`); on Red Hat systems it is `crond`.
+
+> ⚠️ **Why jobs work by hand but fail in cron**: cron starts jobs with a tiny environment. `PATH` is usually just `/usr/bin:/bin`, and `~/.bashrc` is not read. Use full paths to commands and files. Also check the server's time zone with `timedatectl`: cloud servers are often in UTC, so `0 2 * * *` runs at 07:30 in India. Logs of what cron started: `grep CRON /var/log/syslog`.
+
+systemd **timers** are the newer alternative: they log to the journal and can catch up on runs missed while the machine was off. `systemctl list-timers` shows them.
+
 ### Interview questions
 
 **Q: What is systemd, and what does `systemctl enable` do?**
@@ -655,6 +962,18 @@ A: "Running" only means the process is alive. Check that it answers: `curl -I ht
 **Q: What is a reverse proxy?**
 
 A: A server, such as Nginx, that sits in front of your application, receives the users' requests and forwards them to the app. It can serve static files, end TLS, add headers, cache, and balance load across several app instances.
+
+**Q: What is crontab?**
+
+A: crontab, short for "cron table", is the list of scheduled jobs for a user: each line is five time fields (minute, hour, day of month, month, day of week) and a command. The **cron** daemon reads these tables every minute and runs what is due. The same name is the command to manage them: `crontab -e` to edit, `crontab -l` to list.
+
+**Q: Write a cron line that runs `/opt/cleanup.sh` at 02:00 every day and keeps its output.**
+
+A: `0 2 * * * /opt/cleanup.sh >> /var/log/cleanup.log 2>&1`. `0 2` is minute 0 of hour 2; the three `*` mean every day, month and weekday. `* 2 * * *` would be wrong: it runs every minute from 02:00 to 02:59.
+
+**Q: A script works when you run it, but not from cron. Why?**
+
+A: Usually the environment: cron has a minimal `PATH` and does not read `~/.bashrc`, so commands and relative paths the script relies on are not found. Use full paths, redirect output to a log to see the error, check it is executable, and check the server's time zone.
 
 ## Chapter 9: Command reference
 
@@ -752,6 +1071,43 @@ sudo apt update          # Refresh APT package indexes on Ubuntu.
 sudo apt install nginx   # Install Nginx on Ubuntu (if repositories are configured).
 ```
 
+### 9.6 Checking disk usage
+
+From the notes of 1 January 2027, there are 3 different methods to check the disk usage using shell commands:
+
+- **`dfspace`**: used to check the free disk space in megabytes.
+- **`df`**: used to check the free disk space.
+- **`du`**: used to check the directory-wise disk usage. Example: `du -sh /data01/*`
+
+(Added, with one correction flagged here rather than changed silently: **`dfspace` is not on Ubuntu** or other modern Linux systems. It came from old commercial Unix (SCO). On Linux, use `df -m` for megabytes, or `df -h` for sizes that are easy to read.)
+
+```bash
+df -h                          # every mounted filesystem: size, used, available, use %
+df -h /                        # only the filesystem that holds /
+df -m                          # sizes in megabytes, what dfspace used to show
+df -i                          # inodes: "No space left on device" with free space left
+du -sh /data01/*               # size of each item in /data01 (from the notes)
+du -sh /var/* | sort -h        # the biggest folders in /var, last
+du -h --max-depth=1 / 2>/dev/null | sort -h | tail -n 10   # the 10 biggest top-level folders
+```
+
+`-h` means "human-readable": `4.2G` instead of a count of blocks. `sort -h` sorts such sizes correctly, so `900M` comes before `4.2G`. `2>/dev/null` hides "Permission denied" errors from folders you cannot read.
+
+In a script, read the use % as a number and act on it:
+
+```bash
+#!/bin/bash
+USED=$(df --output=pcent / | tail -n 1 | tr -dc '0-9')
+if (( USED >= 80 )); then
+  echo "Disk / is ${USED}% full" >&2
+  exit 1
+fi
+```
+
+`df --output=pcent /` prints a header and a value like ` 42%`; `tail -n 1` drops the header, and `tr -dc '0-9'` keeps only the digits.
+
+> ⚠️ When `df` says the disk is full but `du` finds nothing big, a deleted file may still be open by a running program: `sudo lsof +L1` lists those. The space comes back when the program closes the file or restarts.
+
 ### Interview questions
 
 **Q: Why does `sudo echo "x" > /etc/file` fail with "Permission denied"?**
@@ -770,7 +1126,421 @@ A: `curl -I` sends a HEAD request and prints the headers; `curl -L` follows redi
 
 A: `df -h` shows how full each mounted filesystem is. `du -sh <folder>` shows how much space one folder uses. Use `df` to see that the disk is full, then `du` to find what is filling it.
 
-## Chapter 10: Practice exercise ⏳ Pending
+**Q: How would you check disk usage using shell commands?**
+
+A: `df -h` shows how full each filesystem is (`df -m` gives megabytes; the old Unix `dfspace` command does not exist on Ubuntu). `du -sh /data01/*` shows how much each folder uses, and `du -sh /var/* | sort -h` finds the biggest. In a script, `df --output=pcent /` gives the use % to compare with a limit. If the disk is "full" with space left, check inodes with `df -i`; if `df` and `du` disagree, look for deleted but open files with `lsof +L1`.
+
+## Chapter 10: Shell scripting
+
+From the notes of 1 January 2027: a set of shell scripting interview questions. Each one keeps the notes' wording and code. Anything added says so, and where the notes were wrong or out of date, a note beside them says what changed and why. Every command and output marked "(checked)" was run on Ubuntu with Bash for this guide.
+
+### 10.1 Reading command-line arguments
+
+From the notes: the bash shell has special variables reserved to point to the arguments that we pass through a shell script. Bash saves these variables numerically (`$1`, `$2`, `$3`, … `$n`). We also have some special characters which are positional parameters, but their function is closely tied to our command-line arguments.
+
+The special character `$#` stores the total number of arguments. We also have `$@` and `$*` to denote all the arguments. We use `$$` to find the process ID of the current shell script, while `$?` can be used to print the exit code for our script.
+
+(Flagged: the notes call `$@` and `$*` "wildcard characters". They are **special parameters**, not wildcards: a wildcard such as `*` matches file names, see 3.6.)
+
+The script from the notes:
+
+```bash
+#!/bin/sh
+echo "Script Name: $0"
+echo "First Parameter of the script is $1"
+echo "The second Parameter is $2"
+echo "The complete list of arguments is $@"
+echo "Total Number of Parameters: $#"
+echo "The process ID is $$"
+echo "Exit code for the script: $?"
+```
+
+Run it with four arguments:
+
+```bash
+./PositionalParameters.sh learning command line arguments
+```
+
+Output (checked; your process ID will differ):
+
+```text
+Script Name: ./PositionalParameters.sh
+First Parameter of the script is learning
+The second Parameter is command
+The complete list of arguments is learning command line arguments
+Total Number of Parameters: 4
+The process ID is 14289
+Exit code for the script: 0
+```
+
+(Added.) The last line says `0` because `$?` is the exit code of the command just before it (the previous `echo`), not of the whole script. A script's own exit code is set by `exit N`, or by its last command, and the caller reads it with `$?` after the script ends.
+
+More you need for real scripts (added):
+
+- Past 9, use braces: `${10}`, `${11}`. `$10` means `$1` followed by a `0`.
+- `shift` drops `$1` and moves every argument one place left; `shift 2` drops two. It is how you walk through options one by one.
+- Check the count first: `if [ $# -lt 1 ]; then echo "usage: $0 <env>" >&2; exit 1; fi`.
+- A default when the argument is missing: `ENV="${1:-dev}"`.
+- For options like `-v` or `-f file`, use the built-in `getopts`.
+
+Source: [How to Read Command Line Arguments in Shell Scripts? (DigitalOcean)](https://www.digitalocean.com/community/tutorials/read-command-line-arguments-in-shell-scripts).
+
+### 10.2 `$@` vs `$*`
+
+From the notes: `$*` considers an entire set of positional arguments as a single string, whereas `$@` treats each quoted argument as a separate argument.
+
+(Added, and clarified: this difference appears **only inside double quotes**. Unquoted, both split every argument on spaces.) Run with the three arguments `a`, `"b c"` and `d` (checked):
+
+| Written as | What the loop gets | Count |
+| --- | --- | --- |
+| `"$@"` | `a`, `b c`, `d` | 3: each argument kept whole |
+| `"$*"` | `a b c d` | 1: all joined into one string |
+| `$*` or `$@` (no quotes) | `a`, `b`, `c`, `d` | 4: `b c` is broken in two |
+
+So use `"$@"` to pass arguments on unchanged, as in `exec node server.js "$@"`, and `"$*"` only when you want one string, such as a log line.
+
+### 10.3 Standard streams
+
+From the notes: the standard streams in Linux are Standard Input, Standard Output and Standard Error.
+
+(Added.) Each has a number, a **file descriptor**:
+
+| Stream | Number | Default | Redirect it |
+| --- | --- | --- | --- |
+| Standard input (stdin) | 0 | The keyboard | `< file` |
+| Standard output (stdout) | 1 | The terminal | `> file`, `>> file`, `\| next-command` |
+| Standard error (stderr) | 2 | The terminal | `2> file`, `2>/dev/null`, `2>&1` (send it where stdout goes) |
+
+`./deploy.sh > deploy.log 2>&1` saves both output and errors. The order matters: `2>&1 > file` still shows errors on the screen, because stderr was copied to where stdout pointed *before* stdout moved. A pipe `|` carries only stdout, which is why errors still appear when you pipe into `grep`.
+
+### 10.4 Tests: does a file exist, and pattern matching
+
+From the notes: how you will check if a file exists on the filesystem using the condition statement:
+
+```bash
+if [ -f /var/log/messages ]
+then
+echo "File exists."
+fi
+```
+
+(Added: `/var/log/messages` is the main log on Red Hat systems; on Ubuntu it is `/var/log/syslog`.) Other file tests:
+
+| Test | True when |
+| --- | --- |
+| `-e path` | It exists at all (a file, folder or anything else) |
+| `-f path` | It is a regular file |
+| `-d path` | It is a directory |
+| `-s path` | It exists and is not empty |
+| `-r` / `-w` / `-x path` | You can read / write / run it |
+| `! -f path` | It is **not** a file: `if [ ! -f "$CONF" ]; then echo "missing" >&2; exit 1; fi` |
+
+Keep the spaces inside the brackets and quote the variable: `[ -f "$FILE" ]`. `[` is really a command, so `[-f` is "command not found".
+
+From the notes: what is the difference between `[[ $string == "efg*" ]]` and `[[ $string == efg* ]]`?
+
+- `[[ $string == efg* ]]` checks if the string begins with `efg`.
+- `[[ $string == "efg*" ]]` checks if the string is `efg`.
+
+(Corrected: the quoted form checks whether the string is exactly **`efg*`**, with a real star at the end, not `efg`. Quotes switch off the pattern, so the `*` is just a character.) Checked: with `string="efg*"`, the quoted test is true; with `string=efgabc`, the unquoted test is true and the quoted one is false. `[[ ]]` is Bash only; in plain `sh`, use `case "$string" in efg*) … ;; esac`.
+
+### 10.5 Strings and curly braces
+
+From the notes: use `echo` to get part of a string variable: `echo ${variable:x:y}`, where `x` is the starting position and `y` is the string length.
+
+```bash
+variable="Her name is Jen, and she is a developer."
+echo ${variable:12:6}
+
+#Output:
+#Jen, a
+#As J is at index 12 start from 0, and followed by 6 characters
+```
+
+(Checked: the output is `Jen, a`. Counting from 0, `H` is 0, the space after "is" is 11 and `J` is 12; the 6 characters are `J`, `e`, `n`, `,`, a space and `a`.) Leave out the length to go to the end: `${variable:12}`. A negative start counts from the end, but needs a space: `${variable: -10}`.
+
+From the notes: when do we need curly braces around shell variables? To read from the variable (in other words, expand the variable), you must use `$`:
+
+```bash
+$var      # use the variable
+${var}    # same as above
+${var}bar # expand var, and append "bar" too
+$varbar   # same as ${varbar}, i.e expand a variable called varbar, if it exists.
+```
+
+Curly braces are also unconditionally required when:
+
+- expanding array elements, as in `${array[42]}`;
+- using parameter expansion operations, as in `${filename%.*}` (remove extension);
+- expanding positional parameters beyond 9: `"$8 $9 ${10} ${11}"`.
+
+(Added, checked with `f=report.tar.gz`.) The parameter expansions used most:
+
+| Expansion | Result | What it does |
+| --- | --- | --- |
+| `${f%.*}` | `report.tar` | Removes the shortest match of `.*` from the end |
+| `${f%%.*}` | `report` | Removes the longest match from the end |
+| `${f##*.}` | `gz` | Removes the longest match of `*.` from the start: the extension |
+| `${#f}` | `13` | The length of the string |
+| `${f/tar/zip}` | `report.zip.gz` | Replaces the first match |
+| `${1:-dev}` | `dev` if `$1` is empty | A default value |
+
+### 10.6 Exit codes and `$?`
+
+From the notes: the special shell variable `$?` in bash is used to get the exit status of the last command or the most recently executed process. You can use the `$?` variable to check if a command executed successfully or not, and take appropriate actions based on the result. A non-zero (1–255) exit status indicates failure.
+
+```bash
+#!/bin/bash
+
+# Try to copy a file that does not exist
+cp foo.txt bar.txt
+
+# Check the exit status of the cp command
+if [ $? -eq 0 ]; then
+  echo "Copy successful"
+else
+  echo "Copy failed"
+fi
+
+# Output:
+# cp: foo.txt: No such file or directory
+# Copy failed
+```
+
+(Flagged: that error text is from macOS. On Ubuntu, GNU `cp` says `cp: cannot stat 'foo.txt': No such file or directory`, and `$?` is `1` (checked).)
+
+(Added.) The shorter, usual way tests the command directly: `if cp foo.txt bar.txt; then echo "Copy successful"; else echo "Copy failed"; fi`. Read `$?` straight away: the next command, even an `echo`, replaces it. Some codes have a meaning: `126` found but not executable, `127` command not found, `128 + N` killed by signal N (`130` is Ctrl+C, `137` is `kill -9` or the OOM killer).
+
+Source: [How to return exit status codes in Bash (byby.dev)](https://byby.dev/bash-exit-codes).
+
+### 10.7 Handy one-liners
+
+**Rename all `.txt` files to `.log` in a folder.** From the notes:
+
+```bash
+ls | cut -d. -f1 | xargs -i mv {}.txt {}.log
+```
+
+(Flagged, with what was checked.) This works for simple names, but it breaks on others. It was tried in an empty test folder holding `a.txt`, `b.txt`, `my notes.txt`, `v1.2.txt` and `pic.jpg`:
+
+```text
+mv: cannot stat 'pic.txt': No such file or directory
+mv: cannot stat 'v1.txt': No such file or directory
+```
+
+`a`, `b` and `my notes` were renamed, but `v1.2.txt` was skipped. `cut -d. -f1` keeps only the text before the *first* dot, so `v1.2` became `v1`. It also tries every file, not just `.txt` ones. And `xargs -i` is an old spelling of `-I {}`. A safer way uses a loop and parameter expansion (checked, all four `.txt` files renamed, `pic.jpg` untouched):
+
+```bash
+for f in *.txt; do mv -- "$f" "${f%.txt}.log"; done
+```
+
+`*.txt` picks only `.txt` files, `${f%.txt}` removes just the final `.txt`, the quotes keep names with spaces whole, and `--` stops a name starting with `-` being read as an option. For folders inside folders: `find . -type f -name '*.txt' -exec sh -c 'mv -- "$1" "${1%.txt}.log"' _ {} \;`. Try it with `echo mv …` first, to see what would happen.
+
+**Print only the numbers in a line.** From the notes: `grep -oP '\d+'` is used to search for and output only the numeric digits in the text. `\d+` is a regular expression pattern that matches one or more digits. The `-o` flag ensures that only matching patterns are printed, and the `-P` flag enables Perl-compatible regular expressions.
+
+```bash
+echo "finnone-integration [Version=RevNo.201963]" | grep -oP '\d+'
+# Output: 201963
+```
+
+(Checked. Each match goes on its own line, so `"v2 build 45"` gives `2` and `45`. Without `-P`, the same works as `grep -oE '[0-9]+'`, which also runs on systems whose grep lacks `-P`, such as macOS.)
+
+**List file names only, one per line.** From the notes: `ls -1` will only show the file names without any of the other attributes. `ls -1a` will only show all file names, hidden ones too, without any of the other attributes. Store the output in a variable to use later:
+
+```bash
+filelist=`ls -1 /somedir/`
+```
+
+(Added: `$( )` is the modern form of backticks and can be nested: `filelist=$(ls -1 /somedir/)`. Don't loop over `ls` output in scripts: names with spaces or new lines break it. Loop over a glob instead: `for f in /somedir/*; do …; done`.)
+
+**Check whether a zip file contains a folder.** From the notes:
+
+```bash
+unzip -l yourfile.zip | grep -q "/$"
+```
+
+The `unzip -l` command lists the contents of the zip file. The `grep -q "/$"` command searches for a line that ends with a forward slash, indicating a directory. The `-q` option is used to suppress the output; we are only interested in the return code. If the zip file contains a directory, the command will exit with a return code 0. If it does not, the command will exit with a non-zero return code.
+
+```bash
+if unzip -l yourfile.zip | grep -q "/$"; then
+    echo "The zip file contains a directory."
+else
+    echo "The zip file does not contain a directory."
+fi
+```
+
+(Added: on a fresh Ubuntu, install it first with `sudo apt install unzip`. It only sees folders stored as their own entries, which most zip tools do.)
+
+### 10.8 When SSH refuses your key
+
+From the notes: check the SSH log first:
+
+```bash
+tail -n 10 /var/log/secure
+tail -n 10 /var/log/auth.log
+```
+
+(Added: `/var/log/secure` is on Red Hat, CentOS and Amazon Linux; `/var/log/auth.log` is on Ubuntu and Debian. On systems without those files, use `journalctl -u ssh`, or `-u sshd`.)
+
+SSH doesn't like it if your home or `~/.ssh` directories have group write permissions. Your home directory should be writable only by you, `~/.ssh` should be 700, and `authorized_keys` should be 600:
+
+```bash
+chmod 700 /home/user
+chmod 700 /home/user/.ssh
+chmod 600 /home/user/.ssh/authorized_keys
+```
+
+(Added.) The log line to look for is `Authentication refused: bad ownership or modes for directory /home/user`. The rule behind it is sshd's `StrictModes` setting: it refuses keys when these are writable by the group or others, because someone else could then add their own key. `700` on the home folder is the strictest choice; `755`, which is Ubuntu's default, is also accepted. The files must also be owned by the user: `chown -R user:user /home/user/.ssh`.
+
+Source: [SSH Authentication Refused: Bad Ownership or Modes for Directory (ChemiCloud)](https://chemicloud.com/kb/article/ssh-authentication-refused-bad-ownership-or-modes-for-directory/).
+
+### 10.9 Functions
+
+(Added from the owner's practice scripts of 1 January 2027.) A function is a named block of commands. Define it first, then call it by name. Inside it, `$1`, `$2` and `"$@"` are the function's own arguments, not the script's. `local` keeps a variable inside the function.
+
+```bash
+greet() {
+    local name="$1"
+    echo "Hello, $name"
+}
+
+greet "DevOps"      # Hello, DevOps   (checked)
+```
+
+**`return` is a status, not a result.** It sets `$?` and holds only 0 to 255, so a bigger number wraps around (300 becomes 300 − 256 = 44):
+
+```bash
+add_status() { return $(($1 + $2)); }
+
+add_status 2 3; echo $?        # 5    (checked)
+add_status 200 100; echo $?    # 44   (checked)
+```
+
+To get a value back, print it and capture it with `$( )`:
+
+```bash
+add() { echo $(($1 + $2)); }
+
+sum=$(add 200 100)
+echo "The sum is $sum"         # The sum is 300   (checked)
+```
+
+Use `return 0` or `return 1` for yes or no, so the function fits straight into an `if`:
+
+```bash
+is_file() { [ -f "$1" ]; }     # returns the status of its last command
+
+if is_file /etc/hostname; then echo "found"; fi    # found   (checked)
+```
+
+**A function can replace a command.** One named `echo` runs instead of the built-in `echo`. Inside it, call `builtin echo`, or it calls itself forever. `unset -f echo` removes it. For other programs, `command ls` skips a function named `ls`.
+
+```bash
+echo() { builtin echo "LOG: $*"; }
+
+echo one two        # LOG: one two   (checked)
+unset -f echo
+```
+
+### 10.10 Controlling how a script exits
+
+(Added.) `exit N` stops the script there, and `N` (0 to 255) is the `$?` its caller reads. Inside a function, `return` leaves only the function, while `exit` ends the whole script. Typed in your terminal, `exit` closes that shell.
+
+```bash
+cd "$LOG_DIR" || exit 1                               # stop if this one command fails
+mkdir -p backup || { echo "mkdir failed" >&2; exit 2; }
+```
+
+To stop on any failure, put this near the top:
+
+```bash
+set -euo pipefail
+```
+
+| Option | What it does |
+| --- | --- |
+| `-e` | Stops when a command fails. Commands tested by `if`, `||` or `&&` don't count (except the last one in the chain) |
+| `-u` | Stops when you use a variable that was never set |
+| `-o pipefail` | A pipeline (commands joined by a pipe) fails if any command in it fails, not only the last |
+
+Watch out with `grep`: it exits with `1` when it finds nothing, even `grep -c`, which still prints `0`. With `set -e`, that stops the script:
+
+```bash
+count=$(grep -c "ERROR" app.log)             # no match: the script stops here
+count=$(grep -c "ERROR" app.log || true)     # no match: count is 0, the script goes on
+```
+
+A `trap` runs a command when the script ends, however it ends. Use it to delete temporary files:
+
+```bash
+trap 'echo "script ended with status $?"' EXIT
+exit 2
+# script ended with status 2   (checked)
+```
+
+### Interview questions
+
+**Q: Rename all `.txt` files to `.log` in a folder.**
+
+A: `for f in *.txt; do mv -- "$f" "${f%.txt}.log"; done`. The notes' `ls | cut -d. -f1 | xargs -i mv {}.txt {}.log` works for simple names, but skips names with more than one dot (such as `v1.2.txt`) and tries every file in the folder. Saying why the loop is safer (only `.txt` files, only the last `.txt` removed, quotes for spaces) is what interviewers want to hear.
+
+**Q: How do you read command-line arguments in a shell script?**
+
+A: `$1`, `$2` … hold the arguments (`${10}` past nine), `$0` the script's name, `$#` how many there are, and `"$@"` all of them, each kept whole. Check `$#` and print a usage line when it is wrong, use `${1:-default}` for optional ones, `shift` to walk through them, and `getopts` for options like `-v`.
+
+**Q: Name the standard streams in Linux.**
+
+A: Standard input (0), standard output (1) and standard error (2). Redirect them with `<`, `>` and `2>`; `2>&1` sends errors where output goes, and `2>/dev/null` throws them away.
+
+**Q: What is the difference between `$@` and `$*`?**
+
+A: Inside double quotes, `"$@"` gives each argument as a separate word, spaces and all, while `"$*"` joins them into one string. Without quotes, both split on spaces. Use `"$@"` to pass arguments on.
+
+**Q: How do you check if a file exists using a condition?**
+
+A: `if [ -f /var/log/messages ]; then echo "File exists."; fi`. `-f` is a regular file, `-d` a folder, `-e` anything, and `!` turns a test around. Quote variables inside: `[ -f "$FILE" ]`.
+
+**Q: How do you get part of a string variable?**
+
+A: `${variable:start:length}`, counting from 0. With `variable="Her name is Jen, and she is a developer."`, `echo ${variable:12:6}` prints `Jen, a`.
+
+**Q: What is the difference between `[[ $string == "efg*" ]]` and `[[ $string == efg* ]]`?**
+
+A: Unquoted, `efg*` is a pattern: true when the string starts with `efg`. Quoted, it is plain text: true only when the string is exactly `efg*`, star included.
+
+**Q: SSH refuses your key, though it is in `authorized_keys`. What do you check?**
+
+A: The log (`/var/log/auth.log` on Ubuntu, `/var/log/secure` on Red Hat) for "bad ownership or modes". Then the permissions: the home folder not writable by the group or others, `~/.ssh` at `700`, `authorized_keys` at `600`, all owned by the user. sshd's `StrictModes` refuses keys otherwise.
+
+**Q: What is the special shell variable `$?`?**
+
+A: The exit status of the last command: `0` is success, 1 to 255 is failure. Read it right away, since the next command replaces it, or test the command directly with `if command; then …`.
+
+**Q: What does `grep -oP '\d+'` do?**
+
+A: It prints only the runs of digits in the input, one per line: `-o` prints just the matching part, `-P` turns on Perl-style patterns, where `\d` means a digit. `grep -oE '[0-9]+'` does the same without `-P`.
+
+**Q: How do you list only file names, one per line?**
+
+A: `ls -1` (and `ls -1a` to include hidden files). Save it with `filelist=$(ls -1 /somedir/)`, but in scripts loop over a glob (`for f in /somedir/*`) rather than over `ls` output.
+
+**Q: How do you check whether a zip file contains a folder?**
+
+A: `unzip -l file.zip | grep -q "/$"`: folder entries end with `/`, and `grep -q` prints nothing but exits with `0` when it finds one, so it fits straight into an `if`.
+
+**Q: When do you need curly braces around a shell variable?**
+
+A: When text follows the name (`${var}bar`, not `$varbar`), for array elements (`${array[42]}`), for parameter expansion (`${filename%.*}`, `${var:-default}`), and for positional parameters past 9 (`${10}`).
+
+**Q: How do you return a value from a Bash function?**
+
+A: Print it and capture it: `sum=$(add 200 100)`. `return` only sets an exit status from 0 to 255, so use it for success or failure.
+
+**Q: What does `set -euo pipefail` do?**
+
+A: The script stops when a command fails (`-e`) or a variable is unset (`-u`), and a pipeline fails if any part of it fails. Commands tested by `if` or `||` don't stop it. A `grep` with no match counts as a failure, so add `|| true` where no match is fine.
+
+## Chapter 11: Practice exercise ⏳ Pending
 
 Run these commands in your Ubuntu terminal, one at a time:
 
@@ -835,11 +1605,23 @@ Quick lookup:
 | Read the end of a log, live | `tail -f app.log` |
 | Search a log | `grep 'error' app.log` |
 | Write, append, write as root | `>`, `>>`, `\| sudo tee -a file` |
+| Set a variable, share it with programs | `NAME="x"`, `export APP_ENV="production"` |
+| See the environment, the last exit code | `env`, `echo $?` |
 | Make a script runnable | `chmod +x script.sh` then `./script.sh` |
+| Debug a script | `bash -x script.sh`, `bash -n script.sh`, `shellcheck script.sh` |
+| Rename every .txt to .log | `for f in *.txt; do mv -- "$f" "${f%.txt}.log"; done` |
+| Check a file exists | `[ -f "$FILE" ]` (`-d` folder, `-e` anything) |
+| Save output and errors | `cmd > out.log 2>&1` |
+| Get a value from a function | `result=$(my_func)` |
+| Stop a script on errors | `set -euo pipefail` |
 | Lock a secret file | `chmod 600 file` |
+| See the default permissions for new files | `umask` (0002 gives files 664, 0022 gives 644) |
 | See processes, find one, stop one | `ps aux`, `pgrep node`, `kill PID` |
 | See CPU and memory live | `top` |
 | See RAM and swap, disk, folder size | `free -h`, `df -h`, `du -sh dir` |
+| Find the biggest folders | `du -sh /var/* \| sort -h` |
+| Find zombie and stopped processes | `ps -eo pid,stat,comm` (look for `Z` and `T`) |
 | Manage a service | `sudo systemctl status/start/stop/restart/enable nginx` |
 | Test a website | `curl -I url`, `curl -v url` |
+| Schedule a job, list jobs | `crontab -e` (`0 2 * * * /opt/job.sh`), `crontab -l` |
 | Install a package | `sudo apt update && sudo apt install nginx` |
