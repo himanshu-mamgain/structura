@@ -21,6 +21,14 @@ export interface GuideMeta {
 /** Newest first. */
 export const GUIDES: GuideMeta[] = [
   {
+    id: 'aws-ec2-lab',
+    title: 'AWS EC2 Hands-On: Key Pairs, SSH, Security Groups, Purchase Options and Network Protocols',
+    blurb: 'From a first real EC2 session: key pairs, SSH in depth (how it works, ssh -i, -v, -L, -J, scp, ssh-keygen, hardening, and why it fails), security groups in depth with a web-app example, every way to pay for EC2 including Spot and its 2-minute warning, and TCP, UDP, ports, TLS and reading ss -tlnp, with interview questions after every chapter.',
+    area: 'infra',
+    topics: ['aws-vpc', 'osi-model', 'aws-basics', 'aws-iam', 'aws-alb', 'scaling-aws'],
+    updated: '2027-01-01',
+  },
+  {
     id: 'linux-os-fundamentals',
     title: 'Linux and Operating System Fundamentals for DevOps',
     blurb: 'From study notes: the kernel, Unix, GNU and distributions, terminal vs shell vs Bash, the file tree and permissions, processes, threads and scheduling, virtual memory and the OOM killer, systemd, Nginx and cron, and shell scripting (arguments, tests, strings, exit codes, functions, debugging), with interview questions after every chapter.',
