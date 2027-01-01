@@ -87,6 +87,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Google Maps: Routing, Tiles and ETA](https://himanshu-mamgain.github.io/structura/topic/google-maps/) | Advanced | ✓ | Google |  |  |  |
 | [Payment System (Checkout, PSP and Ledger)](https://himanshu-mamgain.github.io/structura/topic/payment-system/) | Advanced | ✓ |  |  |  |  |
 | [Saga Pattern and Transactional Outbox](https://himanshu-mamgain.github.io/structura/topic/saga-outbox/) | Advanced | ✓ | NetApp, Salesforce |  |  |  |
+| [Change Data Capture (CDC)](https://himanshu-mamgain.github.io/structura/topic/change-data-capture/) | Advanced | ✓ |  |  |  |  |
 | [Social Network Graph](https://himanshu-mamgain.github.io/structura/topic/social-graph/) | Advanced |  | Amazon, Meta |  |  |  |
 | [Stock Exchange (Order Matching)](https://himanshu-mamgain.github.io/structura/topic/stock-exchange/) | Advanced | ✓ |  |  |  |  |
 | [Uber Surge Pricing & Artificial Scarcity](https://himanshu-mamgain.github.io/structura/topic/uber-surge/) | Advanced |  | Amazon, Uber, Salesforce | ✓ | ✓ |  |

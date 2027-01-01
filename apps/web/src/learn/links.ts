@@ -68,6 +68,8 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'clean-architecture', section: 'Domain-driven design', terms: ['bounded context', 'bounded contexts', 'ubiquitous language', 'anti-corruption layer'], inTopic: true },
   { topic: 'clean-architecture', section: 'Domain-driven design', terms: ['aggregate root', 'value object', 'value objects'], inTopic: true },
   { topic: 'clean-architecture', section: 'Clean architecture and the dependency rule', terms: ['anemic domain model', 'anemic model', 'rich domain model'], inTopic: true },
+  { topic: 'change-data-capture', section: 'What change data capture is', terms: ['change data capture', 'Change data capture', 'CDC', 'Debezium'], exact: true, inTopic: true },
+  { topic: 'change-data-capture', section: 'Replication slots and the LSN', terms: ['replication slot', 'replication slots', 'LSN'], exact: true, inTopic: true },
   { topic: 'saga-outbox', section: 'What a saga is', terms: ['saga pattern', 'Saga pattern', 'saga', 'sagas', 'compensating transaction', 'compensating transactions'], inTopic: true },
   { topic: 'saga-outbox', section: 'The transactional outbox', terms: ['transactional outbox', 'outbox pattern', 'outbox table', 'dual-write problem', 'dual write', 'dual-write'], inTopic: true },
   { topic: 'saga-outbox', section: 'Orchestration or choreography', terms: ['saga orchestrator', 'orchestration vs choreography', 'orchestration or choreography', 'choreography'], inTopic: true },
