@@ -34,6 +34,7 @@ import { isolationLevels } from './isolation-levels'
 import { foodDelivery } from './food-delivery'
 import { awsAlb } from './aws-alb'
 import { awsElbTypes } from './aws-elb-types'
+import { tcpTlsTermination } from './tcp-tls-termination'
 import { awsEcsFargate } from './aws-ecs-fargate'
 import { awsEcsFullstack } from './aws-ecs-fullstack'
 import { ecsDeploy } from './ecs-deploy'
@@ -218,6 +219,7 @@ const BASE_TOPICS: StaticTopic[] = [
   awsVpc,
   awsAlb,
   awsElbTypes,
+  tcpTlsTermination,
   globalLoadBalancing,
   awsEcsFargate,
   awsEcsFullstack,

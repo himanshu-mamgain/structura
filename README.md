@@ -108,6 +108,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Terraform Basics: Plan, Apply, State](https://himanshu-mamgain.github.io/structura/topic/terraform-basics/) | Beginner |  | Apple |  |  |  |
 | [Application Load Balancer](https://himanshu-mamgain.github.io/structura/topic/aws-alb/) | Intermediate | ✓ |  |  |  |  |
 | [AWS Load Balancer Types: ALB, NLB, GWLB and CLB](https://himanshu-mamgain.github.io/structura/topic/aws-elb-types/) | Intermediate | ✓ |  |  |  |  |
+| [TCP, Ports 80 and 443, and SSL Termination](https://himanshu-mamgain.github.io/structura/topic/tcp-tls-termination/) | Beginner | ✓ |  |  |  |  |
 | [AWS VPC Networking](https://himanshu-mamgain.github.io/structura/topic/aws-vpc/) | Intermediate | ✓ | Amazon, Mercor |  |  |  |
 | [CDN: Content Delivery Network](https://himanshu-mamgain.github.io/structura/topic/cdn/) | Intermediate | ✓ | Google, Tesla |  |  |  |
 | [DNS: How a Name Becomes an IP Address](https://himanshu-mamgain.github.io/structura/topic/dns/) | Beginner | ✓ |  |  |  |  |

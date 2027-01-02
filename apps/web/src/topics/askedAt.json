@@ -101,7 +101,13 @@
     "disney": "Disney",
     "reuters": "Reuters",
     "cohere": "Cohere",
-    "halodoc": "Halodoc"
+    "halodoc": "Halodoc",
+    "baker-hughes": "Baker Hughes",
+    "reliaquest": "ReliaQuest",
+    "smartsheet": "Smartsheet",
+    "joyent": "Joyent",
+    "zscaler": "Zscaler",
+    "akamai": "Akamai"
   },
   "topics": {
     "ai-agent": [
@@ -2252,6 +2258,50 @@
         "company": "halodoc",
         "question": "What is the difference between classic load balancer and application load balancer",
         "url": "https://www.glassdoor.es/Entrevista/What-is-the-difference-between-classic-load-balancer-and-application-load-balancer-QTN_3659772.htm",
+        "source": "glassdoor"
+      },
+      {
+        "company": "baker-hughes",
+        "question": "Difference between network and application load balancer",
+        "url": "https://static.glassdoor.com.br/Interview/1-What-is-SSL-termination-2-Making-S3-immutable-so-objects-cannot-be-modified-3-How-to-protect-public-facing-application-QTN_8069567.htm",
+        "source": "glassdoor"
+      }
+    ],
+    "tcp-tls-termination": [
+      {
+        "company": "baker-hughes",
+        "question": "What is SSL termination",
+        "url": "https://static.glassdoor.com.br/Interview/1-What-is-SSL-termination-2-Making-S3-immutable-so-objects-cannot-be-modified-3-How-to-protect-public-facing-application-QTN_8069567.htm",
+        "source": "glassdoor"
+      },
+      {
+        "company": "reliaquest",
+        "question": "What is the TCP handshake?",
+        "url": "https://clear.glassdoor.nl/Interview/What-is-the-TCP-handshake-QTN_5252586.htm",
+        "source": "glassdoor"
+      },
+      {
+        "company": "smartsheet",
+        "question": "Describe how SSL/TLS works",
+        "url": "https://www.glassdoor.ie/Interview/Describe-how-SSL-TLS-works-QTN_1766812.htm",
+        "source": "glassdoor"
+      },
+      {
+        "company": "joyent",
+        "question": "How does SSL work? How do web certificates for HTTPS work?",
+        "url": "https://www.glassdoor.ie/Interview/How-does-SSL-work-How-do-web-certificates-for-HTTPS-work-QTN_1933859.htm",
+        "source": "glassdoor"
+      },
+      {
+        "company": "zscaler",
+        "question": "Describe SSL /TLS and how it is used.",
+        "url": "https://clear.glassdoor.nl/Interview/Describe-SSL-TLS-and-how-it-is-used-QTN_7505606.htm",
+        "source": "glassdoor"
+      },
+      {
+        "company": "akamai",
+        "question": "Entire process of DNS? HTTP headers and HTTP request and response SSL process Digital Certificates entire process",
+        "url": "https://clear.glassdoor.nl/Interview/Entire-process-of-DNS-HTTP-headers-and-HTTP-request-and-response-SSL-process-Digital-Certificates-entire-process-QTN_1980806.htm",
         "source": "glassdoor"
       }
     ]
