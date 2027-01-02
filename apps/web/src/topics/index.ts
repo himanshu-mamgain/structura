@@ -33,6 +33,7 @@ import { storageEngines } from './storage-engines'
 import { isolationLevels } from './isolation-levels'
 import { foodDelivery } from './food-delivery'
 import { awsAlb } from './aws-alb'
+import { awsElbTypes } from './aws-elb-types'
 import { awsEcsFargate } from './aws-ecs-fargate'
 import { awsEcsFullstack } from './aws-ecs-fullstack'
 import { ecsDeploy } from './ecs-deploy'
@@ -216,6 +217,7 @@ const BASE_TOPICS: StaticTopic[] = [
   langgraph,
   awsVpc,
   awsAlb,
+  awsElbTypes,
   globalLoadBalancing,
   awsEcsFargate,
   awsEcsFullstack,

@@ -240,6 +240,7 @@ export const ROADMAP: RoadmapPart[] = [
       { id: 'aws-vpc', title: 'VPC networking', detail: 'Subnets, route tables, NAT gateways and endpoints.', topic: 'aws-vpc', guides: ['tf-aws-vpc-simple'] },
       { id: 'aws-compute', title: 'Compute: EC2, then containers', detail: 'Instances, AMIs and Auto Scaling groups, and why most teams move to containers.', guides: ['aws-services-evolution', 'tf-aws-ecs-ec2-autoscaling'] },
       { id: 'aws-alb', title: 'Application Load Balancer', detail: 'Listeners, rules, target groups and health checks.', topic: 'aws-alb' },
+      { id: 'aws-elb-types', title: 'Load balancer types: ALB, NLB, GWLB, CLB', detail: 'Which type to choose, cross-zone load balancing, sticky sessions, draining and Auto Scaling policies.', topic: 'aws-elb-types' },
       { id: 'aws-ecs', title: 'ECR and ECS on Fargate', detail: 'Task definitions, services, autoscaling and safe deploys.', topic: 'aws-ecs-fargate' },
       { id: 'aws-ecs-deploy', title: 'Deploy an app on ECS, end to end', detail: 'VPC, NAT, security groups, ALB, task definition, Fargate or an Auto Scaling group, the service, and one-off tasks for migrations and cron jobs.', topic: 'ecs-deploy', guides: ['tf-aws-ecs-ec2-autoscaling'] },
       { id: 'aws-data', title: 'Data: RDS, DynamoDB, S3, ElastiCache and MSK', detail: 'Managed Postgres, a key-value database, object storage, and managed Redis and Kafka.', guides: ['understanding-database-types', 'what-happens-when-you-upload-a-file-to-amazon-s3', 'scale-sql-vs-nosql', 'db-storage'] },
