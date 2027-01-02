@@ -26,6 +26,7 @@ import { bloomFilter } from './bloom-filter'
 import { topKTrending } from './top-k-trending'
 import { logAggregation } from './log-aggregation'
 import { flashSale } from './flash-sale'
+import { onlineAuction } from './online-auction'
 import { databaseReplication } from './database-replication'
 import { distributedCounter } from './distributed-counter'
 import { timeSeriesDatabase } from './time-series-database'
@@ -206,6 +207,7 @@ const BASE_TOPICS: StaticTopic[] = [
   topKTrending,
   logAggregation,
   flashSale,
+  onlineAuction,
   databaseReplication,
   distributedCounter,
   timeSeriesDatabase,

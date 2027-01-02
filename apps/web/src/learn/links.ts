@@ -89,6 +89,7 @@ export const LINK_RULES: LinkRule[] = [
   { topic: 'isolation-levels', terms: ['isolation level', 'isolation levels', 'Read Committed', 'Repeatable Read'] },
   { topic: 'storage-engines', terms: ['storage engine', 'storage engines', 'write amplification', 'read amplification', 'space amplification', 'B-tree', 'B-trees', 'B-tree index'] },
   { topic: 'distributed-counter', terms: ['sharded counter', 'sharded counters', 'distributed counter', 'like counter', 'hot row', 'hot key'] },
+  { topic: 'online-auction', terms: ['online auction', 'auction system', 'proxy bidding', 'soft close', 'sniping', 'bid sniping'] },
   { topic: 'flash-sale', terms: ['flash sale', 'flash sales', 'overselling', 'oversell', 'oversold'] },
   { topic: 'search-engine', terms: ['inverted index', 'inverted indexes', 'posting list', 'posting lists', 'BM25', 'TF-IDF', 'Elasticsearch', 'full-text search'] },
   { topic: 'top-k-trending', terms: ['count-min sketch', 'heavy hitters', 'heavy hitter', 'top-k', 'trending hashtags'] },

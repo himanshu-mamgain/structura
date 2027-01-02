@@ -140,6 +140,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'search-engine': 'development',
   'log-aggregation': 'infra',
   'flash-sale': 'development',
+  'online-auction': 'development',
   'distributed-counter': 'development',
   'time-series-database': 'databases',
   'storage-engines': 'databases',
