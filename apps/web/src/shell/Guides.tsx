@@ -111,7 +111,7 @@ export function GuideView({ id, onExit, onOpen }: { id: string; onExit: () => vo
   const jump = (heading: string) => document.getElementById(anchor(heading))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
   return (
-    <article className="reader guide" style={{ '--reader-size': `${size}px` } as CSSProperties}>
+    <article className="reader study-guide" style={{ '--reader-size': `${size}px` } as CSSProperties}>
       <div className="reader-bar">
         <button type="button" className="btn btn-ghost" onClick={onExit} aria-label="All study guides">
           <ArrowLeft size={16} /> <span>Guides</span>
