@@ -4474,6 +4474,52 @@
   "story": true
  },
  {
+  "id": "aws-elb-types",
+  "title": "AWS Load Balancer Types: ALB, NLB, GWLB and CLB",
+  "blurb": "Which of AWS's four load balancers to pick, and how cross-zone balancing, sticky sessions, draining and Auto Scaling work with them",
+  "difficulty": "Intermediate",
+  "area": "infra",
+  "guides": [
+   "cloud-load-balancer-cheat-sheet",
+   "key-use-cases-for-load-balancers",
+   "load-balancer-realistic-use-cases-you-may-not-know",
+   "tf-aws-nlb-complete",
+   "tf-aws-alb",
+   "primer-load-balancer"
+  ],
+  "explanation": {
+   "summary": "Elastic Load Balancing (ELB) has four types. An Application Load Balancer (ALB) reads HTTP at Layer 7. A Network Load Balancer (NLB) forwards TCP, UDP and TLS at Layer 4, with a fixed IP per zone. A Gateway Load Balancer (GWLB) sends packets through firewall appliances at Layer 3. A Classic Load Balancer (CLB) is the older type. Around them: cross-zone balancing, sticky sessions, draining and Auto Scaling.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ],
+   "trace": true
+  },
+  "story": true
+ },
+ {
   "id": "global-load-balancing",
   "title": "Global vs Local Load Balancing",
   "blurb": "Route 53, Global Accelerator, API Gateway and ALB: which layer picks the region, which checks the request, which picks the server, and how fast each fails over",

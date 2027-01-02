@@ -98,6 +98,7 @@ const ICONS: Record<string, LucideIcon> = {
   'websocket-scaling': Radio,
   'aws-vpc': Network,
   'aws-alb': Split,
+  'aws-elb-types': Scale,
   'aws-ecs-fargate': Boxes,
   'aws-ecs-fullstack': Ship,
   'ecs-deploy': Rocket,

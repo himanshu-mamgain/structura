@@ -107,6 +107,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Kafka Basics: Topics, Partitions, Groups](https://himanshu-mamgain.github.io/structura/topic/kafka-basics/) | Beginner | ✓ | TikTok |  |  |  |
 | [Terraform Basics: Plan, Apply, State](https://himanshu-mamgain.github.io/structura/topic/terraform-basics/) | Beginner |  | Apple |  |  |  |
 | [Application Load Balancer](https://himanshu-mamgain.github.io/structura/topic/aws-alb/) | Intermediate | ✓ |  |  |  |  |
+| [AWS Load Balancer Types: ALB, NLB, GWLB and CLB](https://himanshu-mamgain.github.io/structura/topic/aws-elb-types/) | Intermediate | ✓ |  |  |  |  |
 | [AWS VPC Networking](https://himanshu-mamgain.github.io/structura/topic/aws-vpc/) | Intermediate | ✓ | Amazon, Mercor |  |  |  |
 | [CDN: Content Delivery Network](https://himanshu-mamgain.github.io/structura/topic/cdn/) | Intermediate | ✓ | Google, Tesla |  |  |  |
 | [DNS: How a Name Becomes an IP Address](https://himanshu-mamgain.github.io/structura/topic/dns/) | Beginner | ✓ |  |  |  |  |

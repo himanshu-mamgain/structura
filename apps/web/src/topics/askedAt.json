@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-30",
+  "checked": "2027-01-02",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -17,6 +17,10 @@
     "hellointerview": {
       "name": "Hello Interview",
       "about": "questions candidates report, with the company and level"
+    },
+    "glassdoor": {
+      "name": "Glassdoor",
+      "about": "interview questions candidates post on a company's Glassdoor page, with the role"
     }
   },
   "companies": {
@@ -96,7 +100,8 @@
     "cvs-health": "CVS Health",
     "disney": "Disney",
     "reuters": "Reuters",
-    "cohere": "Cohere"
+    "cohere": "Cohere",
+    "halodoc": "Halodoc"
   },
   "topics": {
     "ai-agent": [
@@ -2234,6 +2239,20 @@
         "url": "https://prachub.com/interview-questions/design-distributed-log-storage-service",
         "source": "prachub",
         "similar": true
+      }
+    ],
+    "aws-elb-types": [
+      {
+        "company": "amazon",
+        "question": "TCP stack and the difference between Layer 4 (AWS NLB) and Layer 7 (AWS ALB)?",
+        "url": "https://www.glassdoor.co.uk/Interview/TCP-stack-and-the-difference-between-Layer-4-AWS-NLB-and-Layer-7-AWS-ALB-QTN_3330732.htm",
+        "source": "glassdoor"
+      },
+      {
+        "company": "halodoc",
+        "question": "What is the difference between classic load balancer and application load balancer",
+        "url": "https://www.glassdoor.es/Entrevista/What-is-the-difference-between-classic-load-balancer-and-application-load-balancer-QTN_3659772.htm",
+        "source": "glassdoor"
       }
     ]
   }
