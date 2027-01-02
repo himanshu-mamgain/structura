@@ -7313,3 +7313,19 @@ a.topic-link:focus-visible {
   .note-mermaid { text-align: left; }
   .note-mermaid svg { max-width: none !important; }
 }
+
+/* Study guides use the whole width of the screen (the owner's choice): long commands and wide tables
+   fit without scrolling. Topics' Read mode keeps its narrower reading column. */
+.reader.study-guide {
+  max-width: none;
+  margin: 0;
+}
+.content:has(> .study-guide) {
+  max-width: none;
+  padding-inline: 24px;
+}
+@media (max-width: 759px) {
+  .content:has(> .study-guide) {
+    padding-inline: 14px;
+  }
+}
