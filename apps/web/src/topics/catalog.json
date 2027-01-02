@@ -4044,6 +4044,48 @@
   "simulator": true
  },
  {
+  "id": "online-auction",
+  "title": "Online Auction (eBay-style Bidding)",
+  "blurb": "Accept only the highest bid when thousands arrive in the last seconds: one writer per auction, soft close, proxy bidding and live price updates",
+  "difficulty": "Advanced",
+  "area": "development",
+  "guides": [
+   "primer-availability-vs-consistency",
+   "primer-asynchronism",
+   "shortlong-polling-sse-websocket"
+  ],
+  "explanation": {
+   "summary": "An online auction lets many people bid on one item until a deadline; the highest bid wins. Speed matters less than being exactly right: the price must only go up, each bid must be in a clear order, and exactly one winner must be chosen at the end. The design sends every bid for one auction to a single writer, closes by the server clock with an optional soft close, and pushes price updates to watchers in small batches.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ]
+  },
+  "simulator": true
+ },
+ {
   "id": "database-replication",
   "title": "Database Replication: Primary, Followers and Lag",
   "blurb": "Keep copies of a database on more than one machine: asynchronous vs synchronous commits, replication lag, read-your-writes and failover",

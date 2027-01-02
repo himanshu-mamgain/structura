@@ -1,6 +1,6 @@
 {
   "$comment": "Which companies asked each topic in interviews, from public candidate reports. Edit by hand; every entry needs a link. See CLAUDE.md, \"Asked at\".",
-  "checked": "2026-12-30",
+  "checked": "2027-01-02",
   "sources": {
     "prachub": {
       "name": "PracHub",
@@ -2234,6 +2234,21 @@
         "url": "https://prachub.com/interview-questions/design-distributed-log-storage-service",
         "source": "prachub",
         "similar": true
+      }
+    ],
+    "online-auction": [
+      {
+        "company": "bytedance",
+        "question": "Design a Real-Time Auction Platform",
+        "url": "https://prachub.com/interview-questions/design-a-real-time-auction-platform",
+        "source": "prachub",
+        "date": "2026-04-14"
+      },
+      {
+        "company": "meta",
+        "question": "Design an online auction system",
+        "url": "https://prachub.com/interview-questions/design-an-online-auction-system-3",
+        "source": "prachub"
       }
     ]
   }

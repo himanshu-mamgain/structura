@@ -29,7 +29,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 
 ## Topics
 
-88 topics in four areas. A deep note is the long Read-mode article; "Asked at" lists the companies with a linked interview report.
+89 topics in four areas. A deep note is the long Read-mode article; "Asked at" lists the companies with a linked interview report.
 
 ### Development (41)
 
@@ -84,6 +84,7 @@ Everything runs in your browser: no backend of its own and no AI at runtime. A *
 | [Web Push Notifications](https://himanshu-mamgain.github.io/structura/topic/web-push/) | Intermediate | ✓ | Adobe, PhonePe, Replit +1 |  |  |  |
 | [Database Replication: Primary, Followers and Lag](https://himanshu-mamgain.github.io/structura/topic/database-replication/) | Intermediate | ✓ |  |  |  |  |
 | [Flash Sale: Selling 100 Units to 500k Shoppers](https://himanshu-mamgain.github.io/structura/topic/flash-sale/) | Intermediate | ✓ |  |  |  |  |
+| [Online Auction (eBay-style Bidding)](https://himanshu-mamgain.github.io/structura/topic/online-auction/) | Advanced | ✓ | Meta, ByteDance |  |  |  |
 | [Ad Click Aggregator](https://himanshu-mamgain.github.io/structura/topic/ad-click-aggregator/) | Advanced | ✓ |  |  |  |  |
 | [Collaborative Editing (Google Docs-style)](https://himanshu-mamgain.github.io/structura/topic/collaborative-editing/) | Advanced |  |  |  |  |  |
 | [Distributed Transactions: 2PC vs Saga](https://himanshu-mamgain.github.io/structura/topic/distributed-transactions/) | Advanced | ✓ |  |  |  |  |
