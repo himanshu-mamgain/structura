@@ -99,6 +99,7 @@ const ICONS: Record<string, LucideIcon> = {
   'aws-vpc': Network,
   'aws-alb': Split,
   'aws-elb-types': Scale,
+  'tcp-tls-termination': LockKeyhole,
   'aws-ecs-fargate': Boxes,
   'aws-ecs-fullstack': Ship,
   'ecs-deploy': Rocket,

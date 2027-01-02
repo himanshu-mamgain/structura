@@ -83,6 +83,7 @@ export const AREA_OF: Record<string, AreaId> = {
   'aws-vpc': 'infra',
   'aws-alb': 'infra',
   'aws-elb-types': 'infra',
+  'tcp-tls-termination': 'infra',
   'aws-ecs-fargate': 'infra',
   'aws-ecs-fullstack': 'infra',
   'ecs-deploy': 'infra',

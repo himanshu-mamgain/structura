@@ -208,6 +208,7 @@ export const ROADMAP: RoadmapPart[] = [
     why: 'Load balancers spread requests; CDNs cache close to users; a gateway guards the front door.',
     steps: [
       { id: 'sd-osi', title: 'The OSI model and TCP/IP', detail: 'The seven layers, TCP vs UDP, QUIC, and one request from the keyboard to the server with its round trips.', topic: 'osi-model', guides: ['what-is-osi-model', 'how-does-the-domain-name-system-dns-lookup-work'] },
+      { id: 'sd-tcp-tls', title: 'TCP, ports 80 and 443, and SSL termination', detail: 'The three-way handshake, what a port is, how TLS locks the connection, and where the load balancer decrypts it.', topic: 'tcp-tls-termination', guides: ['18-common-ports-worth-knowing', 'how-does-https-work'] },
       { id: 'sd-dns', title: 'DNS', detail: 'How a name becomes an IP address: resolvers, root and TLD servers, caching and TTL.', topic: 'dns' },
       { id: 'sd-load-balancer', title: 'Load balancing', detail: 'Spreading requests, health checks, and layer 4 vs layer 7.', topic: 'load-balancer' },
       { id: 'sd-cdn', title: 'CDNs', detail: 'Caching at the edge, close to users.', topic: 'cdn' },

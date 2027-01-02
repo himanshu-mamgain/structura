@@ -4520,6 +4520,51 @@
   "story": true
  },
  {
+  "id": "tcp-tls-termination",
+  "title": "TCP, Ports 80 and 443, and SSL Termination",
+  "blurb": "How a browser reaches your server: the TCP handshake, what ports 80 and 443 are, how TLS locks the connection, and where the load balancer takes the lock off",
+  "difficulty": "Beginner",
+  "area": "infra",
+  "guides": [
+   "18-common-ports-worth-knowing",
+   "how-does-https-work",
+   "https-ssl-handshake-and-data-encryption-explained-to-kids",
+   "is-https-safe",
+   "http1-http2-http3"
+  ],
+  "explanation": {
+   "summary": "TCP (Transmission Control Protocol) gives two programs a reliable connection, opened with a three-way handshake. A port picks the program on a machine: 80 for plain HTTP, 443 for HTTPS. TLS (Transport Layer Security, once called SSL) encrypts the connection and proves who the server is with a certificate. SSL termination is where TLS is decrypted: usually the load balancer, which then sends plain HTTP to your servers.",
+   "sections": [
+    {
+     "heading": "Overview"
+    },
+    {
+     "heading": "Requirements"
+    },
+    {
+     "heading": "Capacity estimates"
+    },
+    {
+     "heading": "Step by step"
+    },
+    {
+     "heading": "Components"
+    },
+    {
+     "heading": "Key decisions"
+    },
+    {
+     "heading": "Scaling and failure"
+    },
+    {
+     "heading": "Interview follow-ups"
+    }
+   ],
+   "trace": true
+  },
+  "story": true
+ },
+ {
   "id": "global-load-balancing",
   "title": "Global vs Local Load Balancing",
   "blurb": "Route 53, Global Accelerator, API Gateway and ALB: which layer picks the region, which checks the request, which picks the server, and how fast each fails over",
